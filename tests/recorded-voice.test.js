@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'voice', 'manifest.json'), 'utf8'));
+const { lines, fixed } = JSON.parse(execFileSync('node', [path.join(root, 'tools', 'extract_lines.cjs')]).toString());
+
+// Same function as clipHash() in index.html.
+const clipHash = new Function('text', html.match(/function clipHash\(text\) \{[\s\S]*?\n\}/)[0].replace('function clipHash(text) {', '') .replace(/\n\}$/, ''));
+
+test('JS and Python agree on the clip hash (including non-ASCII text)', () => {
+  const samples = ['Hello', "Ah. A new student. Do try to keep up.", 'Café — naïve “quote”', 'The shortest war in recorded history lasted under an hour.'];
+  for (const t of samples) {
+    const py = execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, sys.argv[1]); import render_voice as r; print(r.key_hash(sys.argv[2]))', path.join(root, 'tools'), t]).toString().trim();
+    assert.equal(clipHash(t), py, t);
+  }
+});
+
+test('every line the professor can speak has a recorded clip on disk', () => {
+  const claims = JSON.parse(fs.readFileSync(path.join(root, 'claims.json'), 'utf8'));
+  const texts = [...Object.values(lines).flat(), ...Object.values(fixed), ...claims.map(c => c.t.replace(/[.!?]+$/, '') + '.')];
+  const missing = texts.filter(t => !manifest.clips[clipHash(t)] || !fs.existsSync(path.join(root, 'voice', clipHash(t) + '.mp3')));
+  assert.deepEqual(missing, [], 'Run tools/render_voice.py to record these lines');
+});
+
+test('clips are small and sane', () => {
+  const total = Object.values(manifest.clips).reduce((n, c) => n + c.b, 0);
+  assert.ok(total < 8e6, 'voice folder should stay under 8 MB, got ' + total);
+  for (const c of Object.values(manifest.clips)) assert.ok(c.d > .5 && c.d < 30, c.t + ' duration ' + c.d);
+});
+
+test('the game plays clips first and falls back to the browser voice, never silence', () => {
+  assert.match(html, /VoiceProviders\.register\('auto'/);
+  assert.match(html, /if \(!\(Clips\.ready && list\.every\(t => Clips\.has\(t\)\)\)\)/);
+  assert.match(html, /viaBrowser\(joined, o\)/);
+  assert.match(html, /A recorded line was slow to load/);
+  assert.match(html, /startWatch = setTimeout/);   // silent-browser-voice watchdog
+  assert.doesNotMatch(html, /kokoro-js|huggingface/i, 'no live neural model should be loaded by the game');
+});
+
+test('speech waits for a user gesture instead of failing silently', () => {
+  assert.match(html, /pendingSay = \{ text, o \}/);
+  assert.match(html, /Tap anywhere to hear the professor/);
+});

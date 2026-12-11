@@ -152,11 +152,8 @@ button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
   <div class="sheetBox">
     <div class="sheetHead"><b>Sound &amp; voice</b><button id="sheetClose" aria-label="Close settings">✕</button></div>
     <div class="row"><span>Professor voice</span><button id="sheetVoice" class="tog"></button></div>
-    <div class="row"><span>Voice engine</span><div class="seg" id="engSeg"><button data-m="auto">Auto</button><button data-m="browser">Browser</button><button data-m="neural">Neural</button></div></div>
-    <div class="row col" id="bvRow"><label for="bvSel">Browser voice</label><select id="bvSel"></select></div>
     <p id="voiceStatus" class="vstat" aria-live="polite"></p>
-    <div class="vbar" id="vbarWrap" hidden><i id="vbar"></i></div>
-    <p class="vhint">Neural is the richer British voice. It runs on your device and downloads about 90&nbsp;MB once. Auto only fetches it on a desktop with a GPU; on a phone, choose Neural to opt in.</p>
+    <p class="vhint">The professor's lines are pre-recorded, so they play instantly on any device with no extra download beyond a few small audio files.</p>
     <button class="ghost small" id="voiceTest">Hear the professor</button>
     <div class="row"><span>Music</span><button id="sheetMusic" class="tog"></button></div>
     <div class="row"><span>Sound effects</span><button id="sheetSfx" class="tog"></button></div>
@@ -443,103 +440,30 @@ const Speech = (() => {
   };
 })();
 
-/* ---------- neural voice: Kokoro-82M running on this device ---------- */
-const KokoroVoice = (() => {
-  const MODEL = 'onnx-community/Kokoro-82M-ONNX';
-  const VOICES = ['bm_george', 'bm_fable', 'bm_daniel', 'bm_lewis'];
-  let engine = null, loading = null, ctx = null, source = null, analyser = null;
-  let active = false, generation = 0, envelope = 0, samples = null, voice = 'bm_george';
-  let state = 'idle', backend = '', error = '', freq = null, shapeNow = 0, busy = Promise.resolve();
-  const prog = {}, cache = new Map(), rtfs = [];
-  try { const saved = localStorage.getItem('bp_kokoro_voice'); if (VOICES.includes(saved)) voice = saved; } catch {}
-
-  function ensureCtx() {
+/* ---------- recorded voice: the professor's lines, rendered once and shipped as small MP3 files ---------- */
+// Must match clip_hash() in tools/render_voice.py.
+function clipHash(text) {
+  let a = 0x811c9dc5, b = 5381;
+  for (let i = 0; i < text.length; i++) { const u = text.charCodeAt(i); a ^= u; a = Math.imul(a, 0x01000193) >>> 0; b = (Math.imul(b, 33) ^ u) >>> 0; }
+  return a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
+}
+const ClipPlayer = (() => {
+  let ctx = null, source = null, analyser = null, active = false, generation = 0, envelope = 0, samples = null, freq = null, shapeNow = 0;
+  function context() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) throw new Error('This browser does not support Web Audio.');
     if (!ctx) ctx = new AC();
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     return ctx;
   }
-  // Route model-file downloads through this site's Worker (avoids cross-origin redirect failures on Hugging Face).
-  // If the Worker route is missing (for example on plain static hosting) fall back to the direct URL.
-  function installModelFetchProxy() {
-    if (globalThis.__bpHfProxyInstalled) return;
-    const nativeFetch = window.fetch.bind(window);
-    window.fetch = async (input, init) => {
-      let raw = input instanceof Request ? input.url : input, url;
-      try { url = new URL(raw, location.href); } catch { return nativeFetch(input, init); }
-      const currentPrefix = '/onnx-community/Kokoro-82M-ONNX/';
-      const legacyPrefix = '/onnx-community/Kokoro-82M-v1.0-ONNX/';
-      if (url.hostname === 'huggingface.co' && (url.pathname.startsWith(currentPrefix) || url.pathname.startsWith(legacyPrefix))) {
-        // kokoro-js may retain a legacy default voicePath. Normalize it to the verified current repo.
-        const normalizedPath = url.pathname.startsWith(legacyPrefix) ? currentPrefix + url.pathname.slice(legacyPrefix.length) : url.pathname;
-        const proxyUrl = new URL('/hf' + normalizedPath + url.search, location.origin);
-        const direct = new URL(url.href); direct.pathname = normalizedPath;
-        try {
-          const r = await nativeFetch(proxyUrl.href, init);
-          if (r.ok || r.status === 206) return r;
-        } catch {}
-        return nativeFetch(direct.href, init);
-      }
-      return nativeFetch(input, init);
-    };
-    globalThis.__bpHfProxyInstalled = true;
-  }
-  const progress = () => { let l = 0, t = 0; for (const k in prog) { l += prog[k].l; t += prog[k].t; } return t ? Math.min(1, l / t) : 0; };
-  async function hasGPU() { try { return !!(navigator.gpu && typeof navigator.gpu.requestAdapter === 'function' && await navigator.gpu.requestAdapter()); } catch { return false; } }
-  async function load() {
-    if (engine) return engine;
-    if (loading) return loading;
-    state = 'loading'; error = '';
-    loading = (async () => {
-      installModelFetchProxy();
-      const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
-      const progress_callback = p => { if (p && p.file && p.status === 'progress') prog[p.file] = { l: p.loaded || 0, t: p.total || 0 }; };
-      const gpuAvailable = await hasGPU();
-      if (gpuAvailable) {
-        try {
-          engine = await KokoroTTS.from_pretrained(MODEL, { dtype: 'q8', device: 'webgpu', progress_callback });
-          backend = 'webgpu'; state = 'ready'; return engine;
-        } catch (gpuError) {
-          console.info('Kokoro: GPU initialisation failed; switching to WebAssembly.', gpuError);
-        }
-      } else {
-        console.info('Kokoro: no usable WebGPU adapter; selecting WebAssembly directly.');
-      }
-      engine = await KokoroTTS.from_pretrained(MODEL, { dtype: 'q8', device: 'wasm', progress_callback });
-      backend = 'wasm'; state = 'ready'; return engine;
-    })().catch(e => { loading = null; state = 'error'; error = (e && e.message) || String(e); console.warn('Kokoro failed to load:', e); throw e; });
-    return loading;
-  }
-  // Generate (or fetch from cache) the audio for a line. Serialised: the engine can only do one at a time.
-  function prepare(text, opts = {}) {
-    const speed = clamp(opts.rate || .92, .78, 1.12), key = voice + '|' + speed.toFixed(2) + '|' + text;
-    if (cache.has(key)) return cache.get(key);
-    const job = busy.then(async () => {
-      const tts = await load(), t0 = performance.now();
-      const audio = await tts.generate(String(text).slice(0, 480), { voice, speed });
-      if (!audio || !audio.audio || !audio.audio.length) throw new Error('Kokoro returned an empty audio clip.');
-      const pcm = audio.audio instanceof Float32Array ? audio.audio : Float32Array.from(audio.audio);
-      const rate = audio.sampling_rate || audio.sample_rate || 24000, secs = pcm.length / rate;
-      rtfs.push((performance.now() - t0) / 1000 / Math.max(.2, secs)); if (rtfs.length > 4) rtfs.shift();
-      return { pcm, rate, secs };
-    });
-    busy = job.catch(() => {});
-    cache.set(key, job); if (cache.size > 60) cache.delete(cache.keys().next().value);
-    job.catch(() => cache.delete(key));
-    return job;
-  }
-  const has = (text, opts = {}) => cache.has(voice + '|' + clamp(opts.rate || .92, .78, 1.12).toFixed(2) + '|' + text);
-  function stopSource() { if (source) { const s = source; source = null; try { s.onended = null; s.stop(); } catch {} try { s.disconnect(); } catch {} } active = false; envelope = 0; shapeNow = 0; Snd.duck(false); }
-  function cancel() { generation++; stopSource(); }
-  function play(clip) {
-    stopSource(); const c = ensureCtx(), ticket = ++generation;
-    const buffer = c.createBuffer(1, clip.pcm.length, clip.rate); buffer.copyToChannel(clip.pcm, 0);
+  function stop() { if (source) { const s = source; source = null; try { s.onended = null; s.stop(); } catch {} try { s.disconnect(); } catch {} } active = false; envelope = 0; shapeNow = 0; Snd.duck(false); }
+  function play(buffer, onEnd) {
+    stop(); const c = context(), ticket = ++generation;
     source = c.createBufferSource(); source.buffer = buffer;
     analyser = c.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .35;
     source.connect(analyser); analyser.connect(c.destination);
     samples = new Float32Array(analyser.fftSize); freq = new Uint8Array(analyser.frequencyBinCount);
-    source.onended = () => { if (ticket === generation) { active = false; envelope = 0; shapeNow = 0; source = null; Snd.duck(false); } };
+    source.onended = () => { if (ticket === generation) { active = false; envelope = 0; shapeNow = 0; source = null; Snd.duck(false); if (onEnd) onEnd(); } };
     active = true; Snd.duck(true); source.start(0);
     return buffer.duration;
   }
@@ -557,82 +481,91 @@ const KokoroVoice = (() => {
     } catch {}
     return envelope;
   }
-  function setVoice(id) {
-    if (!VOICES.includes(id)) return false;
-    voice = id; try { localStorage.setItem('bp_kokoro_voice', id); } catch {}
-    return true;
-  }
-  return {
-    prepare, play, has, cancel, mouth, load, setVoice, hasGPU,
-    get voice() { return voice; }, get active() { return active; }, get shape() { return shapeNow; },
-    get ready() { return !!engine; }, get loading() { return !!loading && !engine; },
-    get state() { return state; }, get backend() { return backend; }, get error() { return error; }, get progress() { return progress(); },
-    get fast() { return rtfs.length ? rtfs.reduce((a, b) => a + b, 0) / rtfs.length < .6 : null; }
-  };
+  return { play, stop, mouth, context, get active() { return active; }, get shape() { return shapeNow; } };
 })();
 
-/* ---------- the director: decides, per line, who speaks ---------- */
-const Voice = (() => {
-  let mode = 'auto', ticket = 0, now = 'none', note = '';
-  try { const m = localStorage.getItem('bp_voice_engine'); if (m === 'auto' || m === 'browser' || m === 'neural') mode = m; } catch {}
-  const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform || ''));
-  const saveData = () => { const c = navigator.connection; return !!(c && (c.saveData || c.type === 'cellular' || /(^|-)[23]g$/.test(c.effectiveType || ''))); };
-  const autoEligible = () => !!navigator.gpu && !isMobile() && !saveData();
-  const estimate = t => .4 + String(t).length * .06;
+const Clips = (() => {
+  const BASE = 'voice/'; let manifest = null, loading = null, failed = '';
+  const decoded = new Map();
+  const info = t => (manifest && manifest.clips && manifest.clips[clipHash(t)]) || null;
+  const url = t => BASE + clipHash(t) + '.mp3';
+  const load = () => loading || (loading = fetch(BASE + 'manifest.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(m => { manifest = m; return m; }).catch(e => { failed = (e && e.message) || 'unavailable'; manifest = null; return null; }));
+  function get(t) {
+    const h = clipHash(t); if (decoded.has(h)) return decoded.get(h);
+    const p = (async () => {
+      if (!info(t)) throw new Error('no clip for this line');
+      const r = await fetch(url(t)); if (!r.ok) throw new Error('clip HTTP ' + r.status);
+      const ab = await r.arrayBuffer(), c = ClipPlayer.context();
+      return await new Promise((ok, bad) => { const q = c.decodeAudioData(ab, ok, bad); if (q && q.catch) q.catch(bad); });
+    })();
+    decoded.set(h, p); p.catch(() => decoded.delete(h));
+    if (decoded.size > 40) decoded.delete(decoded.keys().next().value);
+    return p;
+  }
+  const warm = t => { if (info(t)) fetch(url(t)).catch(() => {}); };   // fills the HTTP cache only
+  return { load, get, warm, info, has: t => !!info(t), url,
+    get ready() { return !!manifest; }, get failed() { return failed; }, get count() { return manifest ? Object.keys(manifest.clips).length : 0; }, get voice() { return manifest ? manifest.voice : ''; } };
+})();
 
-  async function warm(explicit) {
-    if (KokoroVoice.ready || KokoroVoice.loading) return;
-    if (!explicit) {
-      if (!autoEligible()) { note = 'Neural voice is optional on this device. Choose it in Settings to download it.'; return; }
-      if (!(await KokoroVoice.hasGPU())) { note = 'No usable WebGPU adapter, so the browser voice is staying on.'; return; }
-    }
-    try { await KokoroVoice.load(); note = ''; } catch (e) { note = 'Neural voice could not load (' + ((e && e.message) || 'unknown') + '). The browser voice is covering for it.'; }
-  }
-  function neuralUsable() {
-    if (mode === 'browser' || !KokoroVoice.ready) return false;
-    if (mode === 'neural') return true;
-    return KokoroVoice.backend === 'webgpu' && KokoroVoice.fast !== false;
-  }
-  function viaBrowser(text, o) { KokoroVoice.cancel(); if (!Speech.ok) { now = 'none'; return -1; } now = 'browser'; return Speech.speak(text, o); }
+/* ---------- the director: recorded clips first, browser voice for anything unrecorded ---------- */
+const Voice = (() => {
+  let ticket = 0, now = 'none', note = '';
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const saveData = () => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || ''))); };
+  const estimate = t => .4 + String(t).length * .06;
+  function viaBrowser(text, o) { ClipPlayer.stop(); if (!Speech.ok) { now = 'none'; return -1; } now = 'browser'; return Speech.speak(text, o); }
+  // text may be a string or an array of strings that are spoken one after another.
   function speak(text, o = {}) {
-    const my = ++ticket; Speech.cancel(); KokoroVoice.cancel();
-    if (neuralUsable()) {
-      const budget = KokoroVoice.has(text, o) ? 0 : (mode === 'neural' ? (KokoroVoice.backend === 'wasm' ? 4200 : 2200) : 1500);
-      let decided = false, timer = 0;
-      const fall = why => { if (decided || my !== ticket) return; decided = true; clearTimeout(timer); note = why || note; viaBrowser(text, o); };
-      const p = KokoroVoice.prepare(text, o);
-      if (budget) timer = setTimeout(() => fall('A neural line was too slow, so the browser voice stepped in.'), budget);
-      p.then(clip => { if (decided || my !== ticket) return; decided = true; clearTimeout(timer); now = 'neural'; KokoroVoice.play(clip); }).catch(e => fall('Neural line failed: ' + ((e && e.message) || 'unknown')));
-      return estimate(text);
-    }
-    return viaBrowser(text, o);
+    const my = ++ticket; Speech.cancel(); ClipPlayer.stop();
+    const list = (Array.isArray(text) ? text : [text]).filter(Boolean), joined = list.join(' ');
+    const decide = () => {
+      if (my !== ticket) return;
+      if (!(Clips.ready && list.every(t => Clips.has(t)))) { note = Clips.ready ? 'This line is not recorded, so the browser voice is reading it.' : ''; viaBrowser(joined, o); return; }
+      let started = false;
+      const fb = setTimeout(() => { if (!started && my === ticket) { started = true; note = 'A recorded line was slow to load; the browser voice stepped in.'; viaBrowser(joined, o); } }, 1800);
+      const bufs = list.map(t => Clips.get(t)); bufs.forEach(b => b.catch(() => {}));
+      (async () => {
+        for (let i = 0; i < list.length; i++) {
+          let buf;
+          try { buf = await bufs[i]; } catch (e) { if (my !== ticket) return; clearTimeout(fb); if (!started || i > 0) { started = true; note = 'Could not play a recorded line (' + ((e && e.message) || 'error') + ').'; viaBrowser(list.slice(i).join(' '), o); } return; }
+          if (my !== ticket) return;
+          if (started && i === 0 && now === 'browser') return;   // the fallback already took over
+          started = true; clearTimeout(fb); now = 'clip';
+          await new Promise(res => ClipPlayer.play(buf, res));
+          if (my !== ticket) return; await sleep(240); if (my !== ticket) return;
+        }
+        now = 'none';
+      })();
+    };
+    if (Clips.ready) decide(); else Clips.load().then(decide);
+    return Clips.ready ? list.reduce((sum, t) => sum + (Clips.info(t) ? Clips.info(t).d + .24 : estimate(t)), 0) : estimate(joined);
   }
-  function cancel() { ticket++; Speech.cancel(); KokoroVoice.cancel(); now = 'none'; }
-  const nativeActive = () => KokoroVoice.active || Speech.active;
-  function setMode(m) {
-    if (!['auto', 'browser', 'neural'].includes(m)) return; mode = m; try { localStorage.setItem('bp_voice_engine', m); } catch {}
-    if (m !== 'browser') Gesture.onFirst(() => warm(m === 'neural'));
-  }
+  function cancel() { ticket++; Speech.cancel(); ClipPlayer.stop(); now = 'none'; }
   function status() {
-    const k = KokoroVoice;
     if (!Speech.enabled) return { tone: 'off', text: 'Professor voice is off. Captions only.' };
-    if (k.state === 'loading' && mode !== 'browser') return { tone: 'busy', text: 'Neural voice downloading… ' + Math.round(k.progress * 100) + '%. The browser voice is speaking meanwhile.', progress: k.progress };
-    if (neuralUsable()) return { tone: 'ok', text: 'Neural British voice ready (' + (k.backend === 'webgpu' ? 'GPU' : 'slower CPU mode') + ').' };
-    if (k.state === 'error' && mode !== 'browser') return { tone: 'warn', text: 'Neural voice unavailable: ' + k.error + '. Using the browser voice.' };
-    if (!Speech.ok) return { tone: 'warn', text: 'This browser has no speech engine. Captions and the original mumble only.' };
-    if (Speech.silentCount >= 2) return { tone: 'warn', text: 'The browser accepted speech but produced no sound. Check the device volume or silent switch.' };
-    return { tone: 'ok', text: 'Browser voice: ' + (Speech.voiceName || 'system default') + '.' + (note ? ' ' + note : '') };
+    if (Speech.silentCount >= 2 && now === 'browser') return { tone: 'warn', text: 'The browser accepted speech but produced no sound. Check the device volume or silent switch.' };
+    if (Clips.ready) return { tone: 'ok', text: 'Recorded professor voice (' + Clips.voice + ', ' + Clips.count + ' lines).' + (note ? ' ' + note : '') };
+    if (!Speech.ok) return { tone: 'warn', text: 'No recorded voice was found and this browser has no speech engine. Captions only.' };
+    return { tone: 'warn', text: 'Recorded voice not found' + (Clips.failed ? ' (' + Clips.failed + ')' : '') + '. Using the browser voice: ' + (Speech.voiceName || 'system default') + '.' };
   }
-  Gesture.onFirst(() => { if (mode !== 'browser' && Speech.enabled) warm(mode === 'neural'); });
+  // Gently fetch every recorded line in the background so reactions play with no delay (skipped on Data Saver).
+  let warming = false;
+  async function warmAll() {
+    if (warming || saveData()) return; warming = true; await Clips.load(); if (!Clips.ready) return;
+    const texts = [...Lines.all(), ...Object.values(FIXED_LINES)];
+    for (const t of texts) { await sleep(90); Clips.warm(t); }
+  }
+  Gesture.onFirst(() => { Clips.load(); setTimeout(warmAll, 2500); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
   return {
-    speak, cancel, warm, setMode, status, estimate,
-    available: () => Speech.ok || neuralUsable(),
-    mouth: () => (KokoroVoice.active ? KokoroVoice.mouth() : Speech.mouth()),
-    shape: () => (KokoroVoice.active ? KokoroVoice.shape : Speech.shape()),
-    active: () => nativeActive(),
-    prefetch(text, o) { if (neuralUsable() && KokoroVoice.fast !== false && !KokoroVoice.has(text, o)) KokoroVoice.prepare(text, o).catch(() => {}); },
-    get mode() { return mode; }, get engine() { return now; }
+    speak, cancel, status, estimate, warmAll,
+    available: () => Speech.ok || Clips.ready,
+    mouth: () => (ClipPlayer.active ? ClipPlayer.mouth() : Speech.mouth()),
+    shape: () => (ClipPlayer.active ? ClipPlayer.shape : Speech.shape()),
+    active: () => ClipPlayer.active || Speech.active,
+    prefetch(text) { (Array.isArray(text) ? text : [text]).forEach(t => Clips.warm(t)); },
+    get engine() { return now; }
   };
 })();
 
@@ -699,8 +632,11 @@ const Lines = (() => {
     const i = c[Math.floor(Math.random() * c.length)]; u.push(i); if (u.length > Math.min(6, a.length - 1)) u.shift();
     return a[i];
   }
-  return { pick: pickLine, count: () => Object.values(B).reduce((n, a) => n + a.length, 0) };
+  return { pick: pickLine, all: () => [].concat(...Object.values(B)), count: () => Object.values(B).reduce((n, a) => n + a.length, 0) };
 })();
+
+// Fixed lines spoken outside the shuffled library. tools/render_voice.py records these too.
+const FIXED_LINES = { restored: 'Voice restored. Do try to keep up.', test: 'Good day. I am your professor, and I shall be judging you shortly.' };
 
 /* =========================================================
    3D SCENE — lecture hall + procedural professor
@@ -1288,8 +1224,8 @@ function showClaim() {
   Snd.page(); wireDrag(card);
   Prof.setMood('present');
   const claimVoice = c.t.replace(/[.!?]+$/, '') + '.', withIntro = i === 0 || i === set.length - 1 || Math.random() < .35;
-  say(intro, { voiceText: withIntro ? claimVoice + ' ' + intro : claimVoice });
-  const nx = set[i + 1]; if (nx) setTimeout(() => VoiceProviders.prefetch(nx.t.replace(/[.!?]+$/, '') + '.', {}), 1200);
+  say(intro, { voiceText: withIntro ? [claimVoice, intro] : [claimVoice] });
+  const nx = set[i + 1]; if (nx) setTimeout(() => VoiceProviders.prefetch(nx.t.replace(/[.!?]+$/, '') + '.'), 600);
   claimMoodTimer = setTimeout(() => { if (!locked && screenName === 'play') Prof.setMood('wait', 1.8); }, 4200);
 }
 
@@ -1425,35 +1361,20 @@ const paintAudio = () => { paintTog(muteBtn, !Snd.sfxMuted, 'Sound effects'); pa
 const paintVoice = () => { voiceBtn.textContent = Speech.enabled ? '🗣️' : '🤐'; voiceBtn.style.opacity = Speech.enabled ? 1 : .62; paintTog(sheetVoice, Speech.enabled, 'Professor voice'); };
 const paintSheet = () => {
   paintAudio(); paintVoice();
-  document.querySelectorAll('#engSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === Voice.mode));
   const st = Voice.status(), el = $('#voiceStatus'); el.textContent = st.text; el.className = 'vstat ' + (st.tone === 'warn' ? 'warn' : st.tone === 'ok' ? 'ok' : '');
-  const bw = $('#vbarWrap'); bw.hidden = st.tone !== 'busy'; if (st.progress != null) $('#vbar').style.width = Math.round(st.progress * 100) + '%';
-  $('#bvRow').style.display = Speech.ok && Speech.list().length > 1 ? '' : 'none';
 };
-function fillVoices() {
-  const sel = $('#bvSel'), vs = Speech.list(); if (!vs.length) return; const cur = Speech.voiceName;
-  sel.innerHTML = vs.map(v => `<option value="${v.name.replace(/"/g, '&quot;')}">${v.name} · ${v.lang}</option>`).join('');
-  const hit = vs.find(v => cur.startsWith(v.name)); if (hit) sel.value = hit.name;
-}
-function openSheet() {
-  Snd.init(); sheetOpen = true; sheet.hidden = false; fillVoices(); paintSheet();
-  clearInterval(sheetTimer); sheetTimer = setInterval(paintSheet, 500);
-}
-function closeSheet() {
-  sheetOpen = false; sheet.hidden = true; clearInterval(sheetTimer);
-}
+function openSheet() { Snd.init(); sheetOpen = true; sheet.hidden = false; paintSheet(); clearInterval(sheetTimer); sheetTimer = setInterval(paintSheet, 700); }
+function closeSheet() { sheetOpen = false; sheet.hidden = true; clearInterval(sheetTimer); }
 $('#cog').onclick = openSheet; $('#sheetClose').onclick = closeSheet;
 sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
 muteBtn.onclick = () => { Snd.init(); Snd.setSfxMuted(!Snd.sfxMuted); paintAudio(); if (!Snd.sfxMuted) Snd.tap(); };
 musicBtn.onclick = () => { Snd.init(); Snd.setMusicMuted(!Snd.musicMuted); paintAudio(); if (!Snd.musicMuted) Snd.tap(); };
-const toggleVoice = () => { Snd.init(); Speech.set(!Speech.enabled); if (!Speech.enabled) VoiceProviders.cancel(); paintVoice(); if (Speech.enabled) say('Voice restored. Do try to keep up.', { pitch: 118 }); };
+const toggleVoice = () => { Snd.init(); Speech.set(!Speech.enabled); if (!Speech.enabled) VoiceProviders.cancel(); paintVoice(); if (Speech.enabled) say(FIXED_LINES.restored, { pitch: 118 }); };
 voiceBtn.onclick = toggleVoice; sheetVoice.onclick = () => { toggleVoice(); paintSheet(); };
-document.querySelectorAll('#engSeg button').forEach(b => b.onclick = () => { Snd.init(); Voice.setMode(b.dataset.m); if (b.dataset.m !== 'browser') Voice.warm(b.dataset.m === 'neural'); paintSheet(); });
-$('#bvSel').onchange = e => { Speech.setVoiceByName(e.target.value); };
 $('#voiceTest').onclick = () => {
   Snd.init(); const bub = $('#bub');
-  const line = 'Good day. I am your professor, and I shall be judging you shortly.';
+  const line = FIXED_LINES.test;
   if (bub) say(line, { pitch: 112 }); else VoiceProviders.speak(line, { pitch: 112 });
 };
 if (!Speech.ok) voiceBtn.title = 'No browser speech engine found';
@@ -1488,7 +1409,7 @@ async function init() {
   catch (e) { screenEl.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
   home();
 }
-window.__bp = { Lines, Speech, Voice, VoiceProviders, KokoroVoice, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
+window.__bp = { Lines, Speech, Voice, VoiceProviders, Clips, ClipPlayer, clipHash, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();
 </script>
 </body>

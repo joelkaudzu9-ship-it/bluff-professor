@@ -38,13 +38,13 @@ All nine automated tests pass, including the existing daily-schedule and Kokoro 
 ## Voice and animation pass (headless Chromium, SwiftShader WebGL)
 
 Verified:
-- 14/14 automated tests pass.
-- Page loads and plays a practice game with no page errors at 390x844.
-- Speech logic against a **mocked** `speechSynthesis`: voice ranking, sentence chunking, gesture-unlock, mouth movement while speaking, clock pause while settings are open.
-- Neural fallback logic against a **mocked** neural engine: stall, failure, success and superseded-line cases all behave as designed.
+- 10/10 automated tests pass, including: every spoken line, fixed line and claim has a clip on disk; JS and Python clip hashes agree for ASCII and non-ASCII text; the game has no live neural-model loading.
+- Real-clip run in a browser (no mocks): greeting, claim and reaction all played from recorded clips, the browser voice stayed silent, the mouth followed the audio, status read "Recorded professor voice (bm_george, 174 lines)", no page errors.
+- Fallback run with `voice/` blocked: the game fell back to the browser voice, said so in the status line, and the mouth still moved.
+- Clip quality, measured rather than heard: all 174 clips transcribed by an independent speech recogniser (Whisper base.en) give a median word error of 0% and a mean of 5.6% (most remaining differences are digits written as numerals, or proper nouns); median pitch 145 Hz (adult male range); consistent loudness; no words skipped by the synthesiser.
 - Every mood and idle behaviour was rendered and inspected visually.
 
-Not verified (the sandbox has no speakers, no real speech voices, and no route to Hugging Face):
-- Actual audio quality of any browser voice.
-- Real Kokoro download, WebGPU/WASM generation speed, and playback on a real device.
+Not verified:
+- **Nobody has listened to the clips.** The sandbox has no speakers, so naturalness, accent and comic timing are unjudged. Please listen and tell me what to change (voice, speed, specific lines).
+- Browser-voice fallback with real system voices (it was tested with a mocked speech engine).
 - Animation frame rate on real phones (SwiftShader is not representative).

@@ -1,0 +1,3 @@
+# Extra pronunciations for words missing from the Kokoro British lexicon (same phoneme set as lexicon-gb-en.txt).
+nintendo n ɪ n t ˈ ɛ n d Q
+oort ˈ ɔ ː t

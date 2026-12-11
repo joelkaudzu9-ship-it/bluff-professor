@@ -1,0 +1,1225 @@
+{
+"voice": "bm_george",
+"engine": "Kokoro v1.0 via sherpa-onnx",
+"format": "mp3 mono 24 kHz",
+"clips": {
+"868f66611bb3d567": {
+"t": "Ah. A new student. Do try to keep up.",
+"say": "Ah. A new student. Do try to keep up.",
+"d": 3.31,
+"b": 23421,
+"speed": 1.0
+},
+"14cb599f6004e9e5": {
+"t": "Welcome. Please leave your confidence at the door.",
+"say": "Welcome. Please leave your confidence at the door.",
+"d": 3.1,
+"b": 21909,
+"speed": 1.0
+},
+"b22686c7af3cc92d": {
+"t": "Sit. Listen. Be wrong, quietly.",
+"say": "Sit. Listen. Be wrong, quietly.",
+"d": 3.07,
+"b": 21741,
+"speed": 1.0
+},
+"2138fdb27b484f0a": {
+"t": "Good. You are on time, which already puts you ahead of most of the class.",
+"say": "Good. You are on time, which already puts you ahead of most of the class.",
+"d": 4.75,
+"b": 33501,
+"speed": 1.0
+},
+"54eeaec3647c34b1": {
+"t": "Come in, come in. Today's lecture is on everything you think you know.",
+"say": "Come in, come in. Today's lecture is on everything you think you know.",
+"d": 4.51,
+"b": 31821,
+"speed": 1.0
+},
+"2a08197ac2b694e0": {
+"t": "It is the middle of the night. Shouldn't you be revising?",
+"say": "It is the middle of the night. Shouldn't you be revising?",
+"d": 4.34,
+"b": 30645,
+"speed": 0.9
+},
+"72d314fd7bf63cf1": {
+"t": "Awake at this hour? Either dedication or deadlines. Possibly both.",
+"say": "Awake at this hour? Either dedication or deadlines. Possibly both.",
+"d": 6.05,
+"b": 42573,
+"speed": 0.9
+},
+"77a902abfcf8fbd9": {
+"t": "The library is closed, so you came to me. I am flattered.",
+"say": "The library is closed, so you came to me. I am flattered.",
+"d": 4.7,
+"b": 33165,
+"speed": 0.9
+},
+"8b4b1d3a15794a08": {
+"t": "Good morning. I have had no coffee, so be gentle. Or don't.",
+"say": "Good morning. I have had no coffee, so be gentle. Or don't.",
+"d": 4.56,
+"b": 32157,
+"speed": 1.0
+},
+"eec33f7bd08721c7": {
+"t": "An early riser. Rare. Suspicious. Welcome.",
+"say": "An early riser. Rare. Suspicious. Welcome.",
+"d": 3.91,
+"b": 27621,
+"speed": 1.0
+},
+"85748bd283a5d674": {
+"t": "Morning lecture. Everyone is half asleep, including me.",
+"say": "Morning lecture. Everyone is half asleep, including me.",
+"d": 4.18,
+"b": 29469,
+"speed": 1.0
+},
+"ed2c9e1621167f1e": {
+"t": "Class is in session. Try not to embarrass yourself.",
+"say": "Class is in session. Try not to embarrass yourself.",
+"d": 4.58,
+"b": 32325,
+"speed": 0.94
+},
+"43e6a18a4c073526": {
+"t": "First claim. Warm up that brain.",
+"say": "First claim. Warm up that brain.",
+"d": 2.47,
+"b": 17541,
+"speed": 0.94
+},
+"a85d11de1b939cd2": {
+"t": "Let us begin. Pens ready. Or thumbs, in your case.",
+"say": "Let us begin. Pens ready. Or thumbs, in your case.",
+"d": 4.32,
+"b": 30477,
+"speed": 0.94
+},
+"e322d884ecf16038": {
+"t": "Well? Legit or nonsense?",
+"say": "Well? Legit or nonsense?",
+"d": 2.23,
+"b": 15861,
+"speed": 0.94
+},
+"be4c4e53a86e76af": {
+"t": "Think carefully. Or don't. Entertainment either way.",
+"say": "Think carefully. Or don't. Entertainment either way.",
+"d": 4.25,
+"b": 29973,
+"speed": 0.94
+},
+"4ef5f2a4c5426064": {
+"t": "Real, or rubbish?",
+"say": "Real, or rubbish?",
+"d": 1.63,
+"b": 11661,
+"speed": 0.94
+},
+"b2a5266ed3f47030": {
+"t": "Commit to an answer, please.",
+"say": "Commit to an answer, please.",
+"d": 2.35,
+"b": 16701,
+"speed": 0.94
+},
+"638b5bdd33685ed1": {
+"t": "Do take your time. I bill by the hour.",
+"say": "Do take your time. I bill by the hour.",
+"d": 3.7,
+"b": 26109,
+"speed": 0.94
+},
+"168e68e50243f44f": {
+"t": "Mark my words, this one will be in the exam.",
+"say": "Mark my words, this one will be in the exam.",
+"d": 3.14,
+"b": 22245,
+"speed": 0.94
+},
+"6cac4a675cd2638f": {
+"t": "Your classmates would probably guess. Be better than them.",
+"say": "Your classmates would probably guess. Be better than them.",
+"d": 4.25,
+"b": 29973,
+"speed": 0.94
+},
+"87cd58b3ec1fb7e1": {
+"t": "Truth or tall tale?",
+"say": "Truth or tall tale?",
+"d": 1.9,
+"b": 13509,
+"speed": 0.94
+},
+"ba22c067b4ea27ef": {
+"t": "Even the library cat knows this one.",
+"say": "Even the library cat knows this one.",
+"d": 2.78,
+"b": 19725,
+"speed": 0.94
+},
+"2b103e8957751e35": {
+"t": "Go on. Swipe. I can smell the doubt.",
+"say": "Go on. Swipe. I can smell the doubt.",
+"d": 3.38,
+"b": 23925,
+"speed": 0.94
+},
+"f4d5f77d85b31753": {
+"t": "Halfway. Your attendance record is already better than usual.",
+"say": "Halfway. Your attendance record is already better than usual.",
+"d": 4.13,
+"b": 29133,
+"speed": 0.94
+},
+"b5d5f7b77d6b6e49": {
+"t": "Five down. Try to stay awake.",
+"say": "Five down. Try to stay awake.",
+"d": 2.45,
+"b": 17373,
+"speed": 0.94
+},
+"632addfc1185cba8": {
+"t": "Halfway through. My patience is not.",
+"say": "Halfway through. My patience is not.",
+"d": 2.74,
+"b": 19389,
+"speed": 0.94
+},
+"753e585f3fa2a03f": {
+"t": "Final claim. Make it count.",
+"say": "Final claim. Make it count.",
+"d": 2.33,
+"b": 16533,
+"speed": 0.94
+},
+"f30e4d47553f1889": {
+"t": "Last one. Do not choke now.",
+"say": "Last one. Do not choke now.",
+"d": 2.33,
+"b": 16533,
+"speed": 0.94
+},
+"d42ccc5ce2405d0e": {
+"t": "One more and I can finally go for tea.",
+"say": "One more and I can finally go for tea.",
+"d": 3.12,
+"b": 22077,
+"speed": 0.94
+},
+"8fb2fe626a2f0bb6": {
+"t": "Correct. I am as shocked as you are.",
+"say": "Correct. I am as shocked as you are.",
+"d": 2.59,
+"b": 18381,
+"speed": 1.0
+},
+"10d5f70f7b4c8291": {
+"t": "Right. Do not let it go to your head.",
+"say": "Right. Do not let it go to your head.",
+"d": 2.23,
+"b": 15861,
+"speed": 1.0
+},
+"622cdac157198b91": {
+"t": "Yes. Even a broken clock, as they say.",
+"say": "Yes. Even a broken clock, as they say.",
+"d": 3.55,
+"b": 25101,
+"speed": 1.0
+},
+"3c89743314764a5d": {
+"t": "Correct. Suspiciously so.",
+"say": "Correct. Suspiciously so.",
+"d": 2.02,
+"b": 14349,
+"speed": 1.0
+},
+"8ed8504c8fbf3110": {
+"t": "Adequate. Barely.",
+"say": "Adequate. Barely.",
+"d": 1.56,
+"b": 11157,
+"speed": 1.0
+},
+"d0f7d3e1c52aea11": {
+"t": "Right. Someone has been reading.",
+"say": "Right. Someone has been reading.",
+"d": 2.26,
+"b": 16029,
+"speed": 1.0
+},
+"306077af1a955f33": {
+"t": "Correct. Write that down, it will not happen often.",
+"say": "Correct. Write that down, it will not happen often.",
+"d": 3.89,
+"b": 27453,
+"speed": 1.0
+},
+"c1deea2f5f5372bb": {
+"t": "Yes. Your mother would be proud. Mildly.",
+"say": "Yes. Your mother would be proud. Mildly.",
+"d": 3.41,
+"b": 24093,
+"speed": 1.0
+},
+"dd808a613cbd37e9": {
+"t": "Right again. Please stop making me look generous.",
+"say": "Right again. Please stop making me look generous.",
+"d": 2.9,
+"b": 20565,
+"speed": 1.0
+},
+"da4e8d355bec1c81": {
+"t": "Correct. See me after class for a sticker.",
+"say": "Correct. See me after class for a sticker.",
+"d": 2.69,
+"b": 19053,
+"speed": 1.0
+},
+"422ddc274773e7f3": {
+"t": "That was quick. Suspiciously quick.",
+"say": "That was quick. Suspiciously quick.",
+"d": 2.42,
+"b": 17205,
+"speed": 1.0
+},
+"fd575b4da99b84d9": {
+"t": "Instant answer, and correct. Did you peek at my notes?",
+"say": "Instant answer, and correct. Did you peek at my notes?",
+"d": 4.06,
+"b": 28629,
+"speed": 1.0
+},
+"e5d396d594e4c141": {
+"t": "Fast and right. I am watching you.",
+"say": "Fast and right. I am watching you.",
+"d": 2.45,
+"b": 17373,
+"speed": 1.0
+},
+"555a58ef4ebc19a3": {
+"t": "You took your time. But yes, correct.",
+"say": "You took your time. But yes, correct.",
+"d": 3.55,
+"b": 25101,
+"speed": 0.9
+},
+"1de4f2281a28353e": {
+"t": "Correct, eventually. Slow and steady, I suppose.",
+"say": "Correct, eventually. Slow and steady, I suppose.",
+"d": 4.42,
+"b": 31149,
+"speed": 0.9
+},
+"2795fd47076a0983": {
+"t": "The wheels turned. Slowly. But they turned.",
+"say": "The wheels turned. Slowly. But they turned.",
+"d": 3.72,
+"b": 26277,
+"speed": 0.9
+},
+"d726af492c739d5d": {
+"t": "A recovery. How noble.",
+"say": "A recovery. How noble.",
+"d": 2.09,
+"b": 14853,
+"speed": 1.0
+},
+"da8b079306e10af9": {
+"t": "Correct. Redemption looks good on you.",
+"say": "Correct. Redemption looks good on you.",
+"d": 2.62,
+"b": 18549,
+"speed": 1.0
+},
+"bb8990b908874587": {
+"t": "Right. The comeback begins.",
+"say": "Right. The comeback begins.",
+"d": 1.99,
+"b": 14181,
+"speed": 1.0
+},
+"138b6a44df90d288": {
+"t": "Wrong. Please return your imaginary degree.",
+"say": "Wrong. Please return your imaginary degree.",
+"d": 3.43,
+"b": 24261,
+"speed": 0.9
+},
+"789d5bd040b72a3c": {
+"t": "Incorrect. Bold, though.",
+"say": "Incorrect. Bold, though.",
+"d": 2.28,
+"b": 16197,
+"speed": 0.9
+},
+"ecf2a0ac72759c00": {
+"t": "No. I will pretend I did not see that.",
+"say": "No. I will pretend I did not see that.",
+"d": 3.05,
+"b": 21573,
+"speed": 0.9
+},
+"cb427c6b701950c7": {
+"t": "Wrong. Confidence is not a credential.",
+"say": "Wrong. Confidence is not a credential.",
+"d": 3.07,
+"b": 21741,
+"speed": 0.9
+},
+"bc4c73a710353d8f": {
+"t": "Tragic. Fascinating, but tragic.",
+"say": "Tragic. Fascinating, but tragic.",
+"d": 2.76,
+"b": 19557,
+"speed": 0.9
+},
+"00e0bcdff7687d3b": {
+"t": "Wrong. I will note it on your permanent record.",
+"say": "Wrong. I will note it on your permanent record.",
+"d": 3.36,
+"b": 23757,
+"speed": 0.9
+},
+"9f8ce5cc96e3d3fe": {
+"t": "Doctor, heal thyself. That was wrong.",
+"say": "Doctor, heal thyself. That was wrong.",
+"d": 2.86,
+"b": 20229,
+"speed": 0.9
+},
+"885764ba22039c90": {
+"t": "No. Even first years know better. Some of them.",
+"say": "No. Even first years know better. Some of them.",
+"d": 4.2,
+"b": 29637,
+"speed": 0.9
+},
+"1898aec5fecfab0b": {
+"t": "Wrong. This is why we have group assignments.",
+"say": "Wrong. This is why we have group assignments.",
+"d": 3.14,
+"b": 22245,
+"speed": 0.9
+},
+"daa4b2eec9258714": {
+"t": "Incorrect. Do not worry, nobody is watching. Except me.",
+"say": "Incorrect. Do not worry, nobody is watching. Except me.",
+"d": 4.7,
+"b": 33165,
+"speed": 0.9
+},
+"a91812fa6f0182b4": {
+"t": "You did not even read it, did you?",
+"say": "You did not even read it, did you?",
+"d": 2.88,
+"b": 20397,
+"speed": 0.9
+},
+"31cc765ca927b1de": {
+"t": "Wrong. Speed is not a substitute for thinking.",
+"say": "Wrong. Speed is not a substitute for thinking.",
+"d": 3.34,
+"b": 23589,
+"speed": 0.9
+},
+"52361a26ebc205ea": {
+"t": "That was fast. And wrong. Impressive, in its own way.",
+"say": "That was fast. And wrong. Impressive, in its own way.",
+"d": 4.56,
+"b": 32157,
+"speed": 0.9
+},
+"29c3afffd913770f": {
+"t": "Three wrong in a row. A pattern is emerging.",
+"say": "Three wrong in a row. A pattern is emerging.",
+"d": 4.46,
+"b": 31485,
+"speed": 0.9
+},
+"20cd9fbe7d3c9452": {
+"t": "Is this a protest? Because it is working.",
+"say": "Is this a protest? Because it is working.",
+"d": 4.03,
+"b": 28461,
+"speed": 0.9
+},
+"ce9daca8a29c7100": {
+"t": "Wrong again. Consistency is a virtue, I suppose.",
+"say": "Wrong again. Consistency is a virtue, I suppose.",
+"d": 4.7,
+"b": 33165,
+"speed": 0.9
+},
+"8e916eed2393ad8b": {
+"t": "And there goes the streak. Sad.",
+"say": "And there goes the streak. Sad.",
+"d": 3.05,
+"b": 21573,
+"speed": 0.9
+},
+"ad8aedade7b9d829": {
+"t": "Wrong. All that momentum, gone.",
+"say": "Wrong. All that momentum, gone.",
+"d": 3.34,
+"b": 23589,
+"speed": 0.9
+},
+"6b172dafb4ee1fdb": {
+"t": "The streak is dead. A moment of silence.",
+"say": "The streak is dead. A moment of silence.",
+"d": 3.77,
+"b": 26613,
+"speed": 0.9
+},
+"0ad52feb3fbc39ef": {
+"t": "Three in a row? Who taught you?",
+"say": "Three in a row? Who taught you?",
+"d": 2.81,
+"b": 19893,
+"speed": 1.0
+},
+"41e7a240a3d86cf0": {
+"t": "Five. I am beginning to feel threatened.",
+"say": "Five. I am beginning to feel threatened.",
+"d": 2.81,
+"b": 19893,
+"speed": 1.0
+},
+"5d8bef752cab808d": {
+"t": "Eight. You are either brilliant or cheating.",
+"say": "Eight. You are either brilliant or cheating.",
+"d": 2.59,
+"b": 18381,
+"speed": 1.0
+},
+"0566674ad2d34dea": {
+"t": "Perfect score. I demand to see your notes.",
+"say": "Perfect score. I demand to see your notes.",
+"d": 2.95,
+"b": 20901,
+"speed": 1.0
+},
+"b4c1aac5e20a540d": {
+"t": "Flawless. I will be filing a complaint against your brain.",
+"say": "Flawless. I will be filing a complaint against your brain.",
+"d": 3.7,
+"b": 26109,
+"speed": 1.0
+},
+"ac64f15f971f7855": {
+"t": "Remarkable. You may sit near the front.",
+"say": "Remarkable. You may sit near the front.",
+"d": 2.57,
+"b": 18213,
+"speed": 1.0
+},
+"dbf771d935a77d1f": {
+"t": "Nine. I would say ten but I have my pride.",
+"say": "Nine. I would say ten but I have my pride.",
+"d": 2.95,
+"b": 20901,
+"speed": 1.0
+},
+"7ed6ad2824416336": {
+"t": "Respectable. Your mother would be mildly proud.",
+"say": "Respectable. Your mother would be mildly proud.",
+"d": 3.12,
+"b": 22077,
+"speed": 0.94
+},
+"eae0f981c3363857": {
+"t": "Seven or eight. Solid. Unremarkable. Solid.",
+"say": "Seven or eight. Solid. Unremarkable. Solid.",
+"d": 4.3,
+"b": 30309,
+"speed": 0.94
+},
+"1c1c25bee9f03c10": {
+"t": "Adequate. The bar was low and you stepped over it.",
+"say": "Adequate. The bar was low and you stepped over it.",
+"d": 3.26,
+"b": 23085,
+"speed": 0.94
+},
+"0d3df20713597e49": {
+"t": "A pass. Barely. I will allow it.",
+"say": "A pass. Barely. I will allow it.",
+"d": 3.14,
+"b": 22245,
+"speed": 0.94
+},
+"749165707027d6b0": {
+"t": "A bold performance. Wrong, but bold.",
+"say": "A bold performance. Wrong, but bold.",
+"d": 3.48,
+"b": 24597,
+"speed": 0.9
+},
+"96bc573a32877314": {
+"t": "You tried. Nobody can take that from you. I will try.",
+"say": "You tried. Nobody can take that from you. I will try.",
+"d": 4.49,
+"b": 31653,
+"speed": 0.9
+},
+"7e2c43a02f93ce5e": {
+"t": "Class dismissed. Possibly permanently.",
+"say": "Class dismissed. Possibly permanently.",
+"d": 2.83,
+"b": 20061,
+"speed": 0.9
+},
+"e49a3b196c49c7e9": {
+"t": "I have seen better results from guessing. Actually, you were worse than guessing.",
+"say": "I have seen better results from guessing. Actually, you were worse than guessing.",
+"d": 5.62,
+"b": 39549,
+"speed": 0.9
+},
+"d2a11410c51ca994": {
+"t": "Time. I would say you ran out of it, but I suspect you misplaced it.",
+"say": "Time. I would say you ran out of it, but I suspect you misplaced it.",
+"d": 5.18,
+"b": 36525,
+"speed": 0.9
+},
+"85508295546331e5": {
+"t": "The bell has rung. Your answers remain under investigation.",
+"say": "The bell has rung. Your answers remain under investigation.",
+"d": 5.23,
+"b": 36861,
+"speed": 0.9
+},
+"8bef559e5e809594": {
+"t": "A minute has passed. Your academic prospects have not.",
+"say": "A minute has passed. Your academic prospects have not.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.9
+},
+"afa5b96557d24679": {
+"t": "Time is up. At least one of us has been productive.",
+"say": "Time is up. At least one of us has been productive.",
+"d": 3.48,
+"b": 24597,
+"speed": 0.9
+},
+"7793e102a4927da8": {
+"t": "A perfect score. I shall deny this happened if asked.",
+"say": "A perfect score. I shall deny this happened if asked.",
+"d": 3.36,
+"b": 23757,
+"speed": 1.0
+},
+"35e729dfe71f004f": {
+"t": "Ten out of ten. You may borrow my good pen. Supervised.",
+"say": "Ten out of ten. You may borrow my good pen. Supervised.",
+"d": 5.02,
+"b": 35349,
+"speed": 1.0
+},
+"35ae0c8f0cc58353": {
+"t": "Magnificent. I dislike how much I enjoyed that.",
+"say": "Magnificent. I dislike how much I enjoyed that.",
+"d": 3.26,
+"b": 23085,
+"speed": 1.0
+},
+"c53011a375e20da1": {
+"t": "A challenger. Excellent. I do enjoy a public examination.",
+"say": "A challenger. Excellent. I do enjoy a public examination.",
+"d": 4.8,
+"b": 33837,
+"speed": 1.0
+},
+"6f0ad87e5dd76bf2": {
+"t": "Bring me your finest rival. I have sharpened my red pen.",
+"say": "Bring me your finest rival. I have sharpened my red pen.",
+"d": 4.2,
+"b": 29637,
+"speed": 1.0
+},
+"dbbac2b8a2cf824e": {
+"t": "Voice restored. Do try to keep up.",
+"say": "Voice restored. Do try to keep up.",
+"d": 2.83,
+"b": 20061,
+"speed": 0.94
+},
+"81fe2d9e2cbc8c16": {
+"t": "Good day. I am your professor, and I shall be judging you shortly.",
+"say": "Good day. I am your professor, and I shall be judging you shortly.",
+"d": 5.28,
+"b": 37197,
+"speed": 0.94
+},
+"0828717d93674ff1": {
+"t": "Octopuses have three hearts.",
+"say": "Octopuses have three hearts.",
+"d": 2.35,
+"b": 16701,
+"speed": 0.95
+},
+"c80826004102c97a": {
+"t": "Humans only use 10% of their brains.",
+"say": "Humans only use ten percent of their brains.",
+"d": 3.24,
+"b": 22917,
+"speed": 0.95
+},
+"af2a3bb8ad1e9208": {
+"t": "Oxford University is older than the Aztec Empire.",
+"say": "Oxford University is older than the Aztec Empire.",
+"d": 3.84,
+"b": 27117,
+"speed": 0.95
+},
+"39814777598d22c1": {
+"t": "Vikings wore horned helmets into battle.",
+"say": "Vikings wore horned helmets into battle.",
+"d": 2.95,
+"b": 20901,
+"speed": 0.95
+},
+"92df706d1d4128b9": {
+"t": "A day on Venus is longer than its year.",
+"say": "A day on Venus is longer than its year.",
+"d": 2.95,
+"b": 20901,
+"speed": 0.95
+},
+"7eec2c462f21fed6": {
+"t": "Goldfish have a three-second memory.",
+"say": "Goldfish have a three-second memory.",
+"d": 2.83,
+"b": 20061,
+"speed": 0.95
+},
+"b86864681827b1f2": {
+"t": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+"say": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+"d": 5.95,
+"b": 41901,
+"speed": 0.95
+},
+"b3517d82be50b744": {
+"t": "Lightning never strikes the same place twice.",
+"say": "Lightning never strikes the same place twice.",
+"d": 3.14,
+"b": 22245,
+"speed": 0.95
+},
+"7950ab07f00ccd9d": {
+"t": "Wombats produce cube-shaped droppings.",
+"say": "Wombats produce cube-shaped droppings.",
+"d": 2.54,
+"b": 18045,
+"speed": 0.95
+},
+"2a6ea14652f701a4": {
+"t": "The Great Wall of China is visible from space with the naked eye.",
+"say": "The Great Wall of China is visible from space with the naked eye.",
+"d": 4.39,
+"b": 30981,
+"speed": 0.95
+},
+"a32af7fed97df042": {
+"t": "Bananas are berries, but strawberries are not.",
+"say": "Bananas are berries, but strawberries are not.",
+"d": 3.0,
+"b": 21237,
+"speed": 0.95
+},
+"29d859f84edffd42": {
+"t": "Napoleon was unusually short for a man of his time.",
+"say": "Napoleon was unusually short for a man of his time.",
+"d": 3.65,
+"b": 25773,
+"speed": 0.95
+},
+"8a2bf4366e27706c": {
+"t": "Sharks existed before trees did.",
+"say": "Sharks existed before trees did.",
+"d": 2.66,
+"b": 18885,
+"speed": 0.95
+},
+"dd8e13f2070f1ae8": {
+"t": "Shaving makes hair grow back thicker and darker.",
+"say": "Shaving makes hair grow back thicker and darker.",
+"d": 3.12,
+"b": 22077,
+"speed": 0.95
+},
+"8894abc2056b158a": {
+"t": "Scotland's national animal is the unicorn.",
+"say": "Scotland's national animal is the unicorn.",
+"d": 3.14,
+"b": 22245,
+"speed": 0.95
+},
+"db825dcf56ecd5cd": {
+"t": "Different regions of the tongue taste only sweet, salty, sour or bitter.",
+"say": "Different regions of the tongue taste only sweet, salty, sour or bitter.",
+"d": 5.5,
+"b": 38709,
+"speed": 0.95
+},
+"799e797d0d26506f": {
+"t": "Nintendo was founded in 1889 as a playing card company.",
+"say": "Nintendo was founded in eighteen eighty-nine as a playing card company.",
+"d": 4.94,
+"b": 34845,
+"speed": 0.95
+},
+"3c9d471067ca2588": {
+"t": "Cracking your knuckles causes arthritis.",
+"say": "Cracking your knuckles causes arthritis.",
+"d": 3.17,
+"b": 22413,
+"speed": 0.95
+},
+"016247c336e71231": {
+"t": "There is a jellyfish that can revert to its juvenile form and potentially avoid dying of old age.",
+"say": "There is a jellyfish that can revert to its juvenile form and potentially avoid dying of old age.",
+"d": 6.6,
+"b": 46437,
+"speed": 0.95
+},
+"b0f40c7b46affed9": {
+"t": "Bulls charge at red because the colour enrages them.",
+"say": "Bulls charge at red because the colour enrages them.",
+"d": 3.46,
+"b": 24429,
+"speed": 0.95
+},
+"b485dc1ba65d8f63": {
+"t": "The shortest war in recorded history lasted under an hour.",
+"say": "The shortest war in recorded history lasted under an hour.",
+"d": 4.15,
+"b": 29301,
+"speed": 0.95
+},
+"19122e0a6b1a172c": {
+"t": "Old church windows are thicker at the bottom because glass slowly flows downward over centuries.",
+"say": "Old church windows are thicker at the bottom because glass slowly flows downward over centuries.",
+"d": 6.12,
+"b": 43077,
+"speed": 0.95
+},
+"df66649f979079f3": {
+"t": "Sea otters sometimes hold hands while sleeping so they do not drift apart.",
+"say": "Sea otters sometimes hold hands while sleeping so they do not drift apart.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.95
+},
+"c88c09c209afa328": {
+"t": "The average person swallows eight spiders a year while asleep.",
+"say": "The average person swallows eight spiders a year while asleep.",
+"d": 3.84,
+"b": 27117,
+"speed": 0.95
+},
+"7766983997fdca09": {
+"t": "At their closest, Russia and the United States are less than 5 kilometres apart.",
+"say": "At their closest, Russia and the United States are less than five kilometres apart.",
+"d": 5.54,
+"b": 39045,
+"speed": 0.95
+},
+"44324c20da06271e": {
+"t": "Ostriches bury their heads in the sand when frightened.",
+"say": "Ostriches bury their heads in the sand when frightened.",
+"d": 3.6,
+"b": 25437,
+"speed": 0.95
+},
+"5289eda1e398aa99": {
+"t": "Crows can recognise individual human faces and remember who treated them badly.",
+"say": "Crows can recognise individual human faces and remember who treated them badly.",
+"d": 5.66,
+"b": 39885,
+"speed": 0.95
+},
+"433b2b3e1207e516": {
+"t": "Albert Einstein failed mathematics at school.",
+"say": "Albert Einstein failed mathematics at school.",
+"d": 3.19,
+"b": 22581,
+"speed": 0.95
+},
+"a4280a6d05258d83": {
+"t": "The lining of your stomach and intestines is continually renewed, with turnover taking a week or less.",
+"say": "The lining of your stomach and intestines is continually renewed, with turnover taking a week or less.",
+"d": 7.39,
+"b": 51981,
+"speed": 0.95
+},
+"6c360e0188cb9e3b": {
+"t": "Mount Everest is the tallest mountain on Earth when measured from base to peak.",
+"say": "Mount Everest is the tallest mountain on Earth when measured from base to peak.",
+"d": 5.06,
+"b": 35685,
+"speed": 0.95
+},
+"e4e95885826f58fb": {
+"t": "Mantis shrimp have more types of colour-detecting cells in their eyes than humans do.",
+"say": "Mantis shrimp have more types of colour-detecting cells in their eyes than humans do.",
+"d": 5.35,
+"b": 37701,
+"speed": 0.95
+},
+"a95f86456d3a61c1": {
+"t": "Sugar makes children hyperactive.",
+"say": "Sugar makes children hyperactive.",
+"d": 2.52,
+"b": 17877,
+"speed": 0.95
+},
+"ff321c4faf5474f5": {
+"t": "Australia has more than 300,000 feral camels.",
+"say": "Australia has more than three hundred thousand feral camels.",
+"d": 3.89,
+"b": 27453,
+"speed": 0.95
+},
+"eefda9544ca477dc": {
+"t": "Educated people in medieval Europe widely believed the Earth was flat.",
+"say": "Educated people in medieval Europe widely believed the Earth was flat.",
+"d": 4.97,
+"b": 35013,
+"speed": 0.95
+},
+"c47d93f2b98e6f12": {
+"t": "Blood in your veins is blue until it touches oxygen.",
+"say": "Blood in your veins is blue until it touches oxygen.",
+"d": 3.77,
+"b": 26613,
+"speed": 0.95
+},
+"a7653f32b8b5aebe": {
+"t": "Honey can last for thousands of years without spoiling.",
+"say": "Honey can last for thousands of years without spoiling.",
+"d": 3.38,
+"b": 23925,
+"speed": 0.95
+},
+"5c9c7380bc8a24fa": {
+"t": "Chameleons change colour mainly to blend in with their surroundings.",
+"say": "Chameleons change colour mainly to blend in with their surroundings.",
+"d": 4.51,
+"b": 31821,
+"speed": 0.95
+},
+"2102f50ae8f71cd4": {
+"t": "Bats are blind.",
+"say": "Bats are blind.",
+"d": 1.56,
+"b": 11157,
+"speed": 0.95
+},
+"e1f5bba27db6575c": {
+"t": "Lemmings throw themselves off cliffs in mass suicide.",
+"say": "Lemmings throw themselves off cliffs in mass suicide.",
+"d": 3.5,
+"b": 24765,
+"speed": 0.95
+},
+"82dbaef9626f4687": {
+"t": "A group of crows is called a murder.",
+"say": "A group of crows is called a murder.",
+"d": 2.88,
+"b": 20397,
+"speed": 0.95
+},
+"14cb5b3d6c3ca783": {
+"t": "The bee hummingbird weighs about 1.95 grams.",
+"say": "The bee hummingbird weighs about one point nine five grams.",
+"d": 3.91,
+"b": 27621,
+"speed": 0.95
+},
+"0a936e5f94c67c11": {
+"t": "Hummingbirds are the only vertebrates capable of sustained hovering.",
+"say": "Hummingbirds are the only vertebrates capable of sustained hovering.",
+"d": 4.3,
+"b": 30309,
+"speed": 0.95
+},
+"ca381c7024428638": {
+"t": "Hummingbirds can fly backwards and upside down.",
+"say": "Hummingbirds can fly backwards and upside down.",
+"d": 3.19,
+"b": 22581,
+"speed": 0.95
+},
+"46debdb504af44dd": {
+"t": "Ruby-throated hummingbirds can cross the Gulf of Mexico in a single flight lasting around 18 to 20 hours.",
+"say": "Ruby-throated hummingbirds can cross the Gulf of Mexico in a single flight lasting around eighteen to twenty hours.",
+"d": 7.68,
+"b": 53997,
+"speed": 0.95
+},
+"d50710ec145ad4c0": {
+"t": "A hummingbird's wings can beat more than 200 times per second during a courtship dive.",
+"say": "A hummingbird's wings can beat more than two hundred times per second during a courtship dive.",
+"d": 5.64,
+"b": 39717,
+"speed": 0.95
+},
+"21eba45d45a6b567": {
+"t": "A hummingbird's heart can beat more than 1,200 times per minute while it is flying.",
+"say": "A hummingbird's heart can beat more than one thousand two hundred times per minute while it is flying.",
+"d": 5.59,
+"b": 39381,
+"speed": 0.95
+},
+"8b4a0b4a51219826": {
+"t": "Ruby-throated hummingbirds can walk normally across the ground like sparrows.",
+"say": "Ruby-throated hummingbirds can walk normally across the ground like sparrows.",
+"d": 4.92,
+"b": 34677,
+"speed": 0.95
+},
+"265f98a17762affb": {
+"t": "Hummingbirds can only fly forwards.",
+"say": "Hummingbirds can only fly forwards.",
+"d": 2.69,
+"b": 19053,
+"speed": 0.95
+},
+"f9b87c1b334da873": {
+"t": "A hummingbird generates lift only on the downstroke; its upstroke contributes nothing to hovering.",
+"say": "A hummingbird generates lift only on the downstroke; its upstroke contributes nothing to hovering.",
+"d": 6.58,
+"b": 46269,
+"speed": 0.95
+},
+"8c795a3f17292d0d": {
+"t": "A ruby-throated hummingbird's migration across the Gulf of Mexico is always broken into several short flights with landings on oil rigs.",
+"say": "A ruby-throated hummingbird's migration across the Gulf of Mexico is always broken into several short flights with landings on oil rigs.",
+"d": 9.53,
+"b": 66933,
+"speed": 0.95
+},
+"331f1bec083f0c9c": {
+"t": "There are eight planets in our solar system.",
+"say": "There are eight planets in our solar system.",
+"d": 2.81,
+"b": 19893,
+"speed": 0.95
+},
+"2584c52eaf100652": {
+"t": "The Sun contains more than 99 percent of the matter available in the solar system's original cloud.",
+"say": "The Sun contains more than ninety-nine percent of the matter available in the solar system's original cloud.",
+"d": 6.86,
+"b": 48285,
+"speed": 0.95
+},
+"7131c4c998fb6435": {
+"t": "Astronomers have directly photographed the Oort Cloud.",
+"say": "Astronomers have directly photographed the Oort Cloud.",
+"d": 3.6,
+"b": 25437,
+"speed": 0.95
+},
+"6d15989c4c1b5a7c": {
+"t": "Pluto has five known moons.",
+"say": "Pluto has five known moons.",
+"d": 2.35,
+"b": 16701,
+"speed": 0.95
+},
+"6805c735bcfc45cf": {
+"t": "Mercury and Venus are the only two planets in our solar system without moons.",
+"say": "Mercury and Venus are the only two planets in our solar system without moons.",
+"d": 5.21,
+"b": 36693,
+"speed": 0.95
+},
+"4bec9aed4650c40f": {
+"t": "Our solar system takes about 230 million years to orbit the centre of the Milky Way.",
+"say": "Our solar system takes about two hundred and thirty million years to orbit the centre of the Milky Way.",
+"d": 6.55,
+"b": 46101,
+"speed": 0.95
+},
+"9f6b7b3b0f0fefb3": {
+"t": "Jupiter completes one rotation in about 9.9 hours.",
+"say": "Jupiter completes one rotation in about nine point nine hours.",
+"d": 4.49,
+"b": 31653,
+"speed": 0.95
+},
+"67d8d8f233034b34": {
+"t": "Jupiter takes longer than 24 hours to rotate once on its axis.",
+"say": "Jupiter takes longer than twenty-four hours to rotate once on its axis.",
+"d": 5.26,
+"b": 37029,
+"speed": 0.95
+},
+"935b6f9c4842c3aa": {
+"t": "The Oort Cloud is a giant spherical shell surrounding the solar system, but its existence is inferred rather than directly observed.",
+"say": "The Oort Cloud is a giant spherical shell surrounding the solar system, but its existence is inferred rather than directly observed.",
+"d": 8.86,
+"b": 62229,
+"speed": 0.95
+},
+"16713f3418f3b154": {
+"t": "The solar system formed about 4.6 billion years ago.",
+"say": "The solar system formed about four point six billion years ago.",
+"d": 4.37,
+"b": 30813,
+"speed": 0.95
+},
+"3e56493e32fb4e46": {
+"t": "Samuel Morse sent the famous first telegraph message on 24 May 1844.",
+"say": "Samuel Morse sent the famous first telegraph message on twenty-four May eighteen forty-four.",
+"d": 6.19,
+"b": 43581,
+"speed": 0.95
+},
+"76cd66a5b7e3f1ff": {
+"t": "Morse's first famous telegraph message travelled from Washington, D.C., to Baltimore.",
+"say": "Morse's first famous telegraph message travelled from Washington, D.C., to Baltimore.",
+"d": 6.26,
+"b": 44085,
+"speed": 0.95
+},
+"e509bc16f2184b9a": {
+"t": "Morse Code gives frequently used letters shorter codes than rare letters.",
+"say": "Morse Code gives frequently used letters shorter codes than rare letters.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.95
+},
+"b4c1c232dd8c6a96": {
+"t": "Morse Code was designed so the most common letters take the longest sequences of dots and dashes.",
+"say": "Morse Code was designed so the most common letters take the longest sequences of dots and dashes.",
+"d": 6.38,
+"b": 44925,
+"speed": 0.95
+},
+"aa948e80c9a9dcd4": {
+"t": "Alexander Graham Bell's successful telephone experiment with intelligible speech took place on 10 March 1876.",
+"say": "Alexander Graham Bell's successful telephone experiment with intelligible speech took place on ten March eighteen seventy-six.",
+"d": 8.57,
+"b": 60213,
+"speed": 0.95
+},
+"75ad52d4a9635d5e": {
+"t": "Alexander Graham Bell's first famous telephone words were 'Mr. Watson, come here, I want to see you.'.",
+"say": "Alexander Graham Bell's first famous telephone words were Mr. Watson, come here, I want to see you..",
+"d": 6.96,
+"b": 48957,
+"speed": 0.95
+},
+"bf6346ca1ef8e598": {
+"t": "Alexander Graham Bell received his telephone patent on 7 March 1876.",
+"say": "Alexander Graham Bell received his telephone patent on seven March eighteen seventy-six.",
+"d": 6.22,
+"b": 43749,
+"speed": 0.95
+},
+"ddb276107df2a432": {
+"t": "The first words Alexander Graham Bell spoke over his working telephone were 'Hello, world.'.",
+"say": "The first words Alexander Graham Bell spoke over his working telephone were Hello, world..",
+"d": 6.34,
+"b": 44589,
+"speed": 0.95
+},
+"43fa3ade207dd7d2": {
+"t": "The Wright brothers' first successful powered flight took place on 17 December 1903.",
+"say": "The Wright brothers first successful powered flight took place on seventeen December nineteen oh-three.",
+"d": 6.34,
+"b": 44589,
+"speed": 0.95
+},
+"d3f6dccda18020d3": {
+"t": "The Wright brothers' first flight lasted 12 seconds and travelled 120 feet.",
+"say": "The Wright brothers first flight lasted twelve seconds and travelled one hundred and twenty feet.",
+"d": 5.71,
+"b": 40221,
+"speed": 0.95
+},
+"0d84d39ceccc9f46": {
+"t": "Before building their aircraft, the Wright brothers operated a bicycle shop and factory.",
+"say": "Before building their aircraft, the Wright brothers operated a bicycle shop and factory.",
+"d": 5.4,
+"b": 38037,
+"speed": 0.95
+},
+"874ae497054d581d": {
+"t": "The Wright brothers' first powered flight happened in 1908.",
+"say": "The Wright brothers first powered flight happened in nineteen oh-eight.",
+"d": 3.94,
+"b": 27789,
+"speed": 0.95
+},
+"3140b025dc2b3f6d": {
+"t": "The first successful telephone experiment with intelligible speech happened in 1876.",
+"say": "The first successful telephone experiment with intelligible speech happened in eighteen seventy-six.",
+"d": 6.5,
+"b": 45765,
+"speed": 0.95
+},
+"4601562b4f2ed67d": {
+"t": "Morse's famous first telegraph message was 'Hello, Baltimore.'.",
+"say": "Morse's famous first telegraph message was Hello, Baltimore..",
+"d": 4.87,
+"b": 34341,
+"speed": 0.95
+},
+"5149b6bc6b9b3450": {
+"t": "The first flight of the Wright brothers' aircraft travelled more than a mile.",
+"say": "The first flight of the Wright brothers aircraft travelled more than a mile.",
+"d": 4.42,
+"b": 31149,
+"speed": 0.95
+},
+"4adc23e2ae1b8faa": {
+"t": "An ostrich can sprint at up to about 43 miles per hour.",
+"say": "An ostrich can sprint at up to about forty-three miles per hour.",
+"d": 4.46,
+"b": 31485,
+"speed": 0.95
+},
+"246a2e57988c6323": {
+"t": "Lemmings deliberately throw themselves off cliffs as a form of mass suicide.",
+"say": "Lemmings deliberately throw themselves off cliffs as a form of mass suicide.",
+"d": 4.99,
+"b": 35181,
+"speed": 0.95
+},
+"c41dafbe607c342e": {
+"t": "Chameleons change colour exclusively to camouflage themselves against their surroundings.",
+"say": "Chameleons change colour exclusively to camouflage themselves against their surroundings.",
+"d": 5.81,
+"b": 40893,
+"speed": 0.95
+},
+"0a2694dc72a505c8": {
+"t": "Bats are completely blind.",
+"say": "Bats are completely blind.",
+"d": 2.09,
+"b": 14853,
+"speed": 0.95
+},
+"2329ef3b37cd7545": {
+"t": "Ostriches sometimes lower their heads close to the ground while tending their nests.",
+"say": "Ostriches sometimes lower their heads close to the ground while tending their nests.",
+"d": 4.97,
+"b": 35013,
+"speed": 0.95
+}
+}
+}

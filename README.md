@@ -14,16 +14,15 @@ npx serve .
 
 Open the local URL printed by the command. You can also use another static file server. Do not open `index.html` directly as a `file://` URL because the game loads `claims.json` with `fetch()`.
 
-## Neural voice
+## Professor voice
 
-The game uses Kokoro-82M via `kokoro-js` in the browser. Open `voice-lab.html` to audition the four British male presets and save your preferred voice. See [VOICE_PROVIDER.md](VOICE_PROVIDER.md) for model loading, browser support, fallback behaviour, and limitations.
+The professor's lines are **pre-recorded**: every line he can say (92 reactions, 80 claims, a few fixed lines) is rendered once into a small MP3 in `voice/` and simply played back. There is no model to download, no WebGPU, and no API key at play time, so it behaves the same on every phone.
 
-- Default voice: `bm_george` (British male)
-- Other British male presets: `bm_fable`, `bm_daniel`, `bm_lewis`
-- WebGPU first, WebAssembly fallback
-- First use downloads the model; subsequent visits may use the browser cache
-- No ElevenLabs API key or backend required
-
+- Voice: Kokoro v1.0 `bm_george` (British male), rendered locally with sherpa-onnx. Output is about 5 MB in total.
+- If a line has no recording (for example you added a line and have not re-rendered), the browser's own speech engine reads it instead. If neither works the captions still show.
+- The speaker button mutes the voice; the settings sheet (gear) also controls music and sound effects separately.
+- Lip-sync is driven from the audio itself.
+- See [VOICE_PROVIDER.md](VOICE_PROVIDER.md) for how to add or change lines and re-record.
 ## Deploy to Cloudflare Workers Static Assets
 
 The existing static-assets Worker deployment is suitable. The Worker serves the game files; neural speech inference runs in each player's browser.
@@ -44,7 +43,7 @@ The `.assetsignore` file excludes development notes, tests, and scripts from the
 npm test
 ```
 
-The automated tests cover the daily schedule and static neural-voice integration checks. They do not replace testing speech playback on real browsers/devices.
+The automated tests cover the daily schedule and the recorded voice (every spoken line has a clip, JS/Python hashes agree, fallback paths exist). They do not replace testing speech playback on real browsers/devices.
 
 ## Project files
 
@@ -53,29 +52,15 @@ The automated tests cover the daily schedule and static neural-voice integration
 - `claims.json` — claim data
 - `generate_claims.py` — claim authoring utility (development only)
 - `tests/` — automated checks
-- `VOICE_PROVIDER.md` — neural voice technical notes
+- `voice/` — pre-recorded professor voice clips and `manifest.json`
+- `tools/render_voice.py` — re-records the voice clips (development only)
+- `VOICE_PROVIDER.md` — how the recorded voice works and how to change it
 - `CLAIMS_AUDIT.md` — claim review notes
 - `CHANGELOG.md` — project changes
 
 
-## Cloudflare deployment (neural voice)
+## Deployment
 
-This project includes a Cloudflare Worker entry point (`worker.js`) and
-`wrangler.jsonc`. Keep the static asset directory at `.` for this project.
-The Worker serves the site and proxies only the public Kokoro model files
-through the same origin at `/hf/`. This avoids browser CORS failures caused
-by cross-origin Hugging Face/Xet redirects. It is not an open proxy: only the
-configured Kokoro model path is allowed.
+The game is a static site. Any static host works (Cloudflare, GitHub Pages, Netlify). With Cloudflare, `wrangler.jsonc` serves the repository root; `.assetsignore` keeps developer files (tests, tools, docs) out of the public site while `voice/` is served. Deploy with `npx wrangler deploy`, or push to GitHub if Cloudflare is connected.
 
-Deploy from the repository root with:
-
-```bash
-npx wrangler deploy
-```
-
-If Cloudflare is connected to GitHub, commit and push the updated files and
-let the configured build command run. The Worker needs its `ASSETS` binding,
-which is declared in `wrangler.jsonc`.
-
-The model is downloaded only after the user previews or hears the neural voice.
-The browser and CDN cache model files for later use.
+`worker.js` still contains a `/hf/` proxy route that was only needed for the old in-browser neural voice. Nothing uses it any more and it can be removed.

@@ -8,12 +8,13 @@
 - Speech now waits for a user gesture with a visible "Tap anywhere to hear the professor" chip, instead of failing silently in Chrome and Safari.
 - The 60-second clock now pauses while the settings sheet is open.
 
-**Voice**
-- Browser voice: ranks voices (Edge "Natural" British voices, Daniel, Google UK English Male first; female and non-English last), splits lines into sentences with comic pauses, raises pitch on questions, and has a watchdog that reports when the browser accepts speech but produces no sound.
-- Neural voice (Kokoro) is a per-line upgrade with a latency budget. If a line is late or fails, the browser voice takes over for that line. Auto mode only downloads it on a desktop with WebGPU; phones opt in from Settings.
-- New Settings sheet (gear icon): voice on/off, engine (Auto/Browser/Neural), browser-voice picker, live status and download progress, "Hear the professor" test, music and sound-effects toggles (moved from the top bar).
-- Music ducks under speech. The next claim's audio is pre-generated while you decide.
-- Lip sync: word and syllable timed mouth with vowel shapes (browser voice), spectrum-based mouth shape (neural voice).
+**Voice (revised: recorded, not live)**
+- The professor's lines are now pre-recorded MP3s in `voice/` (174 clips, about 11.6 minutes, 4.9 MB), rendered once with Kokoro v1.0 `bm_george` by `tools/render_voice.py`. No model download, WebGPU or API key at play time. The live in-browser neural voice and its settings were removed.
+- Playback: fetch, decode, play with lip-sync from the audio, music ducks under speech. The next claim is warmed in the background and reactions are cached gently after the first tap.
+- Fallback: any line without a clip is read by the browser voice (ranked to prefer British male voices, sentence-chunked with pauses); if that is unavailable, captions only. A watchdog reports when the browser accepts speech but makes no sound.
+- Pronunciation safety net: the renderer derives missing inflections from base words and refuses to render if any word has no pronunciation (sherpa-onnx otherwise silently drops words).
+- Settings sheet (gear): professor voice on/off (mute), status line, "Hear the professor", music and sound-effects toggles.
+- `npm test` fails if any spoken line has no recorded clip.
 
 **Animation**
 - Spring-driven pose system with overshoot instead of simple damping.
