@@ -1,5 +1,28 @@
 # Change log
 
+## Voice and animation pass
+
+**Fixed**
+- Startup crash: `mobileGPU` was declared inside a `try` block but used after it, so `Scene3D.init` threw on every device and the game never reached the home screen (no professor, no voice).
+- The first spoken line no longer waits on a ~90 MB neural download. The browser voice speaks immediately; the neural voice upgrades silently in the background.
+- Speech now waits for a user gesture with a visible "Tap anywhere to hear the professor" chip, instead of failing silently in Chrome and Safari.
+- The 60-second clock now pauses while the settings sheet is open.
+
+**Voice**
+- Browser voice: ranks voices (Edge "Natural" British voices, Daniel, Google UK English Male first; female and non-English last), splits lines into sentences with comic pauses, raises pitch on questions, and has a watchdog that reports when the browser accepts speech but produces no sound.
+- Neural voice (Kokoro) is a per-line upgrade with a latency budget. If a line is late or fails, the browser voice takes over for that line. Auto mode only downloads it on a desktop with WebGPU; phones opt in from Settings.
+- New Settings sheet (gear icon): voice on/off, engine (Auto/Browser/Neural), browser-voice picker, live status and download progress, "Hear the professor" test, music and sound-effects toggles (moved from the top bar).
+- Music ducks under speech. The next claim's audio is pre-generated while you decide.
+- Lip sync: word and syllable timed mouth with vowel shapes (browser voice), spectrum-based mouth shape (neural voice).
+
+**Animation**
+- Spring-driven pose system with overshoot instead of simple damping.
+- Real eyelids (blinks, double blinks, half-lidded sarcasm), bushier independent eyebrows, teeth, and fingered hands (curl, pointing, wrist roll, finger drumming).
+- Eye contact with micro-saccades, thoughtful glances away, and gaze that follows the pointer and the card you drag.
+- Speech-synced gesture beats (open palm, chop, point, flick, lift).
+- Idle behaviours: adjusts glasses, consults notes, checks watch, strokes chin, clears throat, scans the room, tugs lapel.
+- New or rebuilt moods: welcome, present, wait, impressed, disappointed, disbelief, facepalm, laugh, sarcastic, shrug, final. Wrong answers now pick from several reactions.
+
 ## Premium transformation build
 
 - Preserved the original custom Three.js professor, lecture-hall scene, procedural animation, and audio engine.

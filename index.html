@@ -105,6 +105,31 @@ button.ghost{border-color:rgba(216,179,107,.7);color:#e2c17e;background:rgba(18,
 @media(max-width:380px){#ui{padding-left:12px;padding-right:12px}#hud{left:9px;right:9px}.pill{font-size:.78rem;padding:6px 9px}#mute,#voice,#music{width:34px;height:34px}h1{font-size:2.35rem}.card p{font-size:1.12rem}.btns button{font-size:.96rem}}
 @media(prefers-reduced-motion:reduce){.timer.urgent{animation:none}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* ---- settings sheet + voice chip ---- */
+#voice,#cog{width:38px;height:38px;padding:0;border-radius:12px;display:grid;place-items:center;cursor:pointer;background:rgba(13,12,12,.78);border:1px solid rgba(216,179,107,.35);color:#e7d4ad;font-size:1rem;font-family:inherit;transition:transform .15s}
+#voice:active,#cog:active{transform:scale(.92)}
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,5,5,.66);backdrop-filter:blur(3px)}
+.sheet[hidden]{display:none}
+.sheetBox{width:100%;max-width:520px;max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#201915,#15110f);border:1px solid rgba(216,179,107,.3);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));color:#eadfca;animation:sheetUp .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheetHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:1.1rem;color:#e3c17d}
+.sheetHead button{background:none;border:0;color:#cbb88f;font-size:1.2rem;padding:8px;cursor:pointer}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(216,179,107,.12)}
+.sheet .row.col{flex-direction:column;align-items:stretch;gap:6px}
+.sheet select{width:100%;background:#0f0c0b;color:#eadfca;border:1px solid rgba(216,179,107,.35);border-radius:9px;padding:10px;font-family:inherit;font-size:.95rem}
+.tog{min-width:74px;padding:9px 14px;border-radius:999px;border:1px solid rgba(216,179,107,.45);background:transparent;color:#cdb98f;font-family:inherit;font-size:.9rem;cursor:pointer}
+.tog.on{background:linear-gradient(180deg,#ead19a,#c69c58);color:#251c13;border-color:transparent;font-weight:bold}
+.seg{display:flex;border:1px solid rgba(216,179,107,.45);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;border:0;color:#cdb98f;padding:9px 12px;font-family:inherit;font-size:.88rem;cursor:pointer}
+.seg button.on{background:#d8b36b;color:#251c13;font-weight:bold}
+.vstat{margin:10px 0 6px;font-size:.92rem;line-height:1.45;color:#eadfca}.vstat.warn{color:#f0b3a6}.vstat.ok{color:#a8d8b3}
+.vbar{height:5px;border-radius:5px;background:#34291f;overflow:hidden;margin:4px 0 8px}.vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9c7541,#e5c27b);transition:width .4s}
+.vhint{margin:4px 0 12px;font-size:.8rem;line-height:1.45;color:#a99879}
+button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
+.tapchip{display:inline-block;margin:8px auto 0;padding:6px 14px;border-radius:999px;font-size:.8rem;letter-spacing:.04em;color:#251c13;background:linear-gradient(180deg,#ead19a,#c69c58);animation:chipPulse 1.6s ease-in-out infinite;cursor:pointer}
+@keyframes chipPulse{50%{transform:scale(1.05);box-shadow:0 0 18px rgba(216,179,107,.5)}}
+@media(max-width:380px){#voice,#cog{width:34px;height:34px}}
 </style>
 </head>
 <body>
@@ -118,11 +143,24 @@ button.ghost{border-color:rgba(216,179,107,.7);color:#e2c17e;background:rgba(18,
     <div style="display:flex;gap:7px;align-items:center">
       <div id="streak" class="pill" style="visibility:hidden">🔥 0</div>
       <button id="voice" aria-label="Toggle professor voice" title="Professor voice">🗣️</button>
-      <button id="music" aria-label="Toggle background music" title="Background music">♫</button>
-      <button id="mute" aria-label="Toggle sound effects" title="Sound effects">✦</button>
+      <button id="cog" aria-label="Sound and voice settings" title="Sound and voice settings">⚙</button>
     </div>
   </div>
   <div id="ui"><div id="spacer"></div><div id="screen"></div></div>
+</div>
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Sound and voice settings">
+  <div class="sheetBox">
+    <div class="sheetHead"><b>Sound &amp; voice</b><button id="sheetClose" aria-label="Close settings">✕</button></div>
+    <div class="row"><span>Professor voice</span><button id="sheetVoice" class="tog"></button></div>
+    <div class="row"><span>Voice engine</span><div class="seg" id="engSeg"><button data-m="auto">Auto</button><button data-m="browser">Browser</button><button data-m="neural">Neural</button></div></div>
+    <div class="row col" id="bvRow"><label for="bvSel">Browser voice</label><select id="bvSel"></select></div>
+    <p id="voiceStatus" class="vstat" aria-live="polite"></p>
+    <div class="vbar" id="vbarWrap" hidden><i id="vbar"></i></div>
+    <p class="vhint">Neural is the richer British voice. It runs on your device and downloads about 90&nbsp;MB once. Auto only fetches it on a desktop with a GPU; on a phone, choose Neural to opt in.</p>
+    <button class="ghost small" id="voiceTest">Hear the professor</button>
+    <div class="row"><span>Music</span><button id="sheetMusic" class="tog"></button></div>
+    <div class="row"><span>Sound effects</span><button id="sheetSfx" class="tog"></button></div>
+  </div>
 </div>
 <script src="three.min.js"></script>
 <script>
@@ -284,217 +322,239 @@ const Snd = (() => {
     timer = setInterval(() => { if (!ctx || ctx.state !== 'running') { nextT = Math.max(nextT, (ctx ? ctx.currentTime : 0) + .05); return; } while (nextT < ctx.currentTime + .25) { sched(step++, nextT); nextT += EIGHTH; } }, 70);
   }
   function setMuted(m) { muted = m; try { localStorage.setItem('bp_mute', m ? '1' : '0'); } catch {} if (master && ctx) master.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, .05); }
+  let ducked = false;
+  function duck(on) { ducked = on; if (mus && ctx && !musicMuted) mus.gain.setTargetAtTime(on ? .17 : .42, ctx.currentTime, on ? .08 : .4); }
   function setSfxMuted(m) { sfxMuted = m; try { localStorage.setItem('bp_sfx', m ? '1' : '0'); } catch {} if (sfx && ctx) sfx.gain.setTargetAtTime(m ? 0 : .9, ctx.currentTime, .05); }
-  function setMusicMuted(m) { musicMuted = m; try { localStorage.setItem('bp_music', m ? '1' : '0'); } catch {} if (mus && ctx) mus.gain.setTargetAtTime(m ? 0 : .42, ctx.currentTime, .08); }
-  return { init, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, setSfxMuted, setMusicMuted, get muted() { return muted || sfxMuted; }, get sfxMuted() { return sfxMuted; }, get musicMuted() { return musicMuted; }, get on() { return !!ctx; } };
+  function setMusicMuted(m) { musicMuted = m; try { localStorage.setItem('bp_music', m ? '1' : '0'); } catch {} if (mus && ctx) mus.gain.setTargetAtTime(m ? 0 : (ducked ? .17 : .42), ctx.currentTime, .08); }
+  return { init, duck, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, setSfxMuted, setMusicMuted, get muted() { return muted || sfxMuted; }, get sfxMuted() { return sfxMuted; }, get musicMuted() { return musicMuted; }, get on() { return !!ctx; } };
 })();
 
 /* =========================================================
-   REAL SPEECH — the phone's built-in voice, pitched down
+   VOICE — an instant browser voice that always works, plus an
+   optional on-device neural voice (Kokoro) that upgrades it.
+   Order of preference per line:  neural (if ready and fast enough)
+   -> browser speech -> the original synthesised mumble.
    ========================================================= */
+const Gesture = (() => {
+  let seen = false; const waiters = [];
+  const mark = () => { if (seen) return; seen = true; waiters.splice(0).forEach(f => { try { f(); } catch {} }); };
+  ['pointerup', 'click', 'touchend', 'keydown'].forEach(ev => addEventListener(ev, mark, { passive: true, capture: true }));
+  return { get seen() { return seen || !!(navigator.userActivation && navigator.userActivation.hasBeenActive); }, onFirst(f) { if (this.seen) f(); else waiters.push(f); } };
+})();
+
+/* ---------- browser speech: chunked, with comic pauses and a word-timed mouth ---------- */
 const Speech = (() => {
   const ok = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  let voice = null, enabled = true, speaking = false, lastB = 0, safety = null;
-  try { enabled = localStorage.getItem('bp_voice') !== '0'; } catch {}
-  function pickVoice() {
-    if (!ok) return;
-    const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); if (!vs.length) return;
-    const prefs = [/daniel.*(uk|british)/i, /google uk english male/i, /arthur/i, /oliver/i, /george/i, /ryan/i, /guy/i, /male.*en-gb/i, /^en-gb/i, /english.*uk/i];
-    for (const re of prefs) { const v = vs.find(v => re.test(v.name) || re.test(v.lang)); if (v) { voice = v; return; } }
-    voice = vs[0];
+  let voice = null, enabled = true, speaking = false, token = 0, timers = [], started = false, startWatch = 0, silent = 0, lastError = '', tl = null, saved = '';
+  try { enabled = localStorage.getItem('bp_voice') !== '0'; saved = localStorage.getItem('bp_browser_voice') || ''; } catch {}
+  const FEMALE = /(sonia|libby|maisie|hazel|susan|kate|serena|female|samantha|karen|moira|tessa|fiona|martha|victoria|zira|catherine|amy|emma|joanna|olivia|ava)/i;
+  const MALE = /(ryan|george|thomas|oliver|arthur|daniel|william|alfie|rishi|\bmale\b|guy|david|mark|james|alex|fred|ralph)/i;
+  function score(v) {
+    const n = v.name || '', l = (v.lang || '').replace('_', '-'); let s = 0;
+    if (!/^en/i.test(l)) return -999;
+    if (/^en-GB/i.test(l)) s += 40; else if (/^en-(AU|IE|ZA|NZ)/i.test(l)) s += 12; else s += 4;
+    if (/natural|neural|online/i.test(n)) s += 30;
+    if (/google uk english male/i.test(n)) s += 34;
+    if (/daniel/i.test(n) && /GB/i.test(l)) s += 30;
+    if (MALE.test(n)) s += 22;
+    if (FEMALE.test(n) && !/\bmale\b/i.test(n.replace(/female/i, ''))) s -= 45;
+    return s;
   }
-  if (ok) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  const usable = () => ok && enabled;
-  function cancel() { if (!ok) return; try { speechSynthesis.cancel(); } catch {} speaking = false; clearTimeout(safety); }
+  const list = () => { try { return speechSynthesis.getVoices().filter(v => score(v) > -900).sort((a, b) => score(b) - score(a)); } catch { return []; } };
+  function pick() {
+    if (!ok) return; const vs = list(); if (!vs.length) return;
+    voice = (saved && vs.find(v => v.name === saved)) || vs[0];
+  }
+  if (ok) { pick(); try { speechSynthesis.addEventListener('voiceschanged', pick); } catch { speechSynthesis.onvoiceschanged = pick; } }
+  function setVoiceByName(name) { saved = name || ''; try { localStorage.setItem('bp_browser_voice', saved); } catch {} pick(); }
+
+  const clean = t => String(t).replace(/%/g, ' percent').replace(/&/g, ' and ').replace(/\bvs\.?\b/gi, 'versus').replace(/\s+/g, ' ').trim();
+  function chunks(text) {
+    const parts = (text.match(/[^.!?…]+(?:[.!?…]+|$)/g) || [text]).map(s => s.trim()).filter(Boolean), out = [];
+    for (const p of parts) { if (out.length && out[out.length - 1].length < 14) out[out.length - 1] += ' ' + p; else out.push(p); }
+    return out.length ? out : [text];
+  }
+  const gapAfter = s => /\?$/.test(s) ? 380 : /!$/.test(s) ? 300 : /…$/.test(s) ? 540 : 340;
+
+  // Mouth timeline: estimated word/syllable timings, re-synchronised on every boundary event the voice gives us.
+  const VOW = { a: [.95, 0], e: [.62, .7], i: [.42, .85], o: [.8, -.7], u: [.55, -.85], y: [.45, .6] };
+  function buildTimeline(parts, rate) {
+    const cs = parts.map(p => {
+      const words = []; let t = 0, m; const re = /\S+/g;
+      while ((m = re.exec(p))) {
+        const w = m[0], lt = w.replace(/[^a-z]/gi, '').toLowerCase();
+        const syl = Math.max(1, (lt.match(/[aeiouy]+/g) || ['a']).length - (/[^aeiouy]e$/.test(lt) && lt.length > 3 ? 1 : 0));
+        const dur = (syl * .17 + Math.max(0, lt.length - syl) * .02) / rate;
+        words.push({ ci: m.index, s: t, e: t + dur, syl, vowel: (lt.match(/[aeiouy]/) || ['a'])[0] });
+        t += dur + (/[,;:]$/.test(w) ? .17 : .015);
+      }
+      return words;
+    });
+    tl = { cs, i: 0, t0: performance.now() };
+  }
+  function sample() {
+    if (!tl || !speaking) return null;
+    const words = tl.cs[tl.i]; if (!words) return null;
+    const el = (performance.now() - tl.t0) / 1000;
+    const w = words.find(x => el >= x.s && el <= x.e + .03); if (!w) return { open: .04, shape: 0 };
+    const u = (el - w.s) / Math.max(.05, w.e - w.s), per = u * w.syl, ph = per - Math.floor(per), [o, sh] = VOW[w.vowel] || VOW.a;
+    return { open: Math.pow(Math.sin(Math.PI * Math.min(1, ph * 1.05)), .8) * o * (.8 + .2 * Math.sin(el * 7)), shape: sh };
+  }
+
+  function hardCancel() {
+    timers.forEach(clearTimeout); timers = []; clearTimeout(startWatch); speaking = false; tl = null; Snd.duck(false);
+    if (ok) { try { speechSynthesis.cancel(); } catch {} }
+  }
   function speak(text, o = {}) {
-    cancel();
-    const rate = clamp(o.rate || .92, .6, 1.3), pitch = clamp(.88 + ((o.pitch || 118) - 118) * .003, .78, 1.0);
-    const est = .4 + text.length * .068 / rate;
-    if (!voice) pickVoice();
-    const u = new SpeechSynthesisUtterance(text);
-    if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-GB';
-    u.rate = rate; u.pitch = pitch; u.volume = 1;
-    u.onstart = () => { speaking = true; };
-    u.onboundary = () => { lastB = performance.now(); };
-    u.onend = u.onerror = () => { speaking = false; clearTimeout(safety); };
-    speaking = true; clearTimeout(safety); safety = setTimeout(() => { speaking = false; }, est * 1000 * 1.7 + 1500);
-    try { speechSynthesis.speak(u); } catch { speaking = false; }
+    if (!ok) return -1;
+    const my = ++token; hardCancel();
+    const rate = clamp(o.rate || .95, .7, 1.25), basePitch = clamp(.9 + ((o.pitch || 118) - 118) * .004, .75, 1.05);
+    const parts = chunks(clean(text)); if (!voice) pick();
+    buildTimeline(parts, rate);
+    let est = 0; parts.forEach(p => { est += p.length * .062 / rate + gapAfter(p) / 1000; });
+    const run = i => {
+      if (my !== token) return;
+      if (i >= parts.length) { speaking = false; tl = null; Snd.duck(false); return; }
+      const p = parts[i], q = /\?$/.test(p), ex = /!$/.test(p), u = new SpeechSynthesisUtterance(p);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-GB';
+      u.rate = rate * (ex ? 1.04 : q ? 1 : .98); u.pitch = basePitch * (q ? 1.07 : ex ? 1.03 : 1); u.volume = 1;
+      u.onstart = () => { if (my !== token) return; started = true; speaking = true; Snd.duck(true); clearTimeout(startWatch); silent = 0; if (tl) { tl.i = i; tl.t0 = performance.now(); } };
+      u.onboundary = e => { if (my !== token || !tl || e.name === 'sentence') return; const ws = tl.cs[i], w = ws && [...ws].reverse().find(x => x.ci <= e.charIndex); if (w) { tl.i = i; tl.t0 = performance.now() - w.s * 1000; } };
+      const next = () => { if (my !== token) return; timers.push(setTimeout(() => run(i + 1), gapAfter(p))); };
+      u.onend = next;
+      u.onerror = ev => { if (my !== token) return; if (ev.error === 'canceled' || ev.error === 'interrupted') return; lastError = ev.error || 'error'; next(); };
+      try { speechSynthesis.speak(u); } catch (e) { lastError = String(e); next(); }
+    };
+    started = false; speaking = true;
+    try { speechSynthesis.resume(); } catch {}
+    timers.push(setTimeout(() => run(0), 45)); // Chrome can drop a speak() issued straight after cancel()
+    startWatch = setTimeout(() => { if (my === token && !started) { silent++; lastError = lastError || 'no-audio'; speaking = false; tl = null; } }, 4000);
     return est;
   }
-  function mouth() {
-    if (!speaking) return 0;
-    const t = performance.now() / 1000, since = (performance.now() - lastB) / 1000;
-    const v = Math.abs(Math.sin(t * 14)) * (.55 + .45 * Math.sin(t * 5.3));
-    return Math.min(1, v * .75 + Math.max(0, 1 - since * 5) * .5) * .9;
-  }
+  function mouth() { const s = sample(); return s ? s.open : 0; }
+  function shape() { const s = sample(); return s ? s.shape : 0; }
   function set(on) { enabled = on; try { localStorage.setItem('bp_voice', on ? '1' : '0'); } catch {} if (!on) cancel(); }
+  function cancel() { token++; hardCancel(); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
-  return { ok, usable, speak, cancel, mouth, set, get enabled() { return enabled; }, get active() { return speaking; } };
+  return {
+    ok, speak, cancel, mouth, shape, set, list, setVoiceByName, usable: () => ok && enabled,
+    get enabled() { return enabled; }, get active() { return speaking; }, get silentCount() { return silent; },
+    get voiceName() { return voice ? voice.name + ' (' + voice.lang + ')' : ''; }, get lastError() { return lastError; }
+  };
 })();
 
-/* =========================================================
-   VOICE PROVIDER ADAPTER — browser TTS now, swappable later
-   ========================================================= */
-const VoiceProviders = (() => {
-  const adapters = new Map(); let selected = 'browser';
-  adapters.set('browser', {
-    available: () => Speech.ok,
-    speak: (text, opts) => Speech.speak(text, opts),
-    cancel: () => Speech.cancel(),
-    mouth: () => Speech.mouth(),
-    get active() { return Speech.active; }
-  });
-  function register(name, adapter) {
-    if (!name || !adapter || typeof adapter.speak !== 'function' || typeof adapter.cancel !== 'function') throw new Error('Voice adapter requires speak() and cancel() methods.');
-    adapters.set(name, adapter); return true;
-  }
-  function select(name) {
-    const adapter = adapters.get(name); if (!adapter) return false;
-    try { if (adapter.available && !adapter.available()) return false; } catch { return false; }
-    cancel(); selected = name; return true;
-  }
-  const current = () => adapters.get(selected);
-  function available() {
-    const a = current(); try { if (a && (!a.available || !!a.available())) return true; } catch {}
-    const browser = adapters.get('browser');
-    try { if (selected !== 'browser' && browser && browser.available()) { cancel(); selected = 'browser'; return true; } } catch {}
-    return false;
-  }
-  function speak(text, opts) {
-    if (!available()) return -1; const a = current();
-    try {
-      const result = a.speak(text, opts);
-      if (result && typeof result.then === 'function') {
-        result.catch(() => { if (selected !== 'browser') { cancel(); selected = 'browser'; adapters.get('browser').speak(text, opts); } });
-        return .4 + text.length * .06;
-      }
-      return Number.isFinite(result) ? result : .4 + text.length * .06;
-    } catch (e) {
-      if (selected !== 'browser') { cancel(); selected = 'browser'; try { return adapters.get('browser').speak(text, opts); } catch {} }
-      return -1;
-    }
-  }
-  function cancel() { const a = current(); if (a) { try { a.cancel(); } catch {} } }
-  function mouth() { const a = current(); try { return a && a.mouth ? a.mouth() : 0; } catch { return 0; } }
-  function active() { const a = current(); try { return !!(a && (typeof a.active === 'function' ? a.active() : a.active)); } catch { return false; } }
-  // Optional adapter injection remains available for future providers. The active
-  // Kokoro provider below runs locally in the browser and requires no API secret.
-  if (window.BluffProfessorVoiceProvider) {
-    try { register('custom', window.BluffProfessorVoiceProvider); select('custom'); } catch (e) { console.warn('Custom voice adapter was not registered:', e); }
-  }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
-  return { register, select, available, speak, cancel, mouth, active, get selected() { return selected; } };
-})();
-
-/* =========================================================
-   KOKORO NEURAL VOICE — browser-local, no API key or backend
-   ========================================================= */
+/* ---------- neural voice: Kokoro-82M running on this device ---------- */
 const KokoroVoice = (() => {
   const MODEL = 'onnx-community/Kokoro-82M-ONNX';
   const VOICES = ['bm_george', 'bm_fable', 'bm_daniel', 'bm_lewis'];
   let engine = null, loading = null, ctx = null, source = null, analyser = null;
   let active = false, generation = 0, envelope = 0, samples = null, voice = 'bm_george';
-  let gestureReady = false, releaseGesture;
-  const gestureGate = new Promise(resolve => { releaseGesture = resolve; });
+  let state = 'idle', backend = '', error = '', freq = null, shapeNow = 0, busy = Promise.resolve();
+  const prog = {}, cache = new Map(), rtfs = [];
   try { const saved = localStorage.getItem('bp_kokoro_voice'); if (VOICES.includes(saved)) voice = saved; } catch {}
 
-  function unlock() {
-    gestureReady = true; if (releaseGesture) { releaseGesture(); releaseGesture = null; }
+  function ensureCtx() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) throw new Error('This browser does not support Web Audio.');
     if (!ctx) ctx = new AC();
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
   }
-  document.addEventListener('pointerdown', unlock, { passive: true });
-  document.addEventListener('keydown', unlock);
-  function cancel() {
-    generation++; active = false; envelope = 0;
-    if (source) { try { source.stop(); } catch {} try { source.disconnect(); } catch {} source = null; }
-  }
-  // Route model-file downloads through this site's Worker. This avoids
-  // browser CORS failures on Hugging Face's cross-origin/Xet redirects.
+  // Route model-file downloads through this site's Worker (avoids cross-origin redirect failures on Hugging Face).
+  // If the Worker route is missing (for example on plain static hosting) fall back to the direct URL.
   function installModelFetchProxy() {
     if (globalThis.__bpHfProxyInstalled) return;
     const nativeFetch = window.fetch.bind(window);
-    window.fetch = (input, init) => {
-      let raw = input instanceof Request ? input.url : input;
-      let url;
+    window.fetch = async (input, init) => {
+      let raw = input instanceof Request ? input.url : input, url;
       try { url = new URL(raw, location.href); } catch { return nativeFetch(input, init); }
       const currentPrefix = '/onnx-community/Kokoro-82M-ONNX/';
       const legacyPrefix = '/onnx-community/Kokoro-82M-v1.0-ONNX/';
-      if (url.hostname === 'huggingface.co' &&
-          (url.pathname.startsWith(currentPrefix) || url.pathname.startsWith(legacyPrefix))) {
-        // kokoro-js may retain a legacy default voicePath. Normalize it to the
-        // verified current repo, and route both model and voice assets via Worker.
-        const normalizedPath = url.pathname.startsWith(legacyPrefix)
-          ? currentPrefix + url.pathname.slice(legacyPrefix.length)
-          : url.pathname;
+      if (url.hostname === 'huggingface.co' && (url.pathname.startsWith(currentPrefix) || url.pathname.startsWith(legacyPrefix))) {
+        // kokoro-js may retain a legacy default voicePath. Normalize it to the verified current repo.
+        const normalizedPath = url.pathname.startsWith(legacyPrefix) ? currentPrefix + url.pathname.slice(legacyPrefix.length) : url.pathname;
         const proxyUrl = new URL('/hf' + normalizedPath + url.search, location.origin);
-        if (input instanceof Request) return nativeFetch(new Request(proxyUrl.href, input), init);
-        return nativeFetch(proxyUrl.href, init);
+        const direct = new URL(url.href); direct.pathname = normalizedPath;
+        try {
+          const r = await nativeFetch(proxyUrl.href, init);
+          if (r.ok || r.status === 206) return r;
+        } catch {}
+        return nativeFetch(direct.href, init);
       }
       return nativeFetch(input, init);
     };
     globalThis.__bpHfProxyInstalled = true;
   }
+  const progress = () => { let l = 0, t = 0; for (const k in prog) { l += prog[k].l; t += prog[k].t; } return t ? Math.min(1, l / t) : 0; };
+  async function hasGPU() { try { return !!(navigator.gpu && typeof navigator.gpu.requestAdapter === 'function' && await navigator.gpu.requestAdapter()); } catch { return false; } }
   async function load() {
     if (engine) return engine;
     if (loading) return loading;
+    state = 'loading'; error = '';
     loading = (async () => {
       installModelFetchProxy();
       const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
-      let gpuAvailable = false;
-      try {
-        gpuAvailable = !!(navigator.gpu && typeof navigator.gpu.requestAdapter === 'function' && await navigator.gpu.requestAdapter());
-      } catch { gpuAvailable = false; }
+      const progress_callback = p => { if (p && p.file && p.status === 'progress') prog[p.file] = { l: p.loaded || 0, t: p.total || 0 }; };
+      const gpuAvailable = await hasGPU();
       if (gpuAvailable) {
         try {
-          engine = await KokoroTTS.from_pretrained(MODEL, { dtype: 'q8', device: 'webgpu' });
-          return engine;
+          engine = await KokoroTTS.from_pretrained(MODEL, { dtype: 'q8', device: 'webgpu', progress_callback });
+          backend = 'webgpu'; state = 'ready'; return engine;
         } catch (gpuError) {
           console.info('Kokoro: GPU initialisation failed; switching to WebAssembly.', gpuError);
         }
       } else {
         console.info('Kokoro: no usable WebGPU adapter; selecting WebAssembly directly.');
       }
-      engine = await KokoroTTS.from_pretrained(MODEL, { dtype: 'q8', device: 'wasm' });
-      return engine;
-    })().catch(error => { loading = null; throw error; });
+      engine = await KokoroTTS.from_pretrained(MODEL, { dtype: 'q8', device: 'wasm', progress_callback });
+      backend = 'wasm'; state = 'ready'; return engine;
+    })().catch(e => { loading = null; state = 'error'; error = (e && e.message) || String(e); console.warn('Kokoro failed to load:', e); throw e; });
     return loading;
   }
-  async function speak(text, opts = {}) {
-    cancel(); const ticket = generation;
-    if (!gestureReady) await gestureGate;
-    unlock();
-    const tts = await load();
-    if (ticket !== generation) return 0;
-    const audio = await tts.generate(String(text).slice(0, 480), {
-      voice,
-      speed: clamp(opts.rate || .92, .78, 1.12)
+  // Generate (or fetch from cache) the audio for a line. Serialised: the engine can only do one at a time.
+  function prepare(text, opts = {}) {
+    const speed = clamp(opts.rate || .92, .78, 1.12), key = voice + '|' + speed.toFixed(2) + '|' + text;
+    if (cache.has(key)) return cache.get(key);
+    const job = busy.then(async () => {
+      const tts = await load(), t0 = performance.now();
+      const audio = await tts.generate(String(text).slice(0, 480), { voice, speed });
+      if (!audio || !audio.audio || !audio.audio.length) throw new Error('Kokoro returned an empty audio clip.');
+      const pcm = audio.audio instanceof Float32Array ? audio.audio : Float32Array.from(audio.audio);
+      const rate = audio.sampling_rate || audio.sample_rate || 24000, secs = pcm.length / rate;
+      rtfs.push((performance.now() - t0) / 1000 / Math.max(.2, secs)); if (rtfs.length > 4) rtfs.shift();
+      return { pcm, rate, secs };
     });
-    if (ticket !== generation) return 0;
-    if (!audio || !audio.audio || !audio.audio.length) throw new Error('Kokoro returned an empty audio clip.');
-    if (ctx.state === 'suspended') await ctx.resume();
-    const pcm = audio.audio instanceof Float32Array ? audio.audio : Float32Array.from(audio.audio);
-    const rate = audio.sampling_rate || audio.sample_rate || 24000;
-    const buffer = ctx.createBuffer(1, pcm.length, rate);
-    buffer.copyToChannel(pcm, 0);
-    source = ctx.createBufferSource(); source.buffer = buffer;
-    analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .35;
-    source.connect(analyser); analyser.connect(ctx.destination);
-    samples = new Float32Array(analyser.fftSize);
-    source.onended = () => { if (ticket === generation) { active = false; envelope = 0; source = null; } };
-    active = true; source.start(0);
+    busy = job.catch(() => {});
+    cache.set(key, job); if (cache.size > 60) cache.delete(cache.keys().next().value);
+    job.catch(() => cache.delete(key));
+    return job;
+  }
+  const has = (text, opts = {}) => cache.has(voice + '|' + clamp(opts.rate || .92, .78, 1.12).toFixed(2) + '|' + text);
+  function stopSource() { if (source) { const s = source; source = null; try { s.onended = null; s.stop(); } catch {} try { s.disconnect(); } catch {} } active = false; envelope = 0; shapeNow = 0; Snd.duck(false); }
+  function cancel() { generation++; stopSource(); }
+  function play(clip) {
+    stopSource(); const c = ensureCtx(), ticket = ++generation;
+    const buffer = c.createBuffer(1, clip.pcm.length, clip.rate); buffer.copyToChannel(clip.pcm, 0);
+    source = c.createBufferSource(); source.buffer = buffer;
+    analyser = c.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .35;
+    source.connect(analyser); analyser.connect(c.destination);
+    samples = new Float32Array(analyser.fftSize); freq = new Uint8Array(analyser.frequencyBinCount);
+    source.onended = () => { if (ticket === generation) { active = false; envelope = 0; shapeNow = 0; source = null; Snd.duck(false); } };
+    active = true; Snd.duck(true); source.start(0);
     return buffer.duration;
   }
   function mouth() {
     if (!active || !analyser || !samples) return 0;
     analyser.getFloatTimeDomainData(samples);
-    let sum = 0;
-    for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
-    const rms = Math.sqrt(sum / samples.length);
-    const target = clamp((rms - .008) * 8.5, 0, .92);
+    let sum = 0; for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+    const rms = Math.sqrt(sum / samples.length), target = clamp((rms - .008) * 8.5, 0, .92);
     envelope += (target - envelope) * (target > envelope ? .62 : .28);
+    // Rough vowel colour from the spectrum: low-heavy = rounded "oo/oh", high-heavy = spread "ee".
+    try {
+      analyser.getByteFrequencyData(freq); let lo = 0, hi = 0;
+      for (let i = 6; i < 20; i++) lo += freq[i]; for (let i = 30; i < 60; i++) hi += freq[i];
+      shapeNow += (clamp((hi / (lo + hi + 1) - .35) * 3.2, -1, 1) - shapeNow) * .3;
+    } catch {}
     return envelope;
   }
   function setVoice(id) {
@@ -503,23 +563,101 @@ const KokoroVoice = (() => {
     return true;
   }
   return {
-    speak, cancel, mouth, load, setVoice, get voice() { return voice; },
-    get active() { return active; }, get ready() { return !!engine; },
-    get loading() { return !!loading; }
+    prepare, play, has, cancel, mouth, load, setVoice, hasGPU,
+    get voice() { return voice; }, get active() { return active; }, get shape() { return shapeNow; },
+    get ready() { return !!engine; }, get loading() { return !!loading && !engine; },
+    get state() { return state; }, get backend() { return backend; }, get error() { return error; }, get progress() { return progress(); },
+    get fast() { return rtfs.length ? rtfs.reduce((a, b) => a + b, 0) / rtfs.length < .6 : null; }
   };
 })();
 
-// Register the local neural voice immediately. Model weights are downloaded only
-// when the professor first speaks, then cached by the browser for later visits.
-VoiceProviders.register('kokoro', {
-  available: () => true,
-  speak: (text, opts) => KokoroVoice.speak(text, opts),
-  cancel: () => KokoroVoice.cancel(),
-  mouth: () => KokoroVoice.mouth(),
-  get active() { return KokoroVoice.active; }
-});
-VoiceProviders.select('kokoro');
-console.info('Bluff Professor: Kokoro neural voice selected; model will load on first speech.');
+/* ---------- the director: decides, per line, who speaks ---------- */
+const Voice = (() => {
+  let mode = 'auto', ticket = 0, now = 'none', note = '';
+  try { const m = localStorage.getItem('bp_voice_engine'); if (m === 'auto' || m === 'browser' || m === 'neural') mode = m; } catch {}
+  const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform || ''));
+  const saveData = () => { const c = navigator.connection; return !!(c && (c.saveData || c.type === 'cellular' || /(^|-)[23]g$/.test(c.effectiveType || ''))); };
+  const autoEligible = () => !!navigator.gpu && !isMobile() && !saveData();
+  const estimate = t => .4 + String(t).length * .06;
+
+  async function warm(explicit) {
+    if (KokoroVoice.ready || KokoroVoice.loading) return;
+    if (!explicit) {
+      if (!autoEligible()) { note = 'Neural voice is optional on this device. Choose it in Settings to download it.'; return; }
+      if (!(await KokoroVoice.hasGPU())) { note = 'No usable WebGPU adapter, so the browser voice is staying on.'; return; }
+    }
+    try { await KokoroVoice.load(); note = ''; } catch (e) { note = 'Neural voice could not load (' + ((e && e.message) || 'unknown') + '). The browser voice is covering for it.'; }
+  }
+  function neuralUsable() {
+    if (mode === 'browser' || !KokoroVoice.ready) return false;
+    if (mode === 'neural') return true;
+    return KokoroVoice.backend === 'webgpu' && KokoroVoice.fast !== false;
+  }
+  function viaBrowser(text, o) { KokoroVoice.cancel(); if (!Speech.ok) { now = 'none'; return -1; } now = 'browser'; return Speech.speak(text, o); }
+  function speak(text, o = {}) {
+    const my = ++ticket; Speech.cancel(); KokoroVoice.cancel();
+    if (neuralUsable()) {
+      const budget = KokoroVoice.has(text, o) ? 0 : (mode === 'neural' ? (KokoroVoice.backend === 'wasm' ? 4200 : 2200) : 1500);
+      let decided = false, timer = 0;
+      const fall = why => { if (decided || my !== ticket) return; decided = true; clearTimeout(timer); note = why || note; viaBrowser(text, o); };
+      const p = KokoroVoice.prepare(text, o);
+      if (budget) timer = setTimeout(() => fall('A neural line was too slow, so the browser voice stepped in.'), budget);
+      p.then(clip => { if (decided || my !== ticket) return; decided = true; clearTimeout(timer); now = 'neural'; KokoroVoice.play(clip); }).catch(e => fall('Neural line failed: ' + ((e && e.message) || 'unknown')));
+      return estimate(text);
+    }
+    return viaBrowser(text, o);
+  }
+  function cancel() { ticket++; Speech.cancel(); KokoroVoice.cancel(); now = 'none'; }
+  const nativeActive = () => KokoroVoice.active || Speech.active;
+  function setMode(m) {
+    if (!['auto', 'browser', 'neural'].includes(m)) return; mode = m; try { localStorage.setItem('bp_voice_engine', m); } catch {}
+    if (m !== 'browser') Gesture.onFirst(() => warm(m === 'neural'));
+  }
+  function status() {
+    const k = KokoroVoice;
+    if (!Speech.enabled) return { tone: 'off', text: 'Professor voice is off. Captions only.' };
+    if (k.state === 'loading' && mode !== 'browser') return { tone: 'busy', text: 'Neural voice downloading… ' + Math.round(k.progress * 100) + '%. The browser voice is speaking meanwhile.', progress: k.progress };
+    if (neuralUsable()) return { tone: 'ok', text: 'Neural British voice ready (' + (k.backend === 'webgpu' ? 'GPU' : 'slower CPU mode') + ').' };
+    if (k.state === 'error' && mode !== 'browser') return { tone: 'warn', text: 'Neural voice unavailable: ' + k.error + '. Using the browser voice.' };
+    if (!Speech.ok) return { tone: 'warn', text: 'This browser has no speech engine. Captions and the original mumble only.' };
+    if (Speech.silentCount >= 2) return { tone: 'warn', text: 'The browser accepted speech but produced no sound. Check the device volume or silent switch.' };
+    return { tone: 'ok', text: 'Browser voice: ' + (Speech.voiceName || 'system default') + '.' + (note ? ' ' + note : '') };
+  }
+  Gesture.onFirst(() => { if (mode !== 'browser' && Speech.enabled) warm(mode === 'neural'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
+  return {
+    speak, cancel, warm, setMode, status, estimate,
+    available: () => Speech.ok || neuralUsable(),
+    mouth: () => (KokoroVoice.active ? KokoroVoice.mouth() : Speech.mouth()),
+    shape: () => (KokoroVoice.active ? KokoroVoice.shape : Speech.shape()),
+    active: () => nativeActive(),
+    prefetch(text, o) { if (neuralUsable() && KokoroVoice.fast !== false && !KokoroVoice.has(text, o)) KokoroVoice.prepare(text, o).catch(() => {}); },
+    get mode() { return mode; }, get engine() { return now; }
+  };
+})();
+
+// Thin compatibility facade: the rest of the game talks to this, so a different
+// provider can still be registered later without touching gameplay code.
+const VoiceProviders = (() => {
+  const adapters = new Map(); let selected = 'auto';
+  const register = (name, a) => { if (!name || !a || typeof a.speak !== 'function' || typeof a.cancel !== 'function') throw new Error('Voice adapter requires speak() and cancel() methods.'); adapters.set(name, a); return true; };
+  const select = name => { if (!adapters.has(name)) return false; const a = adapters.get(name); try { if (a.available && !a.available()) return false; } catch { return false; } cancel(); selected = name; return true; };
+  const cur = () => adapters.get(selected);
+  const cancel = () => { try { cur() && cur().cancel(); } catch {} };
+  return {
+    register, select, cancel,
+    available: () => { try { return !!(cur() && (!cur().available || cur().available())); } catch { return false; } },
+    speak: (t, o) => { try { return cur().speak(t, o); } catch (e) { return -1; } },
+    mouth: () => { try { return cur().mouth ? cur().mouth() : 0; } catch { return 0; } },
+    shape: () => { try { return cur().shape ? cur().shape() : 0; } catch { return 0; } },
+    active: () => { try { const a = cur(); return !!(a && (typeof a.active === 'function' ? a.active() : a.active)); } catch { return false; } },
+    prefetch: (t, o) => { try { cur().prefetch && cur().prefetch(t, o); } catch {} },
+    get selected() { return selected; }
+  };
+})();
+VoiceProviders.register('auto', { available: () => true, speak: (t, o) => Voice.speak(t, o), cancel: () => Voice.cancel(), mouth: () => Voice.mouth(), shape: () => Voice.shape(), active: () => Voice.active(), prefetch: (t, o) => Voice.prefetch(t, o) });
+if (window.BluffProfessorVoiceProvider) { try { VoiceProviders.register('custom', window.BluffProfessorVoiceProvider); VoiceProviders.select('custom'); } catch (e) { console.warn('Custom voice adapter was not registered:', e); } }
+if (VoiceProviders.selected !== 'custom') VoiceProviders.select('auto');
 
 /* =========================================================
    THE PROFESSOR'S LINES — situational, never repeating back to back
@@ -649,14 +787,15 @@ const Scene3D = (() => {
     const skull = sph(.29, mat.skin, 0, .28, 0, .95, 1.08, .98); head.add(skull);
     head.add(sph(.045, mat.skinD, -.285, .27, -.01)); head.add(sph(.045, mat.skinD, .285, .27, -.01));
     head.add(sph(.06, mat.skinD, 0, .25, .285, 1, 1.15, 1.1));
-    const eyes = [], pupils = [], brows = [];
+    const eyes = [], pupils = [], brows = [], lids = [];
     [-1, 1].forEach(s => {
       const eg = new THREE.Group(); eg.position.set(s * .105, .33, .245); head.add(eg);
       eg.add(sph(.052, mat.white, 0, 0, 0)); const pu = sph(.027, mat.dark, 0, 0, .037); eg.add(pu); pu.add(sph(.008, mat.white, .008, .01, .02));
       eyes.push(eg); pupils.push(pu);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(.078, .0085, 10, 32), mat.glass); ring.position.set(s * .105, .33, .29); head.add(ring);
       const bg = new THREE.Group(); bg.position.set(s * .105, .405, .278); head.add(bg);
-      const brow = mesh(new THREE.BoxGeometry(.14, .034, .034), mat.hair, 0, 0, 0); bg.add(brow); brows.push(bg);
+      const brow = mesh(new THREE.CapsuleGeometry(.021, .105, 4, 10), mat.hair, 0, 0, 0); brow.rotation.z = Math.PI / 2; brow.scale.set(1, 1, 1.15); bg.add(brow); brows.push(bg);
+      const lid = new THREE.Mesh(new THREE.SphereGeometry(.0575, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat.skin); lid.position.set(s * .105, .33, .245); lid.rotation.x = -1.1; head.add(lid); lids.push(lid);
       const m = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .1, 4, 10), mat.hair); m.position.set(s * .07, .192, .283); m.rotation.z = -s * 1.86; m.castShadow = true; head.add(m);
       const temple = mesh(new THREE.BoxGeometry(.01, .01, .24), mat.glass, s * .183, .33, .17, false); head.add(temple);
     });
@@ -664,12 +803,28 @@ const Scene3D = (() => {
     head.add(sph(.045, mat.hair, 0, .205, .287, 1.2, .8, .9));
     head.add(sph(.038, mat.hair, 0, .075, .268, 1, 1.1, .8));
     const mouthOpen = sph(.045, mat.mouth, 0, .14, .262, 1.2, .1, .5); head.add(mouthOpen);
+    const teeth = mesh(new THREE.BoxGeometry(.062, .014, .016), mat.white, 0, .15, .276, false); teeth.visible = false; head.add(teeth);
     const smileArc = new THREE.Mesh(new THREE.TorusGeometry(.05, .008, 8, 20, Math.PI), mat.mouth); smileArc.position.set(0, .165, .278); smileArc.rotation.z = Math.PI; head.add(smileArc);
     // hair
     [[-.27, .36, -.02, .105], [-.29, .25, -.05, .09], [-.25, .47, -.04, .09], [.27, .36, -.02, .105], [.29, .25, -.05, .09], [.25, .47, -.04, .09], [0, .4, -.24, .18], [-.12, .57, -.02, .09], [.1, .59, -.03, .09], [0, .6, -.1, .08], [-.2, .5, -.14, .1], [.2, .5, -.14, .1]]
       .forEach(([x, y, z, r]) => head.add(sph(r, mat.hair, x, y, z)));
 
     // ---- arms ----
+    function buildHand(s) {
+      const g = new THREE.Group(); g.position.y = -.5;
+      g.add(sph(.072, mat.skin, 0, -.005, 0, 1.0, 1.08, .6));
+      const fingers = [];
+      [[-.04, .92], [-.0135, 1.0], [.0135, .97], [.04, .8]].forEach(([x, len], k) => {
+        const piv = new THREE.Group(); piv.position.set(-s * x, -.06, 0);
+        const f1 = cap(.0165, .042 * len, mat.skin); f1.position.y = -(.021 * len + .014); f1.castShadow = true; piv.add(f1);
+        const tip = new THREE.Group(); tip.position.y = -(.042 * len + .03);
+        const f2 = cap(.0145, .028 * len, mat.skin); f2.position.y = -(.014 * len + .008); f2.castShadow = true; tip.add(f2); piv.add(tip);
+        g.add(piv); fingers.push({ piv, tip, index: k === 0 });
+      });
+      const thumb = new THREE.Group(); thumb.position.set(s * .062, -.02, .012); thumb.rotation.z = s * .55;
+      const tc = cap(.0165, .04, mat.skin); tc.position.y = -.03; tc.castShadow = true; thumb.add(tc); g.add(thumb);
+      return { g, fingers, thumb };
+    }
     const arms = [-1, 1].map(s => {
       const sh = new THREE.Group(); sh.position.set(s * .39, 1.5, 0); body.add(sh);
       sh.add(sph(.115, mat.jacket, 0, 0, 0));
@@ -679,10 +834,10 @@ const Scene3D = (() => {
       const fo = cap(.085, .26, mat.jacket); fo.position.y = -.21; fo.castShadow = true; el.add(fo);
       const patch = sph(.06, mat.patch, 0, -.01, -.06, 1, 1, .5); el.add(patch);
       el.add(mesh(new THREE.CylinderGeometry(.088, .088, .05, 14), mat.shirt, 0, -.4, 0));
-      const hand = sph(.092, mat.skin, 0, -.5, 0, .9, 1.15, .7); el.add(hand);
-      return { sh, el };
+      const hand = buildHand(s); el.add(hand.g);
+      return { sh, el, hand };
     });
-    P = { root, body, head, eyes, pupils, brows, mouthOpen, smileArc, arms, torso };
+    P = { root, body, head, eyes, pupils, brows, lids, teeth, mouthOpen, smileArc, arms, torso };
     return root;
   }
 
@@ -711,8 +866,8 @@ const Scene3D = (() => {
   }
 
   function init(canvas) {
+    const mobileGPU = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
     try {
-      const mobileGPU = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
       renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobileGPU, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { return false; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileGPU ? 1.25 : 1.5));
@@ -763,18 +918,27 @@ const Scene3D = (() => {
 
       // ---- apply professor pose ----
       const p = pose;
-      P.body.position.y = p.by; P.body.rotation.x = p.lean; P.body.rotation.z = p.tilt; P.torso.scale.y = 1 + p.breath;
+      P.body.position.y = p.by; P.body.position.x = p.bx; P.body.rotation.x = p.lean; P.body.rotation.z = p.tilt; P.torso.scale.y = 1 + p.breath; P.torso.scale.x = 1.1 + p.breath * .6;
       P.head.rotation.set(p.hx, p.hy, p.hz);
       [[0, P.arms[0], p.L], [1, P.arms[1], p.R]].forEach(([i, a, A]) => {
-        const s = i === 0 ? -1 : 1;
-        a.sh.rotation.set(-A.x, 0, s * A.z); a.sh.position.y = 1.5 + p.sh; a.el.rotation.x = -A.e;
+        const sd = i === 0 ? -1 : 1;
+        a.sh.rotation.set(-A.x, 0, sd * A.z); a.sh.position.y = 1.5 + p.sh; a.el.rotation.x = -A.e;
+        const H = a.hand; H.g.rotation.y = sd * A.w;
+        H.fingers.forEach((f, k) => {
+          const wave = p.fw ? p.fw * (.5 + .5 * Math.sin(t * 15 - k * .9 + i * 2)) : 0;
+          const c = clamp((f.index ? A.f * (1 - A.pt) : A.f) + wave, 0, 1);
+          f.piv.rotation.x = -(.08 + c * 1.45); f.tip.rotation.x = -(.04 + c * 1.35);
+        });
+        H.thumb.rotation.x = -.15 - A.f * .5; H.thumb.rotation.z = sd * (.55 - A.f * .35);
       });
-      P.brows.forEach((b, i) => { const s = i === 0 ? -1 : 1; b.position.y = .405 + p.brow * .035; b.rotation.z = s * p.browR; });
+      P.brows.forEach((b, i) => { const sd = i === 0 ? -1 : 1, extra = i === 0 ? p.brL : p.brR; b.position.y = .405 + (p.brow + extra) * .035; b.rotation.z = sd * p.browR + sd * extra * .05; });
       P.eyes.forEach(e => e.scale.y = Math.max(.08, p.eye));
-      P.pupils.forEach(pu => pu.position.set(p.px * .02, p.py * .02, .037));
-      P.mouthOpen.scale.set(1.2 - p.mouth * .15, .1 + p.mouth * 1.0, .5);
+      P.lids.forEach(l => { l.rotation.x = -1.1 + clamp(p.lid, 0, 1) * 2.55; });
+      P.pupils.forEach(pu => { const x = p.px * .022, y = p.py * .017; pu.position.set(x, y, .037 - (x * x + y * y) * 4); });
+      P.mouthOpen.scale.set(1.2 - p.mouth * .15 + p.mw * .38, .1 + p.mouth * 1.0, .5);
       P.mouthOpen.position.y = .14 - p.mouth * .02;
-      const sm = p.smile; P.smileArc.rotation.z = sm >= 0 ? Math.PI : 0; P.smileArc.scale.set(1, .12 + Math.abs(sm) * .9, 1);
+      P.teeth.visible = p.mouth > .22 && p.mw > -.4; P.teeth.position.y = .14 - p.mouth * .02 + .045 * (.1 + p.mouth) - .006; P.teeth.scale.x = 1 + p.mw * .25;
+      const sm = p.smile; P.smileArc.rotation.z = sm >= 0 ? Math.PI : 0; P.smileArc.scale.set(1 + p.mw * .2, .12 + Math.abs(sm) * .9, 1);
       P.smileArc.position.y = sm >= 0 ? .165 - sm * .01 : .115 + Math.abs(sm) * .01; P.smileArc.visible = p.mouth < .35;
 
       // confetti
@@ -797,76 +961,169 @@ const Scene3D = (() => {
 })();
 
 /* =========================================================
-   PROFESSOR BRAIN — moods blend smoothly into poses
+   PROFESSOR BRAIN — spring-driven performance system
+   Moods choreograph the whole body; on top of them run
+   gaze/eye-contact, blinking, speech-synced gesture beats,
+   breathing, weight shifts and random idle business.
    ========================================================= */
 const Prof = (() => {
-  const blank = () => ({ hx: 0, hy: 0, hz: 0, brow: 0, browR: 0, mouth: 0, smile: .25, eye: 1, lean: 0, tilt: 0, by: 0, breath: 0, sh: 0, px: 0, py: 0,
-    L: { x: .5, z: .1, e: 1.55 }, R: { x: .5, z: .1, e: 1.55 } });
-  let cur = blank(), mood = 'idle', base = 'idle', mt = 0, md = 0, blinkT = rnd(2, 4), blink = 0, talkUntil = 0, speaking = false;
-  function setMood(m, dur = 0) { mood = m; mt = 0; md = dur; }
-  function setBase(m) { base = m; if (!md) mood = m; }
-  function talkFor(sec) { talkUntil = performance.now() + sec * 1000; }
-  const damp = (c, t, k, dt) => { for (const key in t) { if (typeof t[key] === 'object') damp(c[key], t[key], k, dt); else c[key] += (t[key] - c[key]) * (1 - Math.exp(-k * dt)); } };
+  const H = (x, z, e, f = .3, pt = 0, w = 2.5) => ({ x, z, e, f, pt, w });
+  const blank = () => ({ hx: 0, hy: 0, hz: 0, brow: 0, browR: 0, brL: 0, brR: 0, lid: .17, mouth: 0, mw: 0, smile: .25, eye: 1, lean: 0, tilt: 0, bx: 0, by: 0, breath: 0, sh: 0, px: 0, py: 0, fw: 0,
+    L: H(.5, .1, 1.55, .3), R: H(.5, .1, 1.55, .3) });
+  const zeroLike = o => { const z = {}; for (const k in o) z[k] = typeof o[k] === 'object' ? zeroLike(o[k]) : 0; return z; };
+  let cur = blank(), vel = zeroLike(cur), mood = 'idle', base = 'idle', mt = 0, md = 0, talkUntil = 0;
+  let blink = 0, blinkT = rnd(2, 4), doubleBlink = false;
+  let gx = 0, gy = 0, gTx = 0, gTy = 0, sacT = rnd(.4, 1.6), awayT = rnd(5, 9), away = 0, awayX = 0, awayY = 0;
+  const attn = { x: 0, y: 0, w: 0 }, ptr = { x: 0, y: 0 };
+  let ov = null, beat = null, nextBeat = 0, micro = null, nextMicro = rnd(4, 7), sigh = 0, nod = 0, lastEnv = 0;
+  addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
-  function target(t, m, mt, env) {
-    const T = blank(), s = Math.sin, bob = s(t * 1.3);
-    T.breath = s(t * 1.6) * .012; T.hy = s(t * .5) * .08; T.hx = .03 + s(t * .7) * .02; T.hz = s(t * .4) * .03; T.by = s(t * 1.6) * .006;
-    T.px = s(t * .3) * .4 + Math.sin(t * .17) * .08; T.py = -.1 + Math.sin(t * .21) * .05; T.brow = Math.sin(t * .38) * .08; T.hz += Math.sin(t * .19) * .018;
+  const setMood = (m, dur = 0) => { mood = m; mt = 0; md = dur; micro = null; if (m === 'disappointed' || m === 'wait' || m === 'facepalm') sigh = 1; };
+  const setBase = m => { base = m; if (!md) mood = m; };
+  const talkFor = sec => { talkUntil = performance.now() + sec * 1000; };
+  const setAttention = (x, y, w = 1) => { attn.x = x; attn.y = y; attn.w = w; };
+  const smooth = u => u * u * (3 - 2 * u);
+  const arm = (A, g, w) => { for (const k in g) A[k] += (g[k] - A[k]) * w; };
+  const to = (T, k, v, w) => { T[k] += (v - T[k]) * w; };
+
+  /* ---------- moods ---------- */
+  function mood_(T, m, t, mt, s) {
     switch (m) {
-      case 'greet': // wave
-        T.R = { x: .15, z: 2.3 + s(mt * 11) * .22, e: .5 + s(mt * 11) * .25 }; T.smile = 1; T.brow = .8; T.hz = .08; T.hy = -.12; T.L = { x: .5, z: .1, e: 1.6 + s(t * 2) * .1 }; break;
-      case 'present': // lecturing, expectant
-        T.R = { x: .75 + s(t * 1.4) * .08, z: .55, e: 1.7 }; T.L = { x: .55, z: .1, e: 1.6 }; T.brow = .5; T.hx = .1; T.lean = .05; T.hz = .06; T.smile = .35; T.py = -.5; break;
-      case 'impressed': {
-        const claps = mt < 1.7 ? Math.max(0, s(mt * 12)) : 0;
-        T.L = { x: .85, z: -.5 + claps * .3, e: 1.95 }; T.R = { x: .85, z: -.5 + claps * .3, e: 1.95 };
-        T.hx = .12 + s(mt * 6) * .09; T.brow = 1.2; T.smile = 1; T.lean = .04; T.by = Math.abs(s(mt * 6)) * .02; T.py = -.3; break; }
-      case 'shrug':
-        T.L = { x: .35, z: .75, e: 1.25 }; T.R = { x: .35, z: .75, e: 1.25 }; T.sh = .06; T.hy = s(mt * 7) * .22 * Math.exp(-mt * .8); T.hz = .12; T.brow = -.2; T.browR = .3; T.smile = -.8; T.py = .2; break;
+      case 'welcome': { // arms open, a courtly little bow, then a warm settle
+        const bow = Math.exp(-Math.pow((mt - .75) / .5, 2));
+        T.L = H(.45, 1.05, .95, .08, 0, .5); T.R = H(.45, 1.05, .95, .08, 0, -.5);
+        T.hx = .06 + bow * .32; T.lean = bow * .12; T.smile = 1; T.brow = .9; T.mouth = .12; T.lid = .02; T.hz = s(mt * 2) * .05; break; }
+      case 'greet': { // a proper wave
+        T.R = H(.15, 2.3 + s(mt * 11) * .24, .5 + s(mt * 11) * .28, .05, 0, -.4); T.smile = 1; T.brow = .8; T.hz = .09; T.hy = -.1; T.L = H(.5, .1, 1.6 + s(t * 2) * .1, .25); break; }
+      case 'present': // lecturing: open palm, expectant
+        T.R = H(.8 + s(t * 1.4) * .06, .55, 1.62, .12, 0, -.35); T.L = H(.55, .12, 1.6, .28); T.brow = .12; T.hx = .06; T.lean = .04; T.hz = .05; T.smile = .3; break;
+      case 'wait': { // impatient: fingers drumming, hand on hip, foot tapping, a long sigh
+        T.R = H(.42, -.22 + s(mt * 2.2) * .03, 2.05, .6, 0, .2); T.L = H(.62 + s(mt * 9) * .015, .15, 1.45, .3, 0, .3); T.fw = .5;
+        T.hx = .03; T.hy = -.12 + s(mt * 1.8) * .04; T.hz = .07; T.brow = .1; T.browR = -.18; T.brL = .25; T.lid = .4; T.smile = -.2;
+        T.by = Math.max(0, s(mt * 9)) * .007; T.bx = s(mt * 1.1) * .02; break; }
+      case 'impressed': { // brisk, delighted applause
+        const claps = mt < 1.9 ? Math.max(0, s(mt * 13)) : 0;
+        T.L = H(.85, -.5 + claps * .32, 1.95, .1, 0, .3); T.R = H(.85, -.5 + claps * .32, 1.95, .1, 0, -.3);
+        T.hx = .1 + s(mt * 6) * .08; T.brow = 1.3; T.smile = 1; T.lean = .04; T.by = Math.abs(s(mt * 6.5)) * .022; T.mouth = .1; T.lid = .02; break; }
+      case 'disappointed': { // pinches the bridge of the nose and slowly shakes his head
+        const shake = s(mt * 3.4) * Math.min(1, mt * 2) * Math.exp(-mt * .35);
+        T.R = H(2.5, -.45, 2.95, .5, 1, 2.5); T.L = H(.62, .28, 1.85, .25); T.hx = .36; T.hy = shake * .22; T.brow = -.6; T.browR = -.3; T.smile = -.9; T.lean = .1; T.sh = -.03; T.lid = .8; T.py = .2; break; }
       case 'facepalm':
-        T.R = { x: 2.1, z: -.15, e: 2.45 }; T.L = { x: .5, z: .12, e: 1.5 }; T.hx = .38; T.hz = -.08; T.brow = -.4; T.browR = .5; T.smile = -.9; T.lean = .08; T.eye = .75; T.px = 0; T.py = .5; break;
-      case 'shock':
-        T.L = { x: .35, z: 1.05, e: .75 }; T.R = { x: .35, z: 1.05, e: .75 }; T.hx = -.08; T.lean = -.1; T.brow = 2; T.mouth = .85; T.smile = 0; T.sh = .05; T.by = Math.abs(s(mt * 18)) * .015; T.eye = 1.15; break;
+        T.R = H(2.5, -.75, 3.0, .15, 0, 2.5); T.L = H(.5, .12, 1.5, .3); T.sh = .04; T.hx = .45; T.hy = s(mt * 2.2) * .07 * Math.min(1, mt); T.brow = -.4; T.browR = .5; T.smile = -.9; T.lean = .12; T.lid = .9; break;
+      case 'shock': case 'disbelief': { // recoil, then peers over his spectacles
+        const recoil = Math.exp(-mt * 3.2), peer = smooth(clamp((mt - .45) / .5, 0, 1));
+        T.L = H(.4, 1.0, .8, .15, 0, .6); T.R = H(.4 + peer * 2.1, 1.0 - peer * 1.3, .8 + peer * 2.3, .5, peer, 2.5);
+        T.lean = -.12 * recoil; T.hx = -.12 * recoil + peer * .26; T.brow = 2 - peer * .6; T.brL = peer * .9; T.mouth = .7 * recoil + .08; T.smile = 0;
+        T.sh = .05 * recoil; T.eye = 1.15; T.lid = 0; T.py = peer * .85; T.by = Math.abs(s(mt * 18)) * .012 * recoil; break; }
+      case 'shrug': { // both palms up, shoulders to the ears, head cocked
+        const k = smooth(clamp(mt / .35, 0, 1));
+        T.L = H(.4, .9, 1.15, .1, 0, .3); T.R = H(.4, .9, 1.15, .1, 0, -.3); T.sh = .06 * k; T.hy = s(mt * 7) * .2 * Math.exp(-mt * .9); T.hz = .13; T.brow = .5; T.browR = .3; T.smile = -.8; T.lid = .3; T.mouth = .05; break; }
       case 'celebrate':
-        T.L = { x: .1, z: 2.55 + s(mt * 9) * .12, e: .35 }; T.R = { x: .1, z: 2.55 - s(mt * 9) * .12, e: .35 };
-        T.by = Math.abs(s(mt * 8)) * .09; T.smile = 1; T.brow = 1.3; T.hx = -.12; T.hz = s(mt * 4) * .1; T.mouth = .4 + Math.abs(s(mt * 8)) * .4; break;
-      case 'wait': // impatient lecturer, one hand on hip
-        T.R = { x: .42, z: -.22 + s(mt * 2.2) * .035, e: 2.05 }; T.L = { x: .5, z: .18, e: 1.7 };
-        T.hx = .03; T.hy = -.16 + s(mt * 1.8) * .035; T.brow = .25; T.browR = -.2; T.smile = -.15; T.py = -.25; break;
-      case 'disappointed':
-        T.L = { x: .62, z: .28, e: 1.85 }; T.R = { x: .62, z: -.18, e: 1.9 };
-        T.hx = .32; T.hy = .1; T.brow = -.6; T.browR = -.28; T.smile = -.9; T.lean = .1; T.sh = -.035; T.py = .35; break;
-      case 'laugh':
-        T.L = { x: .45, z: .9 + s(mt * 8) * .08, e: 1.2 }; T.R = { x: .45, z: .9 - s(mt * 8) * .08, e: 1.2 };
-        T.hx = -.2 + s(mt * 10) * .06; T.hz = s(mt * 8) * .12; T.smile = 1; T.mouth = .75; T.eye = .72; T.by = Math.abs(s(mt * 9)) * .025; break;
-      case 'sarcastic':
-        T.R = { x: .8, z: -.5, e: 1.7 }; T.L = { x: .5, z: .28, e: 1.65 };
-        T.hy = .2; T.hz = -.13; T.brow = .6; T.browR = .45; T.smile = .8; T.py = -.4; break;
-      case 'final':
-        T.L = { x: .22, z: .9, e: .9 }; T.R = { x: .22, z: -.9, e: .9 };
-        T.hx = -.04; T.hy = 0; T.brow = .9; T.smile = .7; T.lean = -.035; T.py = -.2; break;
-      case 'scheme': // steepled fingers, evil
-        T.L = { x: .95, z: -.52, e: 1.95 }; T.R = { x: .95, z: -.52, e: 1.95 }; T.browR = .55; T.brow = -.2; T.smile = .8; T.hz = .15; T.hx = .1; T.lean = .06; T.eye = .8; T.px = s(t * .8) * .8; break;
+        T.L = H(.1, 2.55 + s(mt * 9) * .12, .35, .85); T.R = H(.1, 2.55 - s(mt * 9) * .12, .35, .85);
+        T.by = Math.abs(s(mt * 8)) * .09; T.smile = 1; T.brow = 1.3; T.hx = -.12; T.hz = s(mt * 4) * .1; T.mouth = .4 + Math.abs(s(mt * 8)) * .4; T.lid = .02; break;
+      case 'laugh': { // wheezing, one hand on belly, tears wiped away
+        const sh = s(mt * 15);
+        T.L = H(.45, -.12, 2.0, .35); T.R = H(.9 + s(mt * 2) * .1, .4, 2.0, .2, 0, .4); T.hx = -.22 + sh * .05; T.hz = s(mt * 7) * .1; T.smile = 1; T.mouth = .35 + Math.abs(sh) * .5; T.mw = .6;
+        T.lid = .78; T.brow = .7; T.by = Math.abs(s(mt * 9)) * .03; T.lean = -.05; T.sh = Math.abs(sh) * .03; T.breath = sh * .02; break; }
+      case 'sarcastic': { // one eyebrow, a lazy flourish, half-lidded contempt
+        const fl = smooth(clamp(mt / .6, 0, 1)) * (1 - smooth(clamp((mt - 1.8) / .8, 0, 1)));
+        T.R = H(.8 + fl * .25, .55 + fl * .5, 1.7 - fl * .6, .12, 0, -.6 * fl); T.L = H(.5, .28, 1.65, .3);
+        T.hy = .18; T.hz = -.14; T.brow = .1; T.brL = .9; T.browR = -.1; T.smile = .7; T.lid = .38; T.px = .6; T.py = -.1; T.tilt = .02; break; }
+      case 'final': { // announcing the verdict: tall, formal, magnanimous
+        const sw = s(mt * 1.4);
+        T.L = H(.25, .95 + sw * .05, .9, .1, 0, .5); T.R = H(.25, .95 - sw * .05, .9, .1, 0, -.5); T.hx = -.05; T.brow = .8; T.smile = .6; T.lean = -.04; T.lid = .03; T.sh = .02; break; }
+      case 'scheme': // steepled fingers
+        T.L = H(.95, -.52, 1.95, .05, 0, .5); T.R = H(.95, -.52, 1.95, .05, 0, -.5); T.browR = .55; T.brow = -.2; T.smile = .8; T.hz = .15; T.hx = .1; T.lean = .06; T.lid = .35; T.px = s(t * .8) * .8; break;
       case 'think':
-        T.R = { x: 1.0, z: -.2, e: 2.15 }; T.hz = .12; T.hy = .15; T.brow = .6; T.browR = -.15; T.smile = 0; T.py = .6; T.px = .6; break;
+        T.R = H(2.4, -.6, 2.5, .5, 0, 2.5); T.hz = .12; T.hy = .15; T.brow = .6; T.browR = -.15; T.smile = 0; T.py = .6; T.px = .6; break;
     }
-    // talking overlay
-    if (env > 0.01) {
-      T.mouth = Math.max(T.mouth, env * .9); T.hx += env * .05; T.hy += s(t * 3.1) * .05 * Math.min(1, env * 2);
-      if (m === 'idle' || m === 'present' || m === 'greet') { T.L.x += env * .12 * s(t * 5); T.L.z += env * .05; if (m !== 'greet') T.R.x += env * .12 * s(t * 4.4 + 1); }
+  }
+
+  /* ---------- idle business ---------- */
+  const MICRO = {
+    glasses: { dur: 2.0, fn(T, w, u) { const k = Math.sin(clamp(u * 1.2, 0, 1) * Math.PI * 3) * .06; arm(T.R, H(2.5 + k, -.3, 3.1, .6, 1, 2.5), w); to(T, 'hx', .06, w); to(T, 'py', -.2, w); } },
+    notes: { dur: 2.2, fn(T, w) { to(T, 'hx', .36, w); to(T, 'py', -.9, w); to(T, 'lid', .3, w); arm(T.L, H(.62, .05, 1.5, .1), w); } },
+    watch: { dur: 2.6, fn(T, w, u) { arm(T.L, H(.95, -.4, 2.35, .35, 0, 2.5), w); to(T, 'hy', -.2, w); to(T, 'hx', .18, w); to(T, 'px', -.7, w); to(T, 'py', -.6, w); to(T, 'brL', .6, w); T.breath += w * Math.max(0, Math.sin(u * 6)) * .01; } },
+    chin: { dur: 3.0, fn(T, w, u) { arm(T.R, H(2.4, -.6, 2.5, .5, 0, 2.5), w); to(T, 'hz', .1, w); to(T, 'hy', .1, w); to(T, 'py', .4, w); to(T, 'brow', .5, w); to(T, 'smile', 0, w); T.R.z += Math.sin(u * 14) * .03 * w; } },
+    throat: { dur: 1.5, fn(T, w, u) { arm(T.R, H(2.5, -.6, 2.8, .85, 0, 2.5), w); const c = Math.max(0, Math.sin(u * 22)); to(T, 'hx', .12 + c * .1, w); T.breath += w * c * .02; T.lean += w * c * .02; } },
+    scan: { dur: 3.2, fn(T, w, u) { const d = Math.sin(u * Math.PI * 2) * .26; T.hy += d * w; T.px += Math.sin(u * Math.PI * 2) * .9 * w; to(T, 'brow', .3, w); } },
+    lapel: { dur: 2.0, fn(T, w, u) { arm(T.L, H(.7, -.35, 2.0, .6), w); to(T, 'lean', -.04, w); to(T, 'hx', -.04, w); T.sh += w * .02; T.L.e += Math.sin(u * 10) * .05 * w; } }
+  };
+  const MICRO_NAMES = Object.keys(MICRO);
+
+  /* ---------- the layered target ---------- */
+  function target(dt, t, m, mt, env, shape) {
+    const T = blank(), s = Math.sin;
+    // living baseline
+    T.breath = s(t * 1.6) * .012; T.hy = s(t * .5) * .06; T.hx = .03 + s(t * .7) * .02; T.hz = s(t * .4) * .03 + s(t * .19) * .018; T.by = s(t * 1.6) * .006;
+    T.bx = s(t * .31) * .03; T.tilt = s(t * .27) * .012; T.brow = s(t * .38) * .08;
+    mood_(T, m, t, mt, s);
+
+    // gaze: eye contact by default, quick saccades, the occasional thoughtful glance away, curiosity about the finger
+    sacT -= dt; if (sacT <= 0) { gTx = rnd(-.18, .18); gTy = rnd(-.12, .12); sacT = rnd(.5, 2.4); }
+    awayT -= dt; if (awayT <= 0 && (m === 'idle' || m === 'present' || m === 'wait') && env < .08) { away = rnd(.9, 1.6); awayX = pick([-1, 1]) * rnd(.55, .9); awayY = rnd(-.1, .6); awayT = rnd(7, 13); }
+    if (away > 0) away -= dt;
+    const aw = away > 0 ? 1 : 0, aw2 = aw ? Math.min(1, away * 3) : 0;
+    const wantX = (aw ? awayX : 0) * aw2 + gTx + ptr.x * .35 * (1 - aw2) + attn.x * attn.w, wantY = (aw ? awayY : 0) * aw2 + gTy - ptr.y * .18 + attn.y * attn.w;
+    gx += (wantX - gx) * Math.min(1, dt * 14); gy += (wantY - gy) * Math.min(1, dt * 14);
+    T.px += gx * .8; T.py += gy * .8 + (m === 'present' ? -.12 : 0); T.hy += gx * .16; T.hx += -gy * .05;
+
+    // mood-driven eye overrides survive only if the mood set them; otherwise baseline gaze applies (already added)
+    // speech: mouth, vowel shape, nods and gesture beats
+    T.mouth = Math.max(T.mouth, env); T.mw = shape * clamp(env * 1.6, 0, 1) * .9 + T.mw;
+    if (env > .02) { T.hx += env * .045; T.hy += s(t * 3.1) * .04 * Math.min(1, env * 2); T.brow += env * .08; }
+    const gestural = !['laugh', 'facepalm', 'celebrate', 'impressed', 'disappointed', 'shock', 'disbelief', 'greet', 'welcome', 'scheme', 'think'].includes(m);
+    if (gestural) {
+      if (env > .14 && lastEnv <= .14 && !beat && t > nextBeat) { beat = { type: pick(['open', 'chop', 'point', 'flick', 'lift', 'open']), t: 0, dur: rnd(.5, .85), side: Math.random() < .62 ? 'R' : 'L' }; nextBeat = t + rnd(.5, 1.1); }
+      if (beat) {
+        beat.t += dt; const u = beat.t / beat.dur;
+        if (u >= 1) beat = null; else {
+          const w = Math.pow(Math.sin(Math.PI * u), 1.3), A = beat.side === 'R' ? T.R : T.L, B = beat.side === 'R' ? T.L : T.R, sd = beat.side === 'R' ? 1 : -1;
+          switch (beat.type) {
+            case 'open': A.x += .38 * w; A.e -= .3 * w; A.z += .4 * w; A.f = .04; A.w = -.7 * sd * w; B.x += .16 * w; B.z += .12 * w; break;
+            case 'chop': A.x += .5 * w; A.e += .1 * w; A.f = .15; A.w = .8 * sd * w; break;
+            case 'point': A.x += .75 * w; A.e -= .6 * w; A.z -= .12 * w; A.f = Math.max(A.f, .85 * w); A.pt = w; T.hx += .07 * w; break;
+            case 'flick': A.z += .5 * w; A.x += .2 * w; A.e -= .2 * w; A.f = .1; A.w = .5 * sd * w; break;
+            case 'lift': A.x += .3 * w; B.x += .3 * w; A.e -= .2 * w; B.e -= .2 * w; A.f = .06; B.f = .06; break;
+          }
+          T.hx += .04 * w; T.brow += .22 * w;
+        }
+      }
+    } else beat = null;
+    lastEnv = env;
+
+    // idle micro-behaviours
+    if (!micro && (m === 'idle' || m === 'present' || m === 'wait') && env < .05) { nextMicro -= dt; if (nextMicro <= 0) { micro = { name: pick(MICRO_NAMES), t: 0 }; nextMicro = rnd(5, 10); } }
+    if (micro) {
+      if (env > .12 || !(m === 'idle' || m === 'present' || m === 'wait')) micro = null;
+      else { const d = MICRO[micro.name]; micro.t += dt; const u = micro.t / d.dur; if (u >= 1) micro = null; else d.fn(T, smooth(Math.min(1, u * 5, (1 - u) * 5)), u); }
     }
+    // a sigh: one deep breath out, shoulders dropping
+    if (sigh > 0) { sigh -= dt * .6; const k = Math.sin(clamp(1 - sigh, 0, 1) * Math.PI); T.breath += k * .03; T.sh -= k * .035; T.hx += k * .1; }
     return T;
   }
 
-  function update(dt, t, env) {
+  /* ---------- springs ---------- */
+  const KEYK = { lid: 620, mouth: 480, mw: 320, eye: 420, px: 340, py: 340, brow: 150, brL: 150, brR: 150, browR: 130, f: 200, pt: 220, w: 120, fw: 90, smile: 100 };
+  function spring(c, v, tg, k, zt, dt) {
+    for (const key in tg) {
+      if (typeof tg[key] === 'object') { spring(c[key], v[key], tg[key], k, zt, dt); continue; }
+      const kk = KEYK[key] || k, zz = KEYK[key] ? (key === 'lid' || key === 'mouth' || key === 'eye' ? 1 : .8) : zt, n = Math.max(1, Math.ceil(dt / .008)), h = dt / n;
+      for (let i = 0; i < n; i++) { const a = kk * (tg[key] - c[key]) - 2 * zz * Math.sqrt(kk) * v[key]; v[key] += a * h; c[key] += v[key] * h; }
+    }
+  }
+
+  function update(dt, t, env, shape = 0) {
     mt += dt; if (md && mt > md) { md = 0; mood = base; mt = 0; }
-    blinkT -= dt; if (blinkT <= 0) { blink = .16; blinkT = rnd(2, 5); }
-    const T = target(t, mood, mt, env);
-    if (blink > 0) { blink -= dt; T.eye = Math.max(.05, Math.abs(blink - .08) / .08 * (1 - .05)); }
-    damp(cur, T, mood === 'impressed' || mood === 'celebrate' || mood === 'shock' || mood === 'greet' ? 14 : 7, dt);
+    blinkT -= dt; if (blinkT <= 0) { blink = .17; blinkT = doubleBlink ? .22 : rnd(2.2, 5.5); doubleBlink = !doubleBlink && Math.random() < .18; }
+    const T = target(dt, t, mood, mt, env, shape);
+    if (ov) { for (const k in ov) { if (typeof ov[k] === 'object') Object.assign(T[k], ov[k]); else T[k] = ov[k]; } }
+    if (blink > 0) { blink -= dt; const b = Math.sin(clamp(1 - blink / .17, 0, 1) * Math.PI); T.lid = Math.max(T.lid, b * 1.02); }
+    const snappy = ['impressed', 'celebrate', 'shock', 'disbelief', 'greet', 'laugh', 'facepalm'].includes(mood);
+    spring(cur, vel, T, snappy ? 130 : mood === 'welcome' || mood === 'final' ? 60 : 78, snappy ? .62 : .72, dt);
     return cur;
   }
-  return { update, setMood, setBase, talkFor, get mood() { return mood; }, get talking() { return performance.now() < talkUntil; }, get speaking() { return speaking; } };
+  return { update, setMood, setBase, talkFor, setAttention, preview(o) { ov = o; }, forceMicro(n) { micro = { name: n, t: 0 }; }, get mood() { return mood; }, get talking() { return performance.now() < talkUntil; }, get speaking() { return false; }, get micro() { return micro && micro.name; } };
 })();
 
 /* =========================================================
@@ -876,7 +1133,7 @@ const LAUNCH = new Date(Date.UTC(2026, 11, 12));
 const GAME_SECONDS = 60;
 const TITLES = [[0, 'Confused Undergraduate'], [3, 'Library Loiterer'], [5, 'Adequate Adjunct'], [7, 'Suspiciously Confident Lecturer'], [9, 'Distinguished Professor'], [10, 'Tenured Menace']];
 
-const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#mute'), musicBtn = $('#music'), timerEl = $('#timer');
+const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#sheetSfx'), musicBtn = $('#sheetMusic'), timerEl = $('#timer');
 let shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0;
 let timerDeadline = 0, timerLoop = null, remaining = GAME_SECONDS, finished = false, activeDay = 0, challengeMode = false;
 const dayNum = () => Math.floor((Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) - LAUNCH.getTime()) / 864e5);
@@ -930,7 +1187,8 @@ function paintTimer() {
 }
 function startTimer() {
   stopTimer(); finished = false; remaining = GAME_SECONDS; timerDeadline = performance.now() + GAME_SECONDS * 1000; paintTimer();
-  timerLoop = setInterval(() => { remaining = Math.max(0, (timerDeadline - performance.now()) / 1000); paintTimer(); const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%'; if (remaining <= 10 && remaining > 9.4) { Snd.tap(); buzz(18); } if (remaining <= 0) { stopTimer(); finish(true); } }, 100);
+  let lastTick = performance.now();
+  timerLoop = setInterval(() => { const nowT = performance.now(); if (typeof sheetOpen !== 'undefined' && sheetOpen) timerDeadline += nowT - lastTick; lastTick = nowT; remaining = Math.max(0, (timerDeadline - nowT) / 1000); paintTimer(); const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%'; if (remaining <= 10 && remaining > 9.4) { Snd.tap(); buzz(18); } if (remaining <= 0) { stopTimer(); finish(true); } }, 100);
 }
 const titleFor = s => { let t = TITLES[0][1]; for (const [n, name] of TITLES) if (s >= n) t = name; return t; };
 
@@ -943,12 +1201,26 @@ function stageH() {
 function goto(name) { screenName = name; Scene3D.setHeight(stageH()); }
 function swap(html) { screenEl.innerHTML = html; screenEl.firstElementChild && screenEl.firstElementChild.classList.add('fade'); }
 
+let pendingSay = null;
+function setTapChip(on) {
+  const w = document.querySelector('.bubbleWrap'); if (!w) return; let c = $('#tapchip');
+  if (!on) { if (c) c.remove(); return; }
+  if (!c) { c = document.createElement('div'); c.id = 'tapchip'; c.className = 'tapchip'; c.textContent = '🔈 Tap anywhere to hear the professor'; w.appendChild(c); }
+}
+Gesture.onFirst(() => {
+  setTapChip(false); const pend = pendingSay; pendingSay = null; Snd.init();
+  const el = $('#bub'); if (pend && el && el.dataset.line === pend.text) say(pend.text, pend.o);
+});
 function say(text, o = {}) {
   const el = $('#bub'); if (!el) return;
-  const spoken = o.voiceText || text; let dur;
-  if (!Speech.enabled) { VoiceProviders.cancel(); dur = .45 + text.length * .025; Prof.talkFor(.01); }
-  else if (VoiceProviders.available()) { dur = VoiceProviders.speak(spoken, { pitch: o.pitch, rate: o.rate }); Prof.talkFor(0.01); }
-  else { Speech.cancel(); dur = Snd.voice(spoken, { pitch: o.pitch, rate: o.rate }); Prof.talkFor(dur); }
+  const spoken = o.voiceText || text; let dur; el.dataset.line = text;
+  const vo = { pitch: o.pitch, rate: o.rate };
+  if (!Speech.enabled) { VoiceProviders.cancel(); dur = .45 + text.length * .025; Prof.talkFor(dur * .6); }
+  else if (!Gesture.seen) { pendingSay = { text, o }; dur = .45 + text.length * .025; setTapChip(true); }
+  else {
+    dur = VoiceProviders.available() ? VoiceProviders.speak(spoken, vo) : -1;
+    if (!(dur >= 0)) { VoiceProviders.cancel(); dur = Snd.voice(spoken, vo); Prof.talkFor(dur); } else Prof.talkFor(0.01);
+  }
   clearInterval(typeTimer); el.textContent = ''; let n = 0;
   const typeDur = Math.min(dur, 2.6);
   const stepMs = clamp(typeDur * 1000 / Math.max(1, text.length), 16, 55);
@@ -966,7 +1238,7 @@ function home() {
   const prelaunch = !challengeMode && dayNum() < 0;
   if (challengeMode) { mode = 'duel'; set = dailySet(activeDay); }
 
-  goto('home'); Prof.setBase('idle'); Prof.setMood('greet', 2.6); Scene3D.zoomTo(0);
+  goto('home'); Prof.setBase('idle'); Prof.setMood('welcome', 3.2); Scene3D.zoomTo(0);
   swap(`<div class="home"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
     <h1>Bluff Professor</h1>
     <p class="sub">He states a fact. You decide if it is real or nonsense. He will have opinions about your answer.</p>
@@ -1014,7 +1286,10 @@ function showClaim() {
   card.querySelector('p').textContent = c.t; zone.appendChild(card);
   card.animate([{ transform: 'translateY(70px) rotateX(40deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.15)' });
   Snd.page(); wireDrag(card);
-  Prof.setMood('present'); say(intro, { voiceText: c.t.replace(/[.!?]+$/, '') + '. ' + intro });
+  Prof.setMood('present');
+  const claimVoice = c.t.replace(/[.!?]+$/, '') + '.', withIntro = i === 0 || i === set.length - 1 || Math.random() < .35;
+  say(intro, { voiceText: withIntro ? claimVoice + ' ' + intro : claimVoice });
+  const nx = set[i + 1]; if (nx) setTimeout(() => VoiceProviders.prefetch(nx.t.replace(/[.!?]+$/, '') + '.', {}), 1200);
   claimMoodTimer = setTimeout(() => { if (!locked && screenName === 'play') Prof.setMood('wait', 1.8); }, 4200);
 }
 
@@ -1022,12 +1297,12 @@ function wireDrag(el) {
   const L = el.querySelector('.l'), R = el.querySelector('.r'); let sx = 0, dx = 0, drag = false;
   el.onpointerdown = e => { if (locked) return; drag = true; sx = e.clientX; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; el.style.cursor = 'grabbing'; };
   el.onpointermove = e => {
-    if (!drag) return; dx = e.clientX - sx;
+    if (!drag) return; dx = e.clientX - sx; Prof.setAttention(clamp(dx / 150, -1, 1), -.05, 1);
     el.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg) rotateY(${dx / 14}deg)`;
     L.style.opacity = clamp(-dx / 90, 0, 1); R.style.opacity = clamp(dx / 90, 0, 1);
   };
   const settle = submit => {
-    if (!drag) return; drag = false; el.style.cursor = '';
+    if (!drag) return; drag = false; el.style.cursor = ''; Prof.setAttention(0, 0, 0);
     if (submit && Math.abs(dx) > 90) answer(dx > 0, true);
     else { el.style.transition = 'transform .4s cubic-bezier(.2,.9,.3,1.35)'; el.style.transform = ''; L.style.opacity = 0; R.style.opacity = 0; }
     dx = 0;
@@ -1056,7 +1331,7 @@ function answer(guess, swiped) {
   if (right) {
     if (streak >= 5) { Prof.setMood('shock', 1.6); Snd.streak(streak); Scene3D.burst(70); } else { Prof.setMood('impressed', 2.2); if (streak >= 3) Snd.streak(streak); }
     setTimeout(() => Snd.clap(3 + Math.min(streak, 4)), 350); Scene3D.punch(3);
-  } else { Prof.setMood(wrongRun >= 3 ? 'sarcastic' : Math.random() < .42 ? 'facepalm' : Math.random() < .5 ? 'disappointed' : 'shrug', 2.6); Scene3D.shake(.07); Scene3D.punch(-2); }
+  } else { const r = Math.random(); Prof.setMood(wrongRun >= 3 ? 'sarcastic' : r < .24 ? 'facepalm' : r < .48 ? 'disappointed' : r < .68 ? 'shrug' : r < .85 ? 'sarcastic' : 'laugh', 2.8); Scene3D.shake(.07); Scene3D.punch(-2); }
   if (right && streak >= 5) line = line + ' ' + pick(['I shall have to revise my opinion of you.','Do not make a habit of being competent.','I am considering a standing ovation.']);
   else if (!right && wrongRun >= 3) line = line + ' ' + pick(['I have marked your paper with a single, enormous question mark.','The textbook has asked not to be associated with you.','Even the chalk is disappointed.']);
   say(line, { pitch: right ? 128 : 100, rate: right ? 1.05 : .92 });
@@ -1143,15 +1418,47 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
 }
 
 /* ---------- boot ---------- */
-const paintAudio = () => { muteBtn.textContent = Snd.sfxMuted ? '✧' : '✦'; muteBtn.style.opacity = Snd.sfxMuted ? .62 : 1; musicBtn.textContent = Snd.musicMuted ? '♫̸' : '♫'; musicBtn.style.opacity = Snd.musicMuted ? .62 : 1; };
+const sheet = $('#sheet'), voiceBtn = $('#voice'), sheetVoice = $('#sheetVoice');
+let sheetOpen = false, sheetTimer = 0;
+const paintTog = (b, on, label) => { b.textContent = on ? 'On' : 'Off'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', label + (on ? ' on' : ' off')); };
+const paintAudio = () => { paintTog(muteBtn, !Snd.sfxMuted, 'Sound effects'); paintTog(musicBtn, !Snd.musicMuted, 'Music'); };
+const paintVoice = () => { voiceBtn.textContent = Speech.enabled ? '🗣️' : '🤐'; voiceBtn.style.opacity = Speech.enabled ? 1 : .62; paintTog(sheetVoice, Speech.enabled, 'Professor voice'); };
+const paintSheet = () => {
+  paintAudio(); paintVoice();
+  document.querySelectorAll('#engSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === Voice.mode));
+  const st = Voice.status(), el = $('#voiceStatus'); el.textContent = st.text; el.className = 'vstat ' + (st.tone === 'warn' ? 'warn' : st.tone === 'ok' ? 'ok' : '');
+  const bw = $('#vbarWrap'); bw.hidden = st.tone !== 'busy'; if (st.progress != null) $('#vbar').style.width = Math.round(st.progress * 100) + '%';
+  $('#bvRow').style.display = Speech.ok && Speech.list().length > 1 ? '' : 'none';
+};
+function fillVoices() {
+  const sel = $('#bvSel'), vs = Speech.list(); if (!vs.length) return; const cur = Speech.voiceName;
+  sel.innerHTML = vs.map(v => `<option value="${v.name.replace(/"/g, '&quot;')}">${v.name} · ${v.lang}</option>`).join('');
+  const hit = vs.find(v => cur.startsWith(v.name)); if (hit) sel.value = hit.name;
+}
+function openSheet() {
+  Snd.init(); sheetOpen = true; sheet.hidden = false; fillVoices(); paintSheet();
+  clearInterval(sheetTimer); sheetTimer = setInterval(paintSheet, 500);
+}
+function closeSheet() {
+  sheetOpen = false; sheet.hidden = true; clearInterval(sheetTimer);
+}
+$('#cog').onclick = openSheet; $('#sheetClose').onclick = closeSheet;
+sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
 muteBtn.onclick = () => { Snd.init(); Snd.setSfxMuted(!Snd.sfxMuted); paintAudio(); if (!Snd.sfxMuted) Snd.tap(); };
 musicBtn.onclick = () => { Snd.init(); Snd.setMusicMuted(!Snd.musicMuted); paintAudio(); if (!Snd.musicMuted) Snd.tap(); };
-paintAudio();
-const voiceBtn = $('#voice'); const paintVoice = () => { voiceBtn.textContent = Speech.enabled ? '🗣️' : '🤐'; voiceBtn.style.opacity = Speech.enabled ? 1 : .62; };
-voiceBtn.title = 'Toggle Professor Bluff’s neural British voice';
-voiceBtn.setAttribute('aria-label', 'Toggle neural British professor voice');
-paintVoice();
-voiceBtn.onclick = () => { Snd.init(); Speech.set(!Speech.enabled); if (!Speech.enabled) VoiceProviders.cancel(); paintVoice(); if (Speech.enabled) say('Voice restored. Do try to keep up.', { pitch: 118 }); };
+const toggleVoice = () => { Snd.init(); Speech.set(!Speech.enabled); if (!Speech.enabled) VoiceProviders.cancel(); paintVoice(); if (Speech.enabled) say('Voice restored. Do try to keep up.', { pitch: 118 }); };
+voiceBtn.onclick = toggleVoice; sheetVoice.onclick = () => { toggleVoice(); paintSheet(); };
+document.querySelectorAll('#engSeg button').forEach(b => b.onclick = () => { Snd.init(); Voice.setMode(b.dataset.m); if (b.dataset.m !== 'browser') Voice.warm(b.dataset.m === 'neural'); paintSheet(); });
+$('#bvSel').onchange = e => { Speech.setVoiceByName(e.target.value); };
+$('#voiceTest').onclick = () => {
+  Snd.init(); const bub = $('#bub');
+  const line = 'Good day. I am your professor, and I shall be judging you shortly.';
+  if (bub) say(line, { pitch: 112 }); else VoiceProviders.speak(line, { pitch: 112 });
+};
+if (!Speech.ok) voiceBtn.title = 'No browser speech engine found';
+voiceBtn.setAttribute('aria-label', 'Toggle professor voice');
+paintAudio(); paintVoice();
 document.addEventListener('pointerdown', () => Snd.init(), { passive: true });
 
 let last = performance.now(), T = 0, lastRender = 0, rafId = 0;
@@ -1164,7 +1471,7 @@ function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
   let env = VoiceProviders.active() ? VoiceProviders.mouth() : Snd.mouth();
   if (env < 0) env = Prof.talking ? Math.abs(Math.sin(T * 17)) * .7 * (.6 + .4 * Math.sin(T * 5)) : 0;
-  const pose = Prof.update(dt, T, env);
+  const pose = Prof.update(dt, T, env, env > 0 ? VoiceProviders.shape() : 0);
   Scene3D.frame(dt, T, pose);
 }
 document.addEventListener('visibilitychange', () => {
@@ -1181,7 +1488,7 @@ async function init() {
   catch (e) { screenEl.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
   home();
 }
-window.__bp = { Lines, Speech, VoiceProviders, KokoroVoice, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
+window.__bp = { Lines, Speech, Voice, VoiceProviders, KokoroVoice, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();
 </script>
 </body>

@@ -4,10 +4,22 @@ import { readFile } from 'node:fs/promises';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
-test('Kokoro neural voice is the selected default provider', () => {
-  assert.match(html, /VoiceProviders\.register\('kokoro'/);
-  assert.match(html, /VoiceProviders\.select\('kokoro'\)/);
+test('the voice director (browser first, neural upgrade) is the selected provider', () => {
+  assert.match(html, /VoiceProviders\.register\('auto'/);
+  assert.match(html, /VoiceProviders\.select\('auto'\)/);
   assert.match(html, /kokoro-js@1\.2\.1/);
+});
+
+test('every neural failure path falls back to the browser voice', () => {
+  assert.match(html, /fall\('A neural line was too slow/);
+  assert.match(html, /Neural line failed/);
+  assert.match(html, /viaBrowser\(text, o\)/);
+  assert.match(html, /startWatch = setTimeout/);   // silent-browser-voice watchdog
+});
+
+test('speech waits for a user gesture instead of failing silently', () => {
+  assert.match(html, /pendingSay = \{ text, o \}/);
+  assert.match(html, /Tap anywhere to hear the professor/);
 });
 
 test('British male presets are present and George is the default', () => {

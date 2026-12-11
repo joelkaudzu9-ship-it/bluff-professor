@@ -33,3 +33,18 @@ All nine automated tests pass, including the existing daily-schedule and Kokoro 
 - Added a test verifying the no-adapter path selects WebAssembly directly.
 - Latest automated suite: 11/11 passing. Inline JavaScript syntax checks pass.
 - Not verified in a live Chrome session on the user's hardware; actual model download and audio playback still require deployment/browser confirmation.
+
+
+## Voice and animation pass (headless Chromium, SwiftShader WebGL)
+
+Verified:
+- 14/14 automated tests pass.
+- Page loads and plays a practice game with no page errors at 390x844.
+- Speech logic against a **mocked** `speechSynthesis`: voice ranking, sentence chunking, gesture-unlock, mouth movement while speaking, clock pause while settings are open.
+- Neural fallback logic against a **mocked** neural engine: stall, failure, success and superseded-line cases all behave as designed.
+- Every mood and idle behaviour was rendered and inspected visually.
+
+Not verified (the sandbox has no speakers, no real speech voices, and no route to Hugging Face):
+- Actual audio quality of any browser voice.
+- Real Kokoro download, WebGPU/WASM generation speed, and playback on a real device.
+- Animation frame rate on real phones (SwiftShader is not representative).
