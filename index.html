@@ -144,6 +144,8 @@ button.ghost{border-color:rgba(216,179,107,.7);color:#e2c17e;background:rgba(18,
 button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
 #enter{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 24px calc(16vh + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(10,6,4,0) 0%,rgba(10,6,4,.35) 38%,#0b0705 56%);transition:opacity .45s;cursor:pointer;text-align:center}
 .gated .bubbleWrap{visibility:hidden}
+#timer.hold{opacity:.55;transition:opacity .2s}
+#timer.hold::after{content:' · listening';font-size:.7em;letter-spacing:.08em;opacity:.8}
 #enter.gone{opacity:0;pointer-events:none}
 #enter h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.5rem;color:#f2e2bd;text-shadow:0 2px 10px #000}
 #enter button{font:inherit;font-size:1.1rem;letter-spacing:.05em;padding:14px 30px;border:0;border-radius:999px;color:#251c13;background:linear-gradient(180deg,#f0d9a0,#c69c58);box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer;animation:chipPulse 1.6s ease-in-out infinite}
@@ -438,7 +440,7 @@ const Speech = (() => {
     let est = 0; parts.forEach(p => { est += p.length * .062 / rate + gapAfter(p) / 1000; });
     const run = i => {
       if (my !== token) return;
-      if (i >= parts.length) { speaking = false; tl = null; Snd.duck(false); return; }
+      if (i >= parts.length) { speaking = false; tl = null; Snd.duck(false); try { o.onend && o.onend(); } catch {} return; }
       const p = parts[i], q = /\?$/.test(p), ex = /!$/.test(p), u = new SpeechSynthesisUtterance(p);
       if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-GB';
       u.rate = rate * (ex ? 1.04 : q ? 1 : .98); u.pitch = basePitch * (q ? 1.07 : ex ? 1.03 : 1); u.volume = 1;
@@ -475,31 +477,69 @@ function clipHash(text) {
   return a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
 }
 const ClipPlayer = (() => {
-  let source = null, analyser = null, active = false, generation = 0, envelope = 0, samples = null, freq = null, shapeNow = 0;
+  let source = null, analyser = null, active = false, generation = 0, envelope = 0, samples = null, freq = null, shapeNow = 0, startAt = 0, track = null, ctxNow = null;
+  const cache = new WeakMap();
   function context() {
     Snd.init(); const c = Snd.ctx;
     if (!c) throw new Error('This browser does not support Web Audio.');
     if (c.state !== 'running') c.resume().catch(() => {});
     return c;
   }
-  function stop() { if (source) { const s = source; source = null; try { s.onended = null; s.stop(); } catch {} try { s.disconnect(); } catch {} } active = false; envelope = 0; shapeNow = 0; Snd.duck(false); }
+  // Read the recording itself once: loudness and a rough "how hissy" measure every 10 ms. Because the whole clip is known,
+  // the mouth can be placed on the exact moment each sound is HEARD, instead of reacting to a live meter a few frames late.
+  function analyse(buf) {
+    if (cache.has(buf)) return cache.get(buf);
+    const d = buf.getChannelData(0), sr = buf.sampleRate, hop = Math.max(1, Math.round(sr * .01)), win = hop * 2, n = Math.ceil(d.length / hop);
+    const rms = new Float32Array(n), hf = new Float32Array(n);
+    for (let k = 0; k < n; k++) {
+      let e = 0, de = 0; const a = k * hop, b = Math.min(d.length, a + win);
+      for (let j = a; j < b; j++) { const x = d[j]; e += x * x; if (j > a) { const y = x - d[j - 1]; de += y * y; } }
+      rms[k] = Math.sqrt(e / Math.max(1, b - a)); hf[k] = de / (e + 1e-9);
+    }
+    const loud = Array.from(rms).filter(v => v > .004).sort((p, q) => p - q);
+    const t = { hop: hop / sr, rms, hf, ref: Math.max(loud.length ? loud[Math.floor(loud.length * .9)] : .1, .02) };
+    cache.set(buf, t); return t;
+  }
+  // The moment of the clip being heard right now (context time minus the device's output delay).
+  function heard(c) {
+    try { const o = c.getOutputTimestamp && c.getOutputTimestamp(); if (o && o.contextTime > 0 && o.performanceTime > 0) return o.contextTime + (performance.now() - o.performanceTime) / 1000; } catch {}
+    return c.currentTime - (c.outputLatency || c.baseLatency || .04);
+  }
+  function stop() { if (source) { const s = source; source = null; try { s.onended = null; s.stop(); } catch {} try { s.disconnect(); } catch {} } active = false; track = null; envelope = 0; shapeNow = 0; Snd.duck(false); }
   function play(buffer, onEnd) {
     stop(); const c = context(), ticket = ++generation;
     source = c.createBufferSource(); source.buffer = buffer;
     analyser = c.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .35;
     source.connect(analyser); analyser.connect(c.destination);
     samples = new Float32Array(analyser.fftSize); freq = new Uint8Array(analyser.frequencyBinCount);
-    source.onended = () => { if (ticket === generation) { active = false; envelope = 0; shapeNow = 0; source = null; Snd.duck(false); if (onEnd) onEnd(); } };
-    active = true; Snd.duck(true); source.start(0);
+    try { track = analyse(buffer); } catch { track = null; }
+    source.onended = () => { if (ticket === generation) { active = false; track = null; envelope = 0; shapeNow = 0; source = null; Snd.duck(false); if (onEnd) onEnd(); } };
+    ctxNow = c; startAt = c.currentTime; active = true; Snd.duck(true); source.start(startAt);
     return buffer.duration;
   }
+  function smooth(target, hf) {
+    envelope += (target - envelope) * (target > envelope ? .72 : .32);
+    shapeNow += (clamp((Math.log10(hf + .005) + 1.1) * 1.4, -1, 1) - shapeNow) * .35;
+    return envelope;
+  }
   function mouth() {
+    if (!active) return 0;
+    if (track && ctxNow) {
+      const pos = heard(ctxNow) - startAt + .03, f = pos / track.hop;   // the lips lead the sound by about 30 ms
+      if (f < 0) return smooth(0, .3);
+      const k = Math.floor(f), r = f - k, n = track.rms.length; if (k >= n - 1) return smooth(0, .3);
+      const level = track.rms[k] * (1 - r) + track.rms[k + 1] * r, hf = track.hf[k] * (1 - r) + track.hf[k + 1] * r;
+      return smooth(clamp((level / track.ref - .07) * 1.05, 0, 1) * .92, hf);
+    }
+    return mouthLive();
+  }
+  // Fallback (and a reference for tests): react to what the live analyser hears.
+  function mouthLive() {
     if (!active || !analyser || !samples) return 0;
     analyser.getFloatTimeDomainData(samples);
     let sum = 0; for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
     const rms = Math.sqrt(sum / samples.length), target = clamp((rms - .008) * 8.5, 0, .92);
     envelope += (target - envelope) * (target > envelope ? .62 : .28);
-    // Rough vowel colour from the spectrum: low-heavy = rounded "oo/oh", high-heavy = spread "ee".
     try {
       analyser.getByteFrequencyData(freq); let lo = 0, hi = 0;
       for (let i = 6; i < 20; i++) lo += freq[i]; for (let i = 30; i < 60; i++) hi += freq[i];
@@ -507,7 +547,7 @@ const ClipPlayer = (() => {
     } catch {}
     return envelope;
   }
-  return { play, stop, mouth, context, get active() { return active; }, get shape() { return shapeNow; } };
+  return { play, stop, mouth, mouthLive, context, analyse, get active() { return active; }, get shape() { return shapeNow; } };
 })();
 
 const Clips = (() => {
@@ -567,6 +607,7 @@ const Voice = (() => {
   const saveData = () => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)[23]g$/.test(c.effectiveType || ''))); };
   const estimate = t => .4 + String(t).length * .06;
   function viaBrowser(text, o) { ClipPlayer.stop(); if (!Speech.ok) { now = 'none'; return -1; } now = 'browser'; return Speech.speak(text, o); }
+  const safe = f => { try { f && f(); } catch {} };
   // text may be a string or an array of strings that are spoken one after another.
   function speak(text, o = {}) {
     const my = ++ticket; Speech.cancel(); ClipPlayer.stop();
@@ -575,7 +616,7 @@ const Voice = (() => {
     const browserFrom = i => {   // browser voice reads the rest as one block; still tell the caller when the last part begins
       viaBrowser(list.slice(i).join(' '), o);
       if (list.length - i <= 1) part(list.length - 1);
-      else setTimeout(() => { if (my === ticket) part(list.length - 1); }, estimate(list.slice(i, -1).join(' ')) * 1000);
+      else setTimeout(() => { if (my === ticket) { safe(() => o.onPartEnd && o.onPartEnd(i)); part(list.length - 1); } }, estimate(list.slice(i, -1).join(' ')) * 1000);
     };
     const decide = () => {
       if (my !== ticket) return;
@@ -591,9 +632,9 @@ const Voice = (() => {
           if (started && i === 0 && now === 'browser') return;   // the fallback already took over
           started = true; clearTimeout(fb); now = 'clip'; part(i);
           await new Promise(res => ClipPlayer.play(buf, res));
-          if (my !== ticket) return; await sleep(240); if (my !== ticket) return;
+          if (my !== ticket) return; safe(() => o.onPartEnd && o.onPartEnd(i)); await sleep(240); if (my !== ticket) return;
         }
-        now = 'none';
+        now = 'none'; safe(o.onend);
       })();
     };
     if (Clips.ready) decide(); else Clips.load().then(decide);
@@ -1147,6 +1188,7 @@ const TITLES = [[0, 'Confused Undergraduate'], [3, 'Library Loiterer'], [5, 'Ade
 
 const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#sheetSfx'), musicBtn = $('#sheetMusic'), timerEl = $('#timer');
 let shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0, lectureBefore = 0;
+let reading = false, readingCap = 0;
 let timerDeadline = 0, timerLoop = null, remaining = GAME_SECONDS, finished = false, activeDay = 0, challengeMode = false;
 const dayNum = () => Math.floor((Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) - LAUNCH.getTime()) / 864e5);
 function seededShuffle(items, seed) {
@@ -1200,7 +1242,7 @@ function paintTimer() {
 function startTimer() {
   stopTimer(); finished = false; remaining = GAME_SECONDS; timerDeadline = performance.now() + GAME_SECONDS * 1000; paintTimer();
   let lastTick = performance.now();
-  timerLoop = setInterval(() => { const nowT = performance.now(); if (typeof sheetOpen !== 'undefined' && sheetOpen) timerDeadline += nowT - lastTick; lastTick = nowT; remaining = Math.max(0, (timerDeadline - nowT) / 1000); paintTimer(); const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%'; if (remaining <= 10 && remaining > 9.4) { Snd.tap(); buzz(18); } if (remaining <= 0) { stopTimer(); finish(true); } }, 100);
+  timerLoop = setInterval(() => { const nowT = performance.now(); if ((typeof sheetOpen !== 'undefined' && sheetOpen) || reading) timerDeadline += nowT - lastTick; lastTick = nowT; remaining = Math.max(0, (timerDeadline - nowT) / 1000); paintTimer(); const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%'; if (remaining <= 10 && remaining > 9.4) { Snd.tap(); buzz(18); } if (remaining <= 0) { stopTimer(); finish(true); } }, 100);
 }
 const titleFor = s => { let t = TITLES[0][1]; for (const [n, name] of TITLES) if (s >= n) t = name; return t; };
 
@@ -1233,13 +1275,15 @@ function say(text, o = {}) {
   };
   if (deferred) {
     const last = spoken.length - 1, showsComment = spoken.length > 1;
+    vo.onPartEnd = i => { if (i === 0 && o.onClaimRead) o.onClaimRead(); };
+    vo.onend = () => { if (o.onClaimRead) o.onClaimRead(); };
     vo.onPart = i => { if (showsComment && i === last && $('#bub') === el && el.dataset.line === text) typeIn(1.4 + text.length * .02); };
   }
   if (!Speech.enabled) { VoiceProviders.cancel(); dur = .45 + text.length * .025; Prof.talkFor(dur * .6); }
   else if (!Gesture.seen) { pendingSay = { text, o }; dur = .45 + text.length * .025; }
   else {
     dur = VoiceProviders.available() ? VoiceProviders.speak(spoken, vo) : -1;
-    if (!(dur >= 0)) { VoiceProviders.cancel(); dur = Snd.voice(Array.isArray(spoken) ? spoken.join(' ') : spoken, vo); Prof.talkFor(dur); direct = true; } else Prof.talkFor(0.01);
+    if (!(dur >= 0)) { VoiceProviders.cancel(); dur = Snd.voice(Array.isArray(spoken) ? spoken.join(' ') : spoken, vo); Prof.talkFor(dur); direct = true; if (o.onClaimRead) o.onClaimRead(); } else Prof.talkFor(0.01);
   }
   if (deferred && Gesture.seen && !direct) { clearInterval(typeTimer); el.textContent = '\u2026'; if (spoken.length < 2) return; }
   else typeIn(dur);
@@ -1329,6 +1373,7 @@ function home() {
 
 /* ---------- play ---------- */
 function start(m, opt = {}) {
+  endReading();
   mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : m === 'extra' ? extraSet(opt.course) : practiceSet();
   lectureBefore = Lectures.begin(); set.slice(0, 3).forEach(c => VoiceProviders.prefetch(c.t.replace(/[.!?]+$/, '') + '.')); i = 0; score = 0; streak = 0; res = []; wrongRun = 0; finished = false;
   goto('play'); Prof.setBase('present'); Scene3D.zoomTo(.25);
@@ -1351,6 +1396,9 @@ function updateHud() {
   const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%';
 }
 
+// While the professor reads a claim aloud the clock waits, so listening never costs you time. Capped at 9 s in case audio stalls.
+function beginReading() { reading = true; clearTimeout(readingCap); readingCap = setTimeout(endReading, 9000); const t = $('#timer'); if (t) t.classList.add('hold'); }
+function endReading() { if (!reading) return; reading = false; clearTimeout(readingCap); shownAt = performance.now(); const t = $('#timer'); if (t) t.classList.remove('hold'); }
 let card = null, claimMoodTimer = null;
 function showClaim() {
   clearTimeout(claimMoodTimer); locked = false; const c = set[i]; updateHud(); shownAt = performance.now();
@@ -1366,7 +1414,8 @@ function showClaim() {
   Snd.page(); wireDrag(card);
   Prof.setMood('present');
   const claimVoice = c.t.replace(/[.!?]+$/, '') + '.', withIntro = i === 0 || i === set.length - 1 || Math.random() < .35;
-  say(intro, { voiceText: withIntro ? [claimVoice, intro] : [claimVoice] });
+  if (Speech.enabled && Gesture.seen) beginReading(); else endReading();
+  say(intro, { voiceText: withIntro ? [claimVoice, intro] : [claimVoice], onClaimRead: endReading });
   const nx = set[i + 1]; if (nx) setTimeout(() => VoiceProviders.prefetch(nx.t.replace(/[.!?]+$/, '') + '.'), 600);
   claimMoodTimer = setTimeout(() => { if (!locked && screenName === 'play') Prof.setMood('wait', 1.8); }, 4200);
 }
@@ -1391,7 +1440,7 @@ function wireDrag(el) {
 
 function answer(guess, swiped) {
   if (locked || finished || remaining <= 0) return; clearTimeout(claimMoodTimer); locked = true;
-  const c = set[i], right = guess === c.a;
+  endReading(); const c = set[i], right = guess === c.a;
   const rt = (performance.now() - shownAt) / 1000, prev = res[res.length - 1], prevStreak = streak;
   res.push(right); if (right) { score++; streak++; wrongRun = 0; } else { streak = 0; wrongRun++; }
   updateHud();
@@ -1576,7 +1625,7 @@ function showEnter() {
   const go = () => { clearInterval(tick); document.body.classList.remove('gated'); d.classList.add('gone'); setTimeout(() => d.remove(), 500); };
   d.addEventListener('click', go);
 }
-window.__bp = { Lines, Speech, Voice, VoiceProviders, Clips, ClipPlayer, clipHash, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
+window.__bp = { get remaining() { return remaining; }, get reading() { return reading; }, Lines, Speech, Voice, VoiceProviders, Clips, ClipPlayer, clipHash, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();
 </script>
 </body>

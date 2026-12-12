@@ -81,3 +81,12 @@ test('several lectures a day, and a bigger humour library', () => {
   const all = Object.values(lines).flat(); assert.equal(new Set(all).size, all.length, 'no duplicate lines');
   assert.doesNotMatch(html, /line = line \+ ' ' \+ pick\(/, 'reaction lines are never glued together, so every spoken line has a recording');
 });
+
+test('clock waits while the professor reads, and the mouth follows the clip timeline', () => {
+  assert.match(html, /function beginReading\(\)/);
+  assert.match(html, /\|\| reading\) timerDeadline \+= nowT - lastTick/);
+  assert.match(html, /onClaimRead: endReading/);
+  assert.match(html, /readingCap = setTimeout\(endReading, 9000\)/, 'the pause is capped so a stalled voice cannot freeze the game');
+  assert.match(html, /function analyse\(buf\)/);
+  assert.match(html, /getOutputTimestamp/);
+});

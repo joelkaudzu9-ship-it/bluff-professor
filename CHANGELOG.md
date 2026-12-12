@@ -1,5 +1,10 @@
 # Change log
 
+## Clock waits while he reads; tighter lip-sync
+
+- **The 60-second clock now pauses while the professor reads a claim aloud**, so listening never costs time. It resumes when the claim has been read (before his comment), the timer pill dims and shows "listening", and the pause is capped at 9 s so a stalled voice can never freeze the game. Response-time reactions ("fast and wrong") now measure from the end of the reading. Muted professor means no pause.
+- **More accurate lip-sync for recorded clips.** The mouth used to react to a live loudness meter a few frames after each sound. It now analyses each clip once (loudness and hissiness every 10 ms) and places the mouth on the moment each sound is actually heard, using the audio output clock where the browser provides it, with the lips leading the sound by about 30 ms. Measured against the clip's true loudness curve in headless Chromium: correlation 0.94 at zero lag, versus 0.76 for the old method. Browser-voice fallback lip-sync is unchanged.
+
 ## Unlimited lectures, hidden greeting, "lecture theatre"
 
 - The home screen now always offers lectures. After today's shared lecture it no longer jumps to a locked result screen: "Attend a lecture" starts a fresh random lecture, and "Today's lecture result" is a separate button. Attend as many as you like.

@@ -62,3 +62,8 @@ Not verified:
 - Played the daily, then an extra Zoology lecture (first claim was a BIRDS claim), then a second extra lecture: result screens, tally ("Lectures attended today: 2"), no challenge button on extra lectures, voice engine `clip` throughout, no page errors. Unit tests 13/13.
 - Not verified: how funny it is (humour is a judgement call; read the lines and tell me what to cut), whether British phrasing lands with Malawian students, real-device data use, the Chichewa pronunciations by ear.
 
+## Clock pause and lip-sync accuracy (headless Chromium)
+- Started a lecture with voice on: `remaining` stayed at 60.00 for the 3 s he read the claim, `reading` flipped to false at the end of the claim, then the clock ran (59.83 at 3.5 s, 54.1 at 9 s).
+- Lip-sync: played one clip with each method and compared the mouth value, frame by frame, with the clip's true loudness curve computed independently in Python. New timeline method: correlation 0.944 at zero lag (best-fit lag +10 ms). Old live-meter method: 0.756 (best-fit lag +25 ms). The headless audio device has almost no output delay, so this shows the method is accurate, not what a phone's Bluetooth or speaker delay will do; the game uses the browser's output timestamp to compensate where available (Safari may not provide it).
+- Not verified: how it looks on a real phone, and the browser-voice fallback's sync.
+
