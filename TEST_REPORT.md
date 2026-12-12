@@ -48,3 +48,8 @@ Not verified:
 - **Nobody has listened to the clips.** The sandbox has no speakers, so naturalness, accent and comic timing are unjudged. Please listen and tell me what to change (voice, speed, specific lines).
 - Browser-voice fallback with real system voices (it was tested with a mocked speech engine).
 - Animation frame rate on real phones (SwiftShader is not representative).
+
+## Audio reliability pass (headless Chromium)
+- Autoplay policy forced to require a gesture; every clip delayed 700 ms to imitate a slow connection. Fresh load showed the splash with loading progress; one tap on it played the greeting through a recorded clip (engine `clip`, AudioContext `running`), no page errors. Unit tests: 11/11 pass.
+- Not verified: real phones (iOS Safari especially), real GitHub Pages latency, and how it sounds. Please report if any line still misbehaves.
+

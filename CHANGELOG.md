@@ -1,5 +1,13 @@
 # Change log
 
+## Audio reliability pass
+
+**Fixed** (reported: clips mostly not playing, greeting silent, "slow to load" fallback)
+- One shared AudioContext. Clips used a second context that a tap never unlocked, so they could play into silence. They now use the game's context, unlocked on the first tap (including an iOS silent-buffer unlock).
+- Downloads no longer swamp the line being played: clips load 4 at a time from page load (greetings first), are kept in memory, and retry up to 3 times. Previously about 90 fetches started at once after the first tap.
+- Browser-voice fallback now waits 7 s (was 1.8 s) and the settings status shows the real error if there is one.
+- New "Enter the lecture hall" splash. Browsers forbid all sound before a tap, so the tap is the front door: the professor's greeting plays the moment you tap it, with voice-loading progress shown. If the browser already counts the visit as interacted-with, there is no splash and the greeting plays on load.
+
 ## Voice and animation pass
 
 **Fixed**

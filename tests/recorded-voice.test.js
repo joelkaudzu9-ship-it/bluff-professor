@@ -38,7 +38,7 @@ test('the game plays clips first and falls back to the browser voice, never sile
   assert.match(html, /VoiceProviders\.register\('auto'/);
   assert.match(html, /if \(!\(Clips\.ready && list\.every\(t => Clips\.has\(t\)\)\)\)/);
   assert.match(html, /viaBrowser\(joined, o\)/);
-  assert.match(html, /A recorded line was slow to load/);
+  assert.match(html, /A recorded line took over 7 seconds to load/);
   assert.match(html, /startWatch = setTimeout/);   // silent-browser-voice watchdog
   assert.doesNotMatch(html, /kokoro-js|huggingface/i, 'no live neural model should be loaded by the game');
 });
@@ -46,4 +46,14 @@ test('the game plays clips first and falls back to the browser voice, never sile
 test('speech waits for a user gesture instead of failing silently', () => {
   assert.match(html, /pendingSay = \{ text, o \}/);
   assert.match(html, /Tap anywhere to hear the professor/);
+});
+
+test('audio unlock and loading are reliable', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /id = 'enter'/, 'enter splash exists');
+  assert.match(html, /Enter the lecture hall/);
+  assert.doesNotMatch(html, /new AC\(\)[\s\S]{0,200}ClipPlayer/, 'clips must share the Snd audio context');
+  assert.match(html, /Snd\.init\(\); const c = Snd\.ctx/, 'ClipPlayer uses the shared context');
+  assert.match(html, /MAX = 4/, 'clip downloads are throttled');
+  assert.doesNotMatch(html, /\}, 1800\)/, 'no 1.8s fallback');
 });

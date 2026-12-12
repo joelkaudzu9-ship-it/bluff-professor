@@ -127,6 +127,11 @@ button.ghost{border-color:rgba(216,179,107,.7);color:#e2c17e;background:rgba(18,
 .vbar{height:5px;border-radius:5px;background:#34291f;overflow:hidden;margin:4px 0 8px}.vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9c7541,#e5c27b);transition:width .4s}
 .vhint{margin:4px 0 12px;font-size:.8rem;line-height:1.45;color:#a99879}
 button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
+#enter{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 24px calc(16vh + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(10,6,4,0) 0%,rgba(10,6,4,.35) 38%,#0b0705 56%);transition:opacity .45s;cursor:pointer;text-align:center}
+#enter.gone{opacity:0;pointer-events:none}
+#enter h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.5rem;color:#f2e2bd;text-shadow:0 2px 10px #000}
+#enter button{font:inherit;font-size:1.1rem;letter-spacing:.05em;padding:14px 30px;border:0;border-radius:999px;color:#251c13;background:linear-gradient(180deg,#f0d9a0,#c69c58);box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer;animation:chipPulse 1.6s ease-in-out infinite}
+#enter small{color:#d9c79e;opacity:.85;font-size:.8rem;min-height:1.1em}
 .tapchip{display:inline-block;margin:8px auto 0;padding:6px 14px;border-radius:999px;font-size:.8rem;letter-spacing:.04em;color:#251c13;background:linear-gradient(180deg,#ead19a,#c69c58);animation:chipPulse 1.6s ease-in-out infinite;cursor:pointer}
 @keyframes chipPulse{50%{transform:scale(1.05);box-shadow:0 0 18px rgba(216,179,107,.5)}}
 @media(max-width:380px){#voice,#cog{width:34px;height:34px}}
@@ -178,7 +183,7 @@ const Snd = (() => {
   let syl = [];
 
   function init() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) { if (ctx.state !== 'running') ctx.resume().catch(() => {}); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = muted ? 0 : 1;
@@ -194,6 +199,8 @@ const Snd = (() => {
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
     document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : ctx.resume(); });
+    try { const b = ctx.createBuffer(1, 1, 22050), u = ctx.createBufferSource(); u.buffer = b; u.connect(ctx.destination); u.start(0); } catch {}   // iOS unlock
+    ctx.resume().catch(() => {});
     startMusic();
   }
 
@@ -323,7 +330,7 @@ const Snd = (() => {
   function duck(on) { ducked = on; if (mus && ctx && !musicMuted) mus.gain.setTargetAtTime(on ? .17 : .42, ctx.currentTime, on ? .08 : .4); }
   function setSfxMuted(m) { sfxMuted = m; try { localStorage.setItem('bp_sfx', m ? '1' : '0'); } catch {} if (sfx && ctx) sfx.gain.setTargetAtTime(m ? 0 : .9, ctx.currentTime, .05); }
   function setMusicMuted(m) { musicMuted = m; try { localStorage.setItem('bp_music', m ? '1' : '0'); } catch {} if (mus && ctx) mus.gain.setTargetAtTime(m ? 0 : (ducked ? .17 : .42), ctx.currentTime, .08); }
-  return { init, duck, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, setSfxMuted, setMusicMuted, get muted() { return muted || sfxMuted; }, get sfxMuted() { return sfxMuted; }, get musicMuted() { return musicMuted; }, get on() { return !!ctx; } };
+  return { init, get ctx() { return ctx; }, duck, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, setSfxMuted, setMusicMuted, get muted() { return muted || sfxMuted; }, get sfxMuted() { return sfxMuted; }, get musicMuted() { return musicMuted; }, get on() { return !!ctx; } };
 })();
 
 /* =========================================================
@@ -448,13 +455,12 @@ function clipHash(text) {
   return a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
 }
 const ClipPlayer = (() => {
-  let ctx = null, source = null, analyser = null, active = false, generation = 0, envelope = 0, samples = null, freq = null, shapeNow = 0;
+  let source = null, analyser = null, active = false, generation = 0, envelope = 0, samples = null, freq = null, shapeNow = 0;
   function context() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) throw new Error('This browser does not support Web Audio.');
-    if (!ctx) ctx = new AC();
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-    return ctx;
+    Snd.init(); const c = Snd.ctx;
+    if (!c) throw new Error('This browser does not support Web Audio.');
+    if (c.state !== 'running') c.resume().catch(() => {});
+    return c;
   }
   function stop() { if (source) { const s = source; source = null; try { s.onended = null; s.stop(); } catch {} try { s.disconnect(); } catch {} } active = false; envelope = 0; shapeNow = 0; Snd.duck(false); }
   function play(buffer, onEnd) {
@@ -491,20 +497,45 @@ const Clips = (() => {
   const url = t => BASE + clipHash(t) + '.mp3';
   const load = () => loading || (loading = fetch(BASE + 'manifest.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(m => { manifest = m; return m; }).catch(e => { failed = (e && e.message) || 'unavailable'; manifest = null; return null; }));
+  // Raw MP3 bytes are fetched once (a few at a time, in priority order) and kept in memory,
+  // so a line the player needs is usually already here and never fights ninety other downloads.
+  const raw = new Map(), queue = []; let running = 0, doneCount = 0, wanted = 0, lastErr = '';
+  const MAX = 4;
+  function fetchRaw(t) {
+    const h = clipHash(t); if (raw.has(h)) return raw.get(h);
+    const p = (async () => {
+      let err;
+      for (let a = 0; a < 3; a++) {
+        try { const r = await fetch(url(t)); if (!r.ok) throw new Error('clip HTTP ' + r.status); return await r.arrayBuffer(); }
+        catch (e) { err = e; await new Promise(res => setTimeout(res, 400 * (a + 1))); }
+      }
+      lastErr = (err && err.message) || 'network error'; throw err;
+    })();
+    raw.set(h, p); p.catch(() => raw.delete(h)); return p;
+  }
+  function pump() {
+    while (running < MAX && queue.length) {
+      const t = queue.shift(); running++;
+      fetchRaw(t).then(() => { doneCount++; }, () => {}).finally(() => { running--; pump(); });
+    }
+  }
+  function warm(t, urgent) {
+    if (!info(t) || raw.has(clipHash(t))) return;
+    if (urgent) queue.unshift(t); else queue.push(t);
+    wanted++; pump();
+  }
   function get(t) {
     const h = clipHash(t); if (decoded.has(h)) return decoded.get(h);
     const p = (async () => {
       if (!info(t)) throw new Error('no clip for this line');
-      const r = await fetch(url(t)); if (!r.ok) throw new Error('clip HTTP ' + r.status);
-      const ab = await r.arrayBuffer(), c = ClipPlayer.context();
+      const ab = (await fetchRaw(t)).slice(0), c = ClipPlayer.context();
       return await new Promise((ok, bad) => { const q = c.decodeAudioData(ab, ok, bad); if (q && q.catch) q.catch(bad); });
     })();
     decoded.set(h, p); p.catch(() => decoded.delete(h));
     if (decoded.size > 40) decoded.delete(decoded.keys().next().value);
     return p;
   }
-  const warm = t => { if (info(t)) fetch(url(t)).catch(() => {}); };   // fills the HTTP cache only
-  return { load, get, warm, info, has: t => !!info(t), url,
+  return { load, get, warm, info, get lastError() { return lastErr; }, progress: () => (wanted ? doneCount / wanted : 0), get wanted() { return wanted; }, has: t => !!info(t), url,
     get ready() { return !!manifest; }, get failed() { return failed; }, get count() { return manifest ? Object.keys(manifest.clips).length : 0; }, get voice() { return manifest ? manifest.voice : ''; } };
 })();
 
@@ -523,7 +554,7 @@ const Voice = (() => {
       if (my !== ticket) return;
       if (!(Clips.ready && list.every(t => Clips.has(t)))) { note = Clips.ready ? 'This line is not recorded, so the browser voice is reading it.' : ''; viaBrowser(joined, o); return; }
       let started = false;
-      const fb = setTimeout(() => { if (!started && my === ticket) { started = true; note = 'A recorded line was slow to load; the browser voice stepped in.'; viaBrowser(joined, o); } }, 1800);
+      const fb = setTimeout(() => { if (!started && my === ticket) { started = true; note = 'A recorded line took over 7 seconds to load, so the browser voice stepped in' + (Clips.lastError ? ' (' + Clips.lastError + ')' : '') + '.'; viaBrowser(joined, o); } }, 7000);
       const bufs = list.map(t => Clips.get(t)); bufs.forEach(b => b.catch(() => {}));
       (async () => {
         for (let i = 0; i < list.length; i++) {
@@ -549,14 +580,13 @@ const Voice = (() => {
     if (!Speech.ok) return { tone: 'warn', text: 'No recorded voice was found and this browser has no speech engine. Captions only.' };
     return { tone: 'warn', text: 'Recorded voice not found' + (Clips.failed ? ' (' + Clips.failed + ')' : '') + '. Using the browser voice: ' + (Speech.voiceName || 'system default') + '.' };
   }
-  // Gently fetch every recorded line in the background so reactions play with no delay (skipped on Data Saver).
+  // Fetch every recorded line in the background, a few at a time, greeting lines first, at page load (no tap needed).
   let warming = false;
   async function warmAll() {
     if (warming || saveData()) return; warming = true; await Clips.load(); if (!Clips.ready) return;
-    const texts = [...Lines.all(), ...Object.values(FIXED_LINES)];
-    for (const t of texts) { await sleep(90); Clips.warm(t); }
+    [...Lines.all(), ...Object.values(FIXED_LINES)].forEach(t => Clips.warm(t));
   }
-  Gesture.onFirst(() => { Clips.load(); setTimeout(warmAll, 2500); });
+  Clips.load().then(m => { if (m) warmAll(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
   return {
     speak, cancel, status, estimate, warmAll,
@@ -1139,7 +1169,7 @@ function swap(html) { screenEl.innerHTML = html; screenEl.firstElementChild && s
 
 let pendingSay = null;
 function setTapChip(on) {
-  const w = document.querySelector('.bubbleWrap'); if (!w) return; let c = $('#tapchip');
+  const w = document.querySelector('.bubbleWrap'); if (!w || $('#enter')) return; let c = $('#tapchip');
   if (!on) { if (c) c.remove(); return; }
   if (!c) { c = document.createElement('div'); c.id = 'tapchip'; c.className = 'tapchip'; c.textContent = '🔈 Tap anywhere to hear the professor'; w.appendChild(c); }
 }
@@ -1408,6 +1438,18 @@ async function init() {
   try { bank = await (await fetch('claims.json', { cache: 'no-cache' })).json(); }
   catch (e) { screenEl.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
   home();
+  showEnter();
+}
+// Browsers will not make sound before a tap, so the first tap is the front door: it unlocks audio and the professor greets you at once.
+function showEnter() {
+  if (Gesture.seen) return;
+  const d = document.createElement('div'); d.id = 'enter';
+  d.innerHTML = '<h2>The Bluff Professor</h2><button type="button" id="enterBtn">Enter the lecture hall</button><small id="enterNote">Sound on. The professor speaks.</small>';
+  document.body.appendChild(d);
+  const note = $('#enterNote');
+  const tick = setInterval(() => { if (Clips.wanted) note.textContent = 'Warming up the professor\u2019s voice\u2026 ' + Math.round(Clips.progress() * 100) + '%'; if (Clips.wanted && Clips.progress() >= 1) { note.textContent = 'Sound on. The professor speaks.'; clearInterval(tick); } }, 300);
+  const go = () => { clearInterval(tick); d.classList.add('gone'); setTimeout(() => d.remove(), 500); };
+  d.addEventListener('click', go);
 }
 window.__bp = { Lines, Speech, Voice, VoiceProviders, Clips, ClipPlayer, clipHash, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();
