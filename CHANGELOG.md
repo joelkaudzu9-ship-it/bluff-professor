@@ -1,5 +1,10 @@
 # Change log
 
+## Captions in sync, single tap gate
+
+- The professor's comment ("Well? Legit or nonsense?") used to appear while he was still reading the claim. The bubble now stays at "…" while he reads, and the comment types in only when his voice starts it (also with the browser-voice fallback).
+- Removed the separate "Tap anywhere to hear the professor" chip. The "Enter the lecture hall" tap is the only tap: it unlocks sound and starts the greeting.
+
 ## Audio reliability pass
 
 **Fixed** (reported: clips mostly not playing, greeting silent, "slow to load" fallback)

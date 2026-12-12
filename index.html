@@ -550,19 +550,25 @@ const Voice = (() => {
   function speak(text, o = {}) {
     const my = ++ticket; Speech.cancel(); ClipPlayer.stop();
     const list = (Array.isArray(text) ? text : [text]).filter(Boolean), joined = list.join(' ');
+    const part = i => { try { o.onPart && o.onPart(i); } catch {} };
+    const browserFrom = i => {   // browser voice reads the rest as one block; still tell the caller when the last part begins
+      viaBrowser(list.slice(i).join(' '), o);
+      if (list.length - i <= 1) part(list.length - 1);
+      else setTimeout(() => { if (my === ticket) part(list.length - 1); }, estimate(list.slice(i, -1).join(' ')) * 1000);
+    };
     const decide = () => {
       if (my !== ticket) return;
-      if (!(Clips.ready && list.every(t => Clips.has(t)))) { note = Clips.ready ? 'This line is not recorded, so the browser voice is reading it.' : ''; viaBrowser(joined, o); return; }
+      if (!(Clips.ready && list.every(t => Clips.has(t)))) { note = Clips.ready ? 'This line is not recorded, so the browser voice is reading it.' : ''; browserFrom(0); return; }
       let started = false;
-      const fb = setTimeout(() => { if (!started && my === ticket) { started = true; note = 'A recorded line took over 7 seconds to load, so the browser voice stepped in' + (Clips.lastError ? ' (' + Clips.lastError + ')' : '') + '.'; viaBrowser(joined, o); } }, 7000);
+      const fb = setTimeout(() => { if (!started && my === ticket) { started = true; note = 'A recorded line took over 7 seconds to load, so the browser voice stepped in' + (Clips.lastError ? ' (' + Clips.lastError + ')' : '') + '.'; browserFrom(0); } }, 7000);
       const bufs = list.map(t => Clips.get(t)); bufs.forEach(b => b.catch(() => {}));
       (async () => {
         for (let i = 0; i < list.length; i++) {
           let buf;
-          try { buf = await bufs[i]; } catch (e) { if (my !== ticket) return; clearTimeout(fb); if (!started || i > 0) { started = true; note = 'Could not play a recorded line (' + ((e && e.message) || 'error') + ').'; viaBrowser(list.slice(i).join(' '), o); } return; }
+          try { buf = await bufs[i]; } catch (e) { if (my !== ticket) return; clearTimeout(fb); if (!started || i > 0) { started = true; note = 'Could not play a recorded line (' + ((e && e.message) || 'error') + ').'; browserFrom(i); } return; }
           if (my !== ticket) return;
           if (started && i === 0 && now === 'browser') return;   // the fallback already took over
-          started = true; clearTimeout(fb); now = 'clip';
+          started = true; clearTimeout(fb); now = 'clip'; part(i);
           await new Promise(res => ClipPlayer.play(buf, res));
           if (my !== ticket) return; await sleep(240); if (my !== ticket) return;
         }
@@ -1168,11 +1174,7 @@ function goto(name) { screenName = name; Scene3D.setHeight(stageH()); }
 function swap(html) { screenEl.innerHTML = html; screenEl.firstElementChild && screenEl.firstElementChild.classList.add('fade'); }
 
 let pendingSay = null;
-function setTapChip(on) {
-  const w = document.querySelector('.bubbleWrap'); if (!w || $('#enter')) return; let c = $('#tapchip');
-  if (!on) { if (c) c.remove(); return; }
-  if (!c) { c = document.createElement('div'); c.id = 'tapchip'; c.className = 'tapchip'; c.textContent = '🔈 Tap anywhere to hear the professor'; w.appendChild(c); }
-}
+function setTapChip() {}   // the Enter splash is the only tap gate
 Gesture.onFirst(() => {
   setTapChip(false); const pend = pendingSay; pendingSay = null; Snd.init();
   const el = $('#bub'); if (pend && el && el.dataset.line === pend.text) say(pend.text, pend.o);
@@ -1180,18 +1182,27 @@ Gesture.onFirst(() => {
 function say(text, o = {}) {
   const el = $('#bub'); if (!el) return;
   const spoken = o.voiceText || text; let dur; el.dataset.line = text;
-  const vo = { pitch: o.pitch, rate: o.rate };
+  const vo = { pitch: o.pitch, rate: o.rate }; let direct = false;
+  // When the professor first reads a claim aloud and only then comments, the bubble stays quiet until the comment starts.
+  const deferred = Array.isArray(spoken) && Speech.enabled;
+  const typeIn = (len) => {
+    clearInterval(typeTimer); el.textContent = ''; let n = 0;
+    const typeDur = Math.min(len, 2.6), stepMs = clamp(typeDur * 1000 / Math.max(1, text.length), 16, 55);
+    typeTimer = setInterval(() => { n++; el.textContent = text.slice(0, n); if (n >= text.length) clearInterval(typeTimer); }, stepMs);
+    el.animate([{ transform: 'scale(.94)', opacity: .4 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+  };
+  if (deferred) {
+    const last = spoken.length - 1, showsComment = spoken.length > 1;
+    vo.onPart = i => { if (showsComment && i === last && $('#bub') === el && el.dataset.line === text) typeIn(1.4 + text.length * .02); };
+  }
   if (!Speech.enabled) { VoiceProviders.cancel(); dur = .45 + text.length * .025; Prof.talkFor(dur * .6); }
-  else if (!Gesture.seen) { pendingSay = { text, o }; dur = .45 + text.length * .025; setTapChip(true); }
+  else if (!Gesture.seen) { pendingSay = { text, o }; dur = .45 + text.length * .025; }
   else {
     dur = VoiceProviders.available() ? VoiceProviders.speak(spoken, vo) : -1;
-    if (!(dur >= 0)) { VoiceProviders.cancel(); dur = Snd.voice(spoken, vo); Prof.talkFor(dur); } else Prof.talkFor(0.01);
+    if (!(dur >= 0)) { VoiceProviders.cancel(); dur = Snd.voice(Array.isArray(spoken) ? spoken.join(' ') : spoken, vo); Prof.talkFor(dur); direct = true; } else Prof.talkFor(0.01);
   }
-  clearInterval(typeTimer); el.textContent = ''; let n = 0;
-  const typeDur = Math.min(dur, 2.6);
-  const stepMs = clamp(typeDur * 1000 / Math.max(1, text.length), 16, 55);
-  typeTimer = setInterval(() => { n++; el.textContent = text.slice(0, n); if (n >= text.length) clearInterval(typeTimer); }, stepMs);
-  el.animate([{ transform: 'scale(.94)', opacity: .4 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+  if (deferred && Gesture.seen && !direct) { clearInterval(typeTimer); el.textContent = '\u2026'; if (spoken.length < 2) return; }
+  else typeIn(dur);
 }
 
 /* ---------- home ---------- */

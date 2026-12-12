@@ -37,7 +37,7 @@ test('clips are small and sane', () => {
 test('the game plays clips first and falls back to the browser voice, never silence', () => {
   assert.match(html, /VoiceProviders\.register\('auto'/);
   assert.match(html, /if \(!\(Clips\.ready && list\.every\(t => Clips\.has\(t\)\)\)\)/);
-  assert.match(html, /viaBrowser\(joined, o\)/);
+  assert.match(html, /browserFrom\(0\)/);
   assert.match(html, /A recorded line took over 7 seconds to load/);
   assert.match(html, /startWatch = setTimeout/);   // silent-browser-voice watchdog
   assert.doesNotMatch(html, /kokoro-js|huggingface/i, 'no live neural model should be loaded by the game');
@@ -45,7 +45,7 @@ test('the game plays clips first and falls back to the browser voice, never sile
 
 test('speech waits for a user gesture instead of failing silently', () => {
   assert.match(html, /pendingSay = \{ text, o \}/);
-  assert.match(html, /Tap anywhere to hear the professor/);
+  assert.doesNotMatch(html, /Tap anywhere to hear the professor/, 'the Enter splash is the only tap gate');
 });
 
 test('audio unlock and loading are reliable', () => {
