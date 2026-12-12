@@ -7,7 +7,22 @@
 <meta name="description" content="A sharp-witted professor presents ten curious claims. You have sixty seconds to decide what is legitimate and what is nonsense.">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="canonical" href="https://joelkaudzu9-ship-it.github.io/The-bluff-professor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bluff Professor">
+<meta property="og:title" content="Bluff Professor: can you spot the bluff?">
+<meta property="og:description" content="Ten claims. Sixty seconds. A very opinionated professor. Decide what is real and what is nonsense.">
+<meta property="og:url" content="https://joelkaudzu9-ship-it.github.io/The-bluff-professor/">
+<meta property="og:image" content="https://joelkaudzu9-ship-it.github.io/The-bluff-professor/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cartoon professor at a lectern in front of a chalkboard reading legit / nonsense, with the title Bluff Professor.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bluff Professor: can you spot the bluff?">
+<meta name="twitter:description" content="Ten claims. Sixty seconds. Real or nonsense?">
+<meta name="twitter:image" content="https://joelkaudzu9-ship-it.github.io/The-bluff-professor/og.png">
 <title>Bluff Professor</title>
 <style>
 :root{--bg:#14110f;--card:#f4ead7;--ink:#2a2118;--gold:#d9a441;--ok:#5fb37a;--bad:#d9604c;--mut:#b9ab94;--sh:340px}
@@ -1205,12 +1220,34 @@ function say(text, o = {}) {
   else typeIn(dur);
 }
 
+/* ---------- streak and challenge links ---------- */
+const Streak = (() => {
+  const KEY = 'bp_streak_v1', blank = () => ({ last: -9, count: 0, best: 0 });
+  const read = () => { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch { return blank(); } };
+  function record(day) {
+    const st = read(); if (st.last === day) return st;
+    st.count = st.last === day - 1 ? st.count + 1 : 1; st.last = day; st.best = Math.max(st.best, st.count);
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} return st;
+  }
+  const alive = day => { const st = read(); return st.last === day || st.last === day - 1 ? st.count : 0; };
+  return { record, read, alive };
+})();
+const cleanName = n => String(n || '').replace(/[^\p{L}\p{N} ._'-]/gu, '').trim().slice(0, 16);
+let myName = ''; try { myName = cleanName(localStorage.getItem('bp_name')); } catch {}
+let rival = null;   // { day, s, g, n } parsed from a challenge link
+function parseRival(params) {
+  const day = params.get('challenge'); if (day === null || !/^\d{1,5}$/.test(day)) return null;
+  const sc = params.get('s'), g = params.get('g') || '', n = cleanName(params.get('n'));
+  return { day: Number(day), s: sc !== null && /^(10|\d)$/.test(sc) ? Number(sc) : null, g: /^[01x]{10}$/.test(g) ? g : '', n };
+}
+const gridOf = g => [...g].map(c => c === '1' ? '🟩' : c === '0' ? '🟥' : '⬜').join('');
+
 /* ---------- home ---------- */
 function home() {
   hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden';
   let saved = null; try { saved = JSON.parse(localStorage.getItem('bp_daily_v3') || 'null'); } catch {}
   const hash = new URLSearchParams(location.hash.replace(/^#/, '') );
-  const challenge = hash.get('challenge'); challengeMode = challenge !== null && /^\d+$/.test(challenge); activeDay = challengeMode ? Math.max(0, Number(challenge)) : Math.max(0, dayNum());
+  rival = parseRival(hash); challengeMode = !!rival; activeDay = challengeMode ? rival.day : Math.max(0, dayNum());
   if (!challengeMode && dayNum() >= 0 && saved && saved.day === dayNum()) return end(saved.score, saved.res, true, true, !!saved.timedOut, dayNum());
   const prelaunch = !challengeMode && dayNum() < 0;
   if (challengeMode) { mode = 'duel'; set = dailySet(activeDay); }
@@ -1218,11 +1255,14 @@ function home() {
   goto('home'); Prof.setBase('idle'); Prof.setMood('welcome', 3.2); Scene3D.zoomTo(0);
   swap(`<div class="home"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
     <h1>Bluff Professor</h1>
-    <p class="sub">He states a fact. You decide if it is real or nonsense. He will have opinions about your answer.</p>
+    <p class="sub" id="homeSub">He states a fact. You decide if it is real or nonsense. He will have opinions about your answer.</p>
     <button class="main" id="go">${challengeMode ? `Accept lecture challenge #${activeDay + 1}` : prelaunch ? 'Preview the lecture (practice)' : `Attend today's lecture #${dayNum() + 1}`}</button>
     <button class="ghost" id="pr">Practice round</button>
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
     <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'One lecture a day.'}</p></div>`);
+  if (challengeMode && rival.s !== null) $('#homeSub').textContent = `${rival.n || 'A friend'} scored ${rival.s}/10 on this lecture. Can you beat it?`;
+  const keep = !challengeMode && !prelaunch ? Streak.alive(dayNum()) : 0;
+  if (keep) $('.note').insertAdjacentHTML('beforeend', `<br>🔥 ${keep}-day streak. Do not let him break it.`);
   const hr = new Date().getHours(); say(challengeMode ? Lines.pick('duel') : Lines.pick(hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello'), { pitch: 112 });
   $('#go').onclick = () => { Snd.init(); Snd.tap(); start(challengeMode ? 'duel' : prelaunch ? 'practice' : 'daily'); };
   $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
@@ -1358,18 +1398,32 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
   hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
   const total = 10; const grid = Array.from({ length: total }, (_, k) => k < r.length ? (r[k] ? '🟩' : '🟥') : '⬜').join(''); const t = titleFor(s);
   const label = daily ? `Bluff Professor #${resultDay + 1}` : 'Bluff Professor (practice)';
-  const challengeUrl = `${location.href.split('#')[0].split('?')[0]}#challenge=${Math.max(0, resultDay)}`;
-  const text = `${label} 🎓\n${s}/${total} — ${t}${timedOut ? ' (time)' : ''}\n${grid}\nBeat my result: ${challengeUrl}`;
+  const own = daily && !challengeMode && mode !== 'duel' && dayNum() >= 0 && resultDay === dayNum();
+  const stk = own ? Streak.record(resultDay) : null;
+  const mkUrl = () => {
+    const q = new URLSearchParams({ challenge: String(Math.max(0, resultDay)) });
+    if (daily) { q.set('s', String(s)); q.set('g', Array.from({ length: total }, (_, k) => k < r.length ? (r[k] ? '1' : '0') : 'x').join('')); if (myName) q.set('n', myName); }
+    return `${location.href.split('#')[0].split('?')[0]}#${q.toString()}`;
+  };
+  const mkText = () => `${label} 🎓\n${s}/${total} — ${t}${timedOut ? ' (time)' : ''}${stk && stk.count > 1 ? ` · 🔥${stk.count}` : ''}\n${grid}\nBeat my result: ${mkUrl()}`;
   swap(`<div class="home result-home" style="text-align:center"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
     <div class="edition-label">${daily ? `DAILY EDITION ${resultDay + 1}` : 'PRACTICE SESSION'}</div>
     <div class="title"></div><div class="result-score">${s} <span>/ ${total}</span></div><div class="grid">${grid}</div>
+    <div class="versus" id="versus" style="display:none;margin:-.3em 0 1em;color:#e6c987"></div>
+    ${stk ? `<div class="streakline" style="margin:-.4em 0 1em;color:#e6c987">🔥 ${stk.count}-day streak · best ${stk.best}</div>` : ''}
     ${timedOut ? '<p class="timeout-note">The lecture clock ran out. The professor is pretending not to be disappointed.</p>' : ''}
     <button class="main" id="sh">Share my result</button>
+    ${daily ? '<input id="myname" maxlength="16" placeholder="Your name for challenge links (optional)" autocomplete="nickname" style="width:100%;max-width:340px;margin:0 auto 10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e7d0;font:inherit;font-size:.9rem;text-align:center">' : ''}
     <button class="ghost" id="duel">Challenge a friend ↗</button>
     <button class="ghost" id="pr">Practice round</button>
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
     <p class="note">${daily ? 'A new lecture opens at midnight UTC.' : 'Practice does not count toward your daily result.'}</p></div>`);
   $('.title').textContent = t;
+  if (mode === 'duel' && rival && rival.s !== null && daily) {
+    const v = $('#versus'), who = rival.n || 'Your friend', res2 = s > rival.s ? 'You win.' : s < rival.s ? `${who} wins.` : 'A draw. Awkward.';
+    v.textContent = `You ${s} – ${rival.s} ${who}. ${res2}` + (rival.g ? `\n${who}: ${gridOf(rival.g)}` : ''); v.style.display = 'block'; v.style.whiteSpace = 'pre-line';
+  }
+  const nameEl = $('#myname'); if (nameEl) { nameEl.value = myName; nameEl.oninput = () => { myName = cleanName(nameEl.value); try { localStorage.setItem('bp_name', myName); } catch {} }; }
   const line = timedOut ? Lines.pick('timeout') : s === 10 ? Lines.pick('perfect') : Lines.pick('end' + [10, 9, 7, 5, 3, 0].find(n => s >= n));
   const tier = s >= 9 ? 3 : s >= 7 ? 2 : s >= 5 ? 1 : 0;
   Prof.setMood(s >= 10 ? 'laugh' : s >= 8 ? 'final' : s >= 6 ? 'impressed' : timedOut ? 'disappointed' : s >= 3 ? 'shrug' : 'facepalm', s >= 9 ? 4 : 3.2);
@@ -1380,6 +1434,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
     try {
       const blob = await makeResultCard({ s, total, title: t, grid, label, timedOut });
       const file = new File([blob], 'bluff-professor-result.png', { type: 'image/png' });
+      const text = mkText();
       if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text });
       else {
         const objectUrl = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = objectUrl; a.download = 'bluff-professor-result.png'; a.click();
@@ -1388,9 +1443,9 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
         else if (navigator.clipboard) { await navigator.clipboard.writeText(text); $('#sh').textContent = 'Image saved · result copied ✓'; }
         else $('#sh').textContent = 'Result card saved ✓';
       }
-    } catch (e) { try { await navigator.clipboard.writeText(text); $('#sh').textContent = 'Result copied ✓'; } catch {} }
+    } catch (e) { try { await navigator.clipboard.writeText(mkText()); $('#sh').textContent = 'Result copied ✓'; } catch {} }
   };
-  $('#duel').onclick = async () => { Snd.tap(); try { await navigator.clipboard.writeText(challengeUrl); $('#duel').textContent = 'Challenge link copied ✓'; } catch { location.hash = `challenge=${resultDay}`; $('#duel').textContent = 'Challenge link ready in address bar'; } };
+  $('#duel').onclick = async () => { Snd.tap(); try { await navigator.clipboard.writeText(mkUrl()); $('#duel').textContent = 'Challenge link copied ✓'; } catch { location.hash = mkUrl().split('#')[1]; $('#duel').textContent = 'Challenge link ready in address bar'; } };
   $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
 }
 

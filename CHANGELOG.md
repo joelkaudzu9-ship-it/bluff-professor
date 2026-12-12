@@ -1,5 +1,13 @@
 # Change log
 
+## Sharing, challenges, streaks
+
+- **Link previews:** added Open Graph and Twitter card tags plus a 1200x630 `og.png` (the real 3D professor), so pasted links show a picture and title in WhatsApp, Messenger, X and similar. Also added a PNG `apple-touch-icon.png` (iOS ignores SVG icons). The og tags use the GitHub Pages URL; change them if you move to a custom domain.
+- **Challenge links now carry the score:** `#challenge=<day>&s=<score>&g=<answers>&n=<name>`. A friend sees "Joel scored 6/10. Can you beat it?", plays the same ten claims, and gets "You 4 - 6 Joel" with both answer grids. All link parameters are validated; the name is stripped to letters, digits and basic punctuation and shown as plain text.
+- Optional name field on the daily result screen (stored locally) so links say who sent them.
+- **Daily streak:** counts consecutive UTC days of the daily lecture, shown on the result screen, on home ("do not let him break it"), and in the share text. Duels and practice do not count.
+- Previews cannot show the sender's score; that needs a server. The preview is one static card.
+
 ## Captions in sync, single tap gate
 
 - The professor's comment ("Well? Legit or nonsense?") used to appear while he was still reading the claim. The bubble now stays at "…" while he reads, and the comment types in only when his voice starts it (also with the browser-voice fallback).

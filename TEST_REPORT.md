@@ -53,3 +53,7 @@ Not verified:
 - Autoplay policy forced to require a gesture; every clip delayed 700 ms to imitate a slow connection. Fresh load showed the splash with loading progress; one tap on it played the greeting through a recorded clip (engine `clip`, AudioContext `running`), no page errors. Unit tests: 11/11 pass.
 - Not verified: real phones (iOS Safari especially), real GitHub Pages latency, and how it sounds. Please report if any line still misbehaves.
 
+## Sharing, challenges, streaks (headless Chromium)
+- Played a daily as player A (6/10): streak shown as 1-day, challenge link copied with score, grid and sanitised name. Fresh browser opened the link: home showed "Joel bxb scored 6/10", duel finished 4/10 with "You 4 - 6 Joel bxb. Joel bxb wins." and both grids, no streak shown for a duel. Link with `s=99`, an `<img>` grid and a `<script>` name: ignored, nothing injected, no page errors.
+- Not verified: how WhatsApp/X/Facebook actually render the preview (their crawlers cache and need the deployed URL; use the Facebook Sharing Debugger / X card validator after deploy), multi-day streak continuity across real days, native share sheet on real phones.
+

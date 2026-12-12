@@ -57,3 +57,14 @@ test('audio unlock and loading are reliable', () => {
   assert.match(html, /MAX = 4/, 'clip downloads are throttled');
   assert.doesNotMatch(html, /\}, 1800\)/, 'no 1.8s fallback');
 });
+
+test('link previews, challenge links and streaks are wired', () => {
+  assert.match(html, /property="og:image" content="https:\/\/[^"]+\/og\.png"/);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /apple-touch-icon" href=".\/apple-touch-icon\.png"/);
+  const png = fs.readFileSync(path.join(root, 'og.png'));
+  assert.equal(png.readUInt32BE(16), 1200); assert.equal(png.readUInt32BE(20), 630);   // PNG header width/height
+  assert.match(html, /function parseRival/);
+  assert.match(html, /\^\[01x\]\{10\}\$/, 'rival grid is validated');
+  assert.match(html, /const Streak = /);
+});
