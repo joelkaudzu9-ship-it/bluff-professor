@@ -1,5 +1,9 @@
 # Change log
 
+## Clock only runs while you think
+
+- The clock now also stops from the moment you answer until the next claim appears (reading the explanation, tapping Next). It runs only while you are thinking and responding. The timer pill dims and shows "paused" whenever it is held. Test: 3.1 s of thinking cost 3.1 s; 10 s on the answer screen cost 0.00 s.
+
 ## Clock waits for his whole line
 
 - The clock now also waits through his funny comment after the claim, and through his reaction after you answer, not just the claim itself. The safety cap is 15 s per line. Test: held at 60.00 through a 8 s claim-plus-comment, and held at 59.32 through the 6 s reaction, resuming only when he stopped.

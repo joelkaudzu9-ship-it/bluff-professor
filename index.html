@@ -145,7 +145,7 @@ button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
 #enter{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 24px calc(16vh + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(10,6,4,0) 0%,rgba(10,6,4,.35) 38%,#0b0705 56%);transition:opacity .45s;cursor:pointer;text-align:center}
 .gated .bubbleWrap{visibility:hidden}
 #timer.hold{opacity:.55;transition:opacity .2s}
-#timer.hold::after{content:' · listening';font-size:.7em;letter-spacing:.08em;opacity:.8}
+#timer.hold::after{content:' · paused';font-size:.7em;letter-spacing:.08em;opacity:.8}
 #enter.gone{opacity:0;pointer-events:none}
 #enter h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.5rem;color:#f2e2bd;text-shadow:0 2px 10px #000}
 #enter button{font:inherit;font-size:1.1rem;letter-spacing:.05em;padding:14px 30px;border:0;border-radius:999px;color:#251c13;background:linear-gradient(180deg,#f0d9a0,#c69c58);box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer;animation:chipPulse 1.6s ease-in-out infinite}
@@ -1242,7 +1242,8 @@ function paintTimer() {
 function startTimer() {
   stopTimer(); finished = false; remaining = GAME_SECONDS; timerDeadline = performance.now() + GAME_SECONDS * 1000; paintTimer();
   let lastTick = performance.now();
-  timerLoop = setInterval(() => { const nowT = performance.now(); if ((typeof sheetOpen !== 'undefined' && sheetOpen) || reading) timerDeadline += nowT - lastTick; lastTick = nowT; remaining = Math.max(0, (timerDeadline - nowT) / 1000); paintTimer(); const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%'; if (remaining <= 10 && remaining > 9.4) { Snd.tap(); buzz(18); } if (remaining <= 0) { stopTimer(); finish(true); } }, 100);
+  timerLoop = setInterval(() => { const nowT = performance.now(); const held = (typeof sheetOpen !== 'undefined' && sheetOpen) || reading || locked;   // clock runs only while you are thinking and answering
+    timerEl.classList.toggle('hold', held); if (held) timerDeadline += nowT - lastTick; lastTick = nowT; remaining = Math.max(0, (timerDeadline - nowT) / 1000); paintTimer(); const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%'; if (remaining <= 10 && remaining > 9.4) { Snd.tap(); buzz(18); } if (remaining <= 0) { stopTimer(); finish(true); } }, 100);
 }
 const titleFor = s => { let t = TITLES[0][1]; for (const [n, name] of TITLES) if (s >= n) t = name; return t; };
 
@@ -1394,9 +1395,9 @@ function updateHud() {
   const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%';
 }
 
-// While the professor speaks (claim, comment, and his reaction to your answer) the clock waits, so listening never costs you time. Capped at 15 s per line in case audio stalls.
-function beginReading() { reading = true; clearTimeout(readingCap); readingCap = setTimeout(endReading, 15000); const t = $('#timer'); if (t) t.classList.add('hold'); }
-function endReading() { if (!reading) return; reading = false; clearTimeout(readingCap); shownAt = performance.now(); const t = $('#timer'); if (t) t.classList.remove('hold'); }
+// The clock waits while the professor speaks (claim, comment, reaction) and while you read the answer and tap Next; it runs only while you think and respond. The speech wait is capped at 15 s per line in case audio stalls.
+function beginReading() { reading = true; clearTimeout(readingCap); readingCap = setTimeout(endReading, 15000); }
+function endReading() { if (!reading) return; reading = false; clearTimeout(readingCap); shownAt = performance.now(); }
 let card = null, claimMoodTimer = null;
 function showClaim() {
   clearTimeout(claimMoodTimer); locked = false; const c = set[i]; updateHud(); shownAt = performance.now();
