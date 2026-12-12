@@ -85,8 +85,8 @@ test('several lectures a day, and a bigger humour library', () => {
 test('clock waits while the professor reads, and the mouth follows the clip timeline', () => {
   assert.match(html, /function beginReading\(\)/);
   assert.match(html, /\|\| reading\) timerDeadline \+= nowT - lastTick/);
-  assert.match(html, /onClaimRead: endReading/);
-  assert.match(html, /readingCap = setTimeout\(endReading, 9000\)/, 'the pause is capped so a stalled voice cannot freeze the game');
+  assert.match(html, /onSpoken: endReading/);
+  assert.match(html, /readingCap = setTimeout\(endReading, 15000\)/, 'the pause is capped so a stalled voice cannot freeze the game');
   assert.match(html, /function analyse\(buf\)/);
   assert.match(html, /getOutputTimestamp/);
 });

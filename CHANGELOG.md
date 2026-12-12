@@ -1,5 +1,9 @@
 # Change log
 
+## Clock waits for his whole line
+
+- The clock now also waits through his funny comment after the claim, and through his reaction after you answer, not just the claim itself. The safety cap is 15 s per line. Test: held at 60.00 through a 8 s claim-plus-comment, and held at 59.32 through the 6 s reaction, resuming only when he stopped.
+
 ## Clock waits while he reads; tighter lip-sync
 
 - **The 60-second clock now pauses while the professor reads a claim aloud**, so listening never costs time. It resumes when the claim has been read (before his comment), the timer pill dims and shows "listening", and the pause is capped at 9 s so a stalled voice can never freeze the game. Response-time reactions ("fast and wrong") now measure from the end of the reading. Muted professor means no pause.
