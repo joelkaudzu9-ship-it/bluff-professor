@@ -51,7 +51,7 @@ test('speech waits for a user gesture instead of failing silently', () => {
 test('audio unlock and loading are reliable', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /id = 'enter'/, 'enter splash exists');
-  assert.match(html, /Enter the lecture hall/);
+  assert.match(html, /Enter the lecture theatre/);
   assert.doesNotMatch(html, /new AC\(\)[\s\S]{0,200}ClipPlayer/, 'clips must share the Snd audio context');
   assert.match(html, /Snd\.init\(\); const c = Snd\.ctx/, 'ClipPlayer uses the shared context');
   assert.match(html, /MAX = 4/, 'clip downloads are throttled');
@@ -73,7 +73,7 @@ test('several lectures a day, and a bigger humour library', () => {
   assert.match(html, /function extraSet\(course\)/);
   assert.match(html, /const COURSES = /);
   assert.match(html, /bp_seen_v1/, 'tracks heard claims so extra lectures prefer fresh ones');
-  assert.match(html, /Another lecture/);
+  assert.match(html, /Attend another lecture/);
   const { lines } = JSON.parse(execFileSync('node', [path.join(root, 'tools', 'extract_lines.cjs')], { encoding: 'utf8' }));
   const total = Object.values(lines).flat().length;
   assert.ok(total >= 350, 'humour library has grown: ' + total);

@@ -1,5 +1,12 @@
 # Change log
 
+## Unlimited lectures, hidden greeting, "lecture theatre"
+
+- The home screen now always offers lectures. After today's shared lecture it no longer jumps to a locked result screen: "Attend a lecture" starts a fresh random lecture, and "Today's lecture result" is a separate button. Attend as many as you like.
+- Extra lectures are drawn at random from the whole claim bank (unseen claims first, course optional). Only the daily lecture is fixed, so everyone, and every challenge link, gets the same ten.
+- The professor's first words are hidden behind the entry screen and only appear once you step in.
+- "Enter the lecture hall" is now "Enter the lecture theatre".
+
 ## More lectures, far more humour
 
 - **Several lectures a day.** The shared daily lecture stays (it carries the streak and the challenge links). After it, "Another lecture" starts an unlimited extra lecture, or pick a course (Zoology, Space and Science, Anatomy, Technology, History and Culture). Extra lectures prefer claims you have not seen yet (tracked on your device), and the professor comments on how many you have attended ("A third lecture. At this point you are not a student, you are a fixture."). Lectures attended today is shown on home and result screens. Extra lectures never change the daily result or streak.
@@ -20,7 +27,7 @@
 ## Captions in sync, single tap gate
 
 - The professor's comment ("Well? Legit or nonsense?") used to appear while he was still reading the claim. The bubble now stays at "…" while he reads, and the comment types in only when his voice starts it (also with the browser-voice fallback).
-- Removed the separate "Tap anywhere to hear the professor" chip. The "Enter the lecture hall" tap is the only tap: it unlocks sound and starts the greeting.
+- Removed the separate "Tap anywhere to hear the professor" chip. The "Enter the lecture theatre" tap is the only tap: it unlocks sound and starts the greeting.
 
 ## Audio reliability pass
 
@@ -28,7 +35,7 @@
 - One shared AudioContext. Clips used a second context that a tap never unlocked, so they could play into silence. They now use the game's context, unlocked on the first tap (including an iOS silent-buffer unlock).
 - Downloads no longer swamp the line being played: clips load 4 at a time from page load (greetings first), are kept in memory, and retry up to 3 times. Previously about 90 fetches started at once after the first tap.
 - Browser-voice fallback now waits 7 s (was 1.8 s) and the settings status shows the real error if there is one.
-- New "Enter the lecture hall" splash. Browsers forbid all sound before a tap, so the tap is the front door: the professor's greeting plays the moment you tap it, with voice-loading progress shown. If the browser already counts the visit as interacted-with, there is no splash and the greeting plays on load.
+- New "Enter the lecture theatre" splash. Browsers forbid all sound before a tap, so the tap is the front door: the professor's greeting plays the moment you tap it, with voice-loading progress shown. If the browser already counts the visit as interacted-with, there is no splash and the greeting plays on load.
 
 ## Voice and animation pass
 
@@ -56,7 +63,7 @@
 
 ## Premium transformation build
 
-- Preserved the original custom Three.js professor, lecture-hall scene, procedural animation, and audio engine.
+- Preserved the original custom Three.js professor, lecture-theatre scene, procedural animation, and audio engine.
 - Added distinct professor performances for waiting, disappointment, laughter, sarcasm, and the final verdict; added an impatient idle beat during unanswered claims.
 - Improved stage lighting, dark-academia palette, typography, claim-card treatment, dialogue bubble, buttons, result screen, and responsive mobile spacing.
 - Added an intelligible speech layer that prefers British English voices where available, with an independent professor-voice toggle and the original procedural voice fallback.

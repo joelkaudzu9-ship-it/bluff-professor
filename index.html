@@ -143,6 +143,7 @@ button.ghost{border-color:rgba(216,179,107,.7);color:#e2c17e;background:rgba(18,
 .vhint{margin:4px 0 12px;font-size:.8rem;line-height:1.45;color:#a99879}
 button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
 #enter{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 24px calc(16vh + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(10,6,4,0) 0%,rgba(10,6,4,.35) 38%,#0b0705 56%);transition:opacity .45s;cursor:pointer;text-align:center}
+.gated .bubbleWrap{visibility:hidden}
 #enter.gone{opacity:0;pointer-events:none}
 #enter h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.5rem;color:#f2e2bd;text-shadow:0 2px 10px #000}
 #enter button{font:inherit;font-size:1.1rem;letter-spacing:.05em;padding:14px 30px;border:0;border-radius:999px;color:#251c13;background:linear-gradient(180deg,#f0d9a0,#c69c58);box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer;animation:chipPulse 1.6s ease-in-out infinite}
@@ -714,7 +715,7 @@ const Lines = (() => {
 const FIXED_LINES = { restored: 'Voice restored. Do try to keep up.', test: 'Good day. I am your professor, and I shall be judging you shortly.' };
 
 /* =========================================================
-   3D SCENE — lecture hall + procedural professor
+   3D SCENE — lecture theatre + procedural professor
    ========================================================= */
 const Scene3D = (() => {
   let renderer, scene, camera, P, confetti, dust, clock;
@@ -1304,7 +1305,8 @@ function home() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem('bp_daily_v3') || 'null'); } catch {}
   const hash = new URLSearchParams(location.hash.replace(/^#/, '') );
   rival = parseRival(hash); challengeMode = !!rival; activeDay = challengeMode ? rival.day : Math.max(0, dayNum());
-  if (!challengeMode && dayNum() >= 0 && saved && saved.day === dayNum()) return end(saved.score, saved.res, true, true, !!saved.timedOut, dayNum());
+  const played = !challengeMode && dayNum() >= 0 && !!saved && saved.day === dayNum();
+  if (played) Streak.record(saved.day);
   const prelaunch = !challengeMode && dayNum() < 0;
   if (challengeMode) { mode = 'duel'; set = dailySet(activeDay); }
 
@@ -1312,15 +1314,16 @@ function home() {
   swap(`<div class="home"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
     <h1>Bluff Professor</h1>
     <p class="sub" id="homeSub">He states a fact. You decide if it is real or nonsense. He will have opinions about your answer.</p>
-    <button class="main" id="go">${challengeMode ? `Accept lecture challenge #${activeDay + 1}` : prelaunch ? 'Preview the lecture (practice)' : `Attend today's lecture #${dayNum() + 1}`}</button>
-    <button class="ghost" id="pr">Another lecture</button>${courseChips()}
+    <button class="main" id="go">${challengeMode ? `Accept lecture challenge #${activeDay + 1}` : played ? 'Attend a lecture' : prelaunch ? 'Preview the lecture (practice)' : `Attend today's lecture #${dayNum() + 1}`}</button>
+    ${played ? `<button class="ghost" id="res">Today's lecture result · ${saved.score}/10</button>` : '<button class="ghost" id="pr">Attend a different lecture</button>'}${courseChips()}
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
-    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'One shared daily lecture, then as many extra ones as you like.'}</p></div>`);
+    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'Attend as many lectures as you like. Each day has one shared lecture that counts for your streak.'}</p></div>`);
   if (challengeMode && rival.s !== null) $('#homeSub').textContent = `${rival.n || 'A friend'} scored ${rival.s}/10 on this lecture. Can you beat it?`;
   const keep = !challengeMode && !prelaunch ? Streak.alive(dayNum()) : 0;
   if (keep) $('.note').insertAdjacentHTML('beforeend', `<br>🔥 ${keep}-day streak. Do not let him break it.`);
   const hr = new Date().getHours(); say(challengeMode ? Lines.pick('duel') : Lines.pick(hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello'), { pitch: 112 });
-  $('#go').onclick = () => { Snd.init(); Snd.tap(); start(challengeMode ? 'duel' : prelaunch ? 'practice' : 'daily'); };
+  $('#go').onclick = () => { Snd.init(); Snd.tap(); start(challengeMode ? 'duel' : played ? 'extra' : prelaunch ? 'practice' : 'daily'); };
+  if (played) $('#res').onclick = () => { Snd.tap(); end(saved.score, saved.res, true, true, !!saved.timedOut, dayNum()); };
   wireLectureButtons();
 }
 
@@ -1471,7 +1474,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
     <button class="main" id="sh">Share my result</button>
     ${daily ? '<input id="myname" maxlength="16" placeholder="Your name for challenge links (optional)" autocomplete="nickname" style="width:100%;max-width:340px;margin:0 auto 10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e7d0;font:inherit;font-size:.9rem;text-align:center">' : ''}
     ${daily ? '<button class="ghost" id="duel">Challenge a friend ↗</button>' : ''}
-    <button class="ghost" id="pr">Another lecture</button>${courseChips()}
+    <button class="ghost" id="pr">Attend another lecture</button>${courseChips()}
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
     <p class="note">${daily ? 'The next daily lecture opens at midnight UTC. Extra lectures are always open.' : 'Extra lectures do not affect your daily result or streak.'}</p></div>`);
   $('.title').textContent = t;
@@ -1566,11 +1569,11 @@ async function init() {
 function showEnter() {
   if (Gesture.seen) return;
   const d = document.createElement('div'); d.id = 'enter';
-  d.innerHTML = '<h2>The Bluff Professor</h2><button type="button" id="enterBtn">Enter the lecture hall</button><small id="enterNote">Sound on. The professor speaks.</small>';
-  document.body.appendChild(d);
+  d.innerHTML = '<h2>The Bluff Professor</h2><button type="button" id="enterBtn">Enter the lecture theatre</button><small id="enterNote">Sound on. The professor speaks.</small>';
+  document.body.appendChild(d); document.body.classList.add('gated');
   const note = $('#enterNote');
   const tick = setInterval(() => { if (Clips.wanted) note.textContent = 'Warming up the professor\u2019s voice\u2026 ' + Math.round(Clips.progress() * 100) + '%'; if (Clips.wanted && Clips.progress() >= 1) { note.textContent = 'Sound on. The professor speaks.'; clearInterval(tick); } }, 300);
-  const go = () => { clearInterval(tick); d.classList.add('gone'); setTimeout(() => d.remove(), 500); };
+  const go = () => { clearInterval(tick); document.body.classList.remove('gated'); d.classList.add('gone'); setTimeout(() => d.remove(), 500); };
   d.addEventListener('click', go);
 }
 window.__bp = { Lines, Speech, Voice, VoiceProviders, Clips, ClipPlayer, clipHash, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
