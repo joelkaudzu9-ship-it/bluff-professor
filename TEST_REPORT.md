@@ -57,3 +57,8 @@ Not verified:
 - Played a daily as player A (6/10): streak shown as 1-day, challenge link copied with score, grid and sanitised name. Fresh browser opened the link: home showed "Joel bxb scored 6/10", duel finished 4/10 with "You 4 - 6 Joel bxb. Joel bxb wins." and both grids, no streak shown for a duel. Link with `s=99`, an `<img>` grid and a `<script>` name: ignored, nothing injected, no page errors.
 - Not verified: how WhatsApp/X/Facebook actually render the preview (their crawlers cache and need the deployed URL; use the Facebook Sharing Debugger / X card validator after deploy), multi-day streak continuity across real days, native share sheet on real phones.
 
+## More lectures and humour (headless Chromium + offline ASR)
+- 451 clips rendered (33.6 min, 14.2 MB). ASR round-trip: mean WER 5.1%, median 0%; the worst clips are numeral/capitalisation formatting differences, not mispronunciations. One Chichewa clip ("Eya") was heard as "ARS" by an English recogniser; Chichewa pronunciations are approximations and need a human ear (see CHICHEWA_REVIEW.md).
+- Played the daily, then an extra Zoology lecture (first claim was a BIRDS claim), then a second extra lecture: result screens, tally ("Lectures attended today: 2"), no challenge button on extra lectures, voice engine `clip` throughout, no page errors. Unit tests 13/13.
+- Not verified: how funny it is (humour is a judgement call; read the lines and tell me what to cut), whether British phrasing lands with Malawian students, real-device data use, the Chichewa pronunciations by ear.
+

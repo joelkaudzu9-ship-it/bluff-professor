@@ -38,6 +38,104 @@
 "b": 31821,
 "speed": 1.0
 },
+"c7b2e6f319aed16d": {
+"t": "Welcome back to the only lecture where the professor is also the entertainment.",
+"say": "Welcome back to the only lecture where the professor is also the entertainment.",
+"d": 4.75,
+"b": 33501,
+"speed": 1.0
+},
+"9d7da5e2ad7042d0": {
+"t": "Sit anywhere you like. The front row is vacant, as always.",
+"say": "Sit anywhere you like. The front row is vacant, as always.",
+"d": 5.26,
+"b": 37029,
+"speed": 1.0
+},
+"f659c9217dbcf24b": {
+"t": "Good. A student. I was beginning to lecture the furniture.",
+"say": "Good. A student. I was beginning to lecture the furniture.",
+"d": 4.34,
+"b": 30645,
+"speed": 1.0
+},
+"3d9c4eb3e48df4c5": {
+"t": "Phones away, please. Except to swipe. That is permitted.",
+"say": "Phones away, please. Except to swipe. That is permitted.",
+"d": 4.15,
+"b": 29301,
+"speed": 1.0
+},
+"a2d94093f618e3a3": {
+"t": "I have prepared extensively. Naturally, this means nothing. Begin.",
+"say": "I have prepared extensively. Naturally, this means nothing. Begin.",
+"d": 5.62,
+"b": 39549,
+"speed": 1.0
+},
+"09c90505e034ce6b": {
+"t": "Attendance is optional. Embarrassment is compulsory.",
+"say": "Attendance is optional. Embarrassment is compulsory.",
+"d": 3.53,
+"b": 24933,
+"speed": 1.0
+},
+"132fca51d69bb283": {
+"t": "Today I shall be teaching you things. You shall be pretending you knew them.",
+"say": "Today I shall be teaching you things. You shall be pretending you knew them.",
+"d": 5.11,
+"b": 36021,
+"speed": 1.0
+},
+"b8a84ebe3cc06446": {
+"t": "Ah, you came. The class representative said nobody would.",
+"say": "Ah, you came. The class representative said nobody would.",
+"d": 3.74,
+"b": 26445,
+"speed": 1.0
+},
+"f73bea4d2f657b23": {
+"t": "The register is signed. I signed it for you. Do not thank me.",
+"say": "The register is signed. I signed it for you. Do not thank me.",
+"d": 5.02,
+"b": 35349,
+"speed": 1.0
+},
+"9466a437a358010f": {
+"t": "Please do not take notes. You will only misquote me later.",
+"say": "Please do not take notes. You will only misquote me later.",
+"d": 4.03,
+"b": 28461,
+"speed": 1.0
+},
+"07c8f5453313893d": {
+"t": "Let us begin before the group chat finds out we started.",
+"say": "Let us begin before the group chat finds out we started.",
+"d": 3.48,
+"b": 24597,
+"speed": 1.0
+},
+"7a882e0f47e6766d": {
+"t": "The examination is closer than you think. The syllabus is further than you hope.",
+"say": "The examination is closer than you think. The syllabus is further than you hope.",
+"d": 5.35,
+"b": 37701,
+"speed": 1.0
+},
+"87da0caff4662747": {
+"t": "Today's topic: things you will confidently get wrong.",
+"say": "Today's topic: things you will confidently get wrong.",
+"d": 3.31,
+"b": 23421,
+"speed": 1.0
+},
+"38123cad83501af5": {
+"t": "Take a seat. I have been waiting since the timetable was published.",
+"say": "Take a seat. I have been waiting since the timetable was published.",
+"d": 3.94,
+"b": 27789,
+"speed": 1.0
+},
 "2a08197ac2b694e0": {
 "t": "It is the middle of the night. Shouldn't you be revising?",
 "say": "It is the middle of the night. Shouldn't you be revising?",
@@ -57,6 +155,41 @@
 "say": "The library is closed, so you came to me. I am flattered.",
 "d": 4.7,
 "b": 33165,
+"speed": 0.9
+},
+"d34a22378a50eeb7": {
+"t": "It is very late. Even the pigeons have submitted their assignments.",
+"say": "It is very late. Even the pigeons have submitted their assignments.",
+"d": 4.85,
+"b": 34173,
+"speed": 0.9
+},
+"765bd139c91346cd": {
+"t": "A midnight lecture. Truly the hour of bad decisions and good revision.",
+"say": "A midnight lecture. Truly the hour of bad decisions and good revision.",
+"d": 4.87,
+"b": 34341,
+"speed": 0.9
+},
+"3c2167036702a66f": {
+"t": "You are studying at this hour. Or avoiding studying. The two feel identical.",
+"say": "You are studying at this hour. Or avoiding studying. The two feel identical.",
+"d": 5.74,
+"b": 40389,
+"speed": 0.9
+},
+"5a488f52a9bec71e": {
+"t": "The coffee is cold, the deadline is warm. Sit down.",
+"say": "The coffee is cold, the deadline is warm. Sit down.",
+"d": 4.39,
+"b": 30981,
+"speed": 0.9
+},
+"28c35278fb3b815c": {
+"t": "Night owl, is it? Then you will understand why I look like this.",
+"say": "Night owl, is it? Then you will understand why I look like this.",
+"d": 5.11,
+"b": 36021,
 "speed": 0.9
 },
 "8b4b1d3a15794a08": {
@@ -80,6 +213,48 @@
 "b": 29469,
 "speed": 1.0
 },
+"3fd9e546193e979c": {
+"t": "Good morning. The early bird gets the worm. The late student gets the supplementary exam.",
+"say": "Good morning. The early bird gets the worm. The late student gets the supplementary exam.",
+"d": 5.93,
+"b": 41733,
+"speed": 1.0
+},
+"f6aa4187e8e6a191": {
+"t": "An early lecture. Half of you are present. The other half have sent their regards.",
+"say": "An early lecture. Half of you are present. The other half have sent their regards.",
+"d": 5.09,
+"b": 35853,
+"speed": 1.0
+},
+"e6d46757d28298b9": {
+"t": "Morning. I do hope you ate something. Your brain cells are clearly rationing.",
+"say": "Morning. I do hope you ate something. Your brain cells are clearly rationing.",
+"d": 4.97,
+"b": 35013,
+"speed": 1.0
+},
+"0f83f91b2fedd01d": {
+"t": "Good morning. The register is open. Do not sign for your friends. I will know. Probably.",
+"say": "Good morning. The register is open. Do not sign for your friends. I will know. Probably.",
+"d": 6.53,
+"b": 45933,
+"speed": 1.0
+},
+"5102a82277510eda": {
+"t": "Up already? Remarkable. Last term your alarm clock resigned.",
+"say": "Up already? Remarkable. Last term your alarm clock resigned.",
+"d": 4.75,
+"b": 33501,
+"speed": 1.0
+},
+"1115693c7b5d3fe8": {
+"t": "A cheerful good morning. I am told that is what people say when they have slept.",
+"say": "A cheerful good morning. I am told that is what people say when they have slept.",
+"d": 5.35,
+"b": 37701,
+"speed": 1.0
+},
 "ed2c9e1621167f1e": {
 "t": "Class is in session. Try not to embarrass yourself.",
 "say": "Class is in session. Try not to embarrass yourself.",
@@ -99,6 +274,34 @@
 "say": "Let us begin. Pens ready. Or thumbs, in your case.",
 "d": 4.32,
 "b": 30477,
+"speed": 0.94
+},
+"13a43d7f439e5f0f": {
+"t": "First claim. Do not worry. They get harder. That is the encouragement.",
+"say": "First claim. Do not worry. They get harder. That is the encouragement.",
+"d": 4.99,
+"b": 35181,
+"speed": 0.94
+},
+"298ff5783b275746": {
+"t": "We begin. Take a breath. Do not think about the examination. Think about me.",
+"say": "We begin. Take a breath. Do not think about the examination. Think about me.",
+"d": 6.26,
+"b": 44085,
+"speed": 0.94
+},
+"48c41de8297141f4": {
+"t": "Right. Claim one. Your future begins now. Or at least your next swipe.",
+"say": "Right. Claim one. Your future begins now. Or at least your next swipe.",
+"d": 5.95,
+"b": 41901,
+"speed": 0.94
+},
+"0564491dd678eb4b": {
+"t": "Here we go. Remember: confidence is free, correctness is extra.",
+"say": "Here we go. Remember: confidence is free, correctness is extra.",
+"d": 5.28,
+"b": 37197,
 "speed": 0.94
 },
 "e322d884ecf16038": {
@@ -171,6 +374,174 @@
 "b": 23925,
 "speed": 0.94
 },
+"5b34172d8c91038f": {
+"t": "Legit, or nonsense? The class representative says nonsense. The class representative is often wrong.",
+"say": "Legit, or nonsense? The class representative says nonsense. The class representative is often wrong.",
+"d": 7.2,
+"b": 50637,
+"speed": 0.94
+},
+"b824f0ed34808b87": {
+"t": "Decide. The group chat has already formed three conflicting opinions.",
+"say": "Decide. The group chat has already formed three conflicting opinions.",
+"d": 4.44,
+"b": 31317,
+"speed": 0.94
+},
+"376e57083cbcf2f8": {
+"t": "If you are waiting for a classmate to whisper the answer, I have bad news.",
+"say": "If you are waiting for a classmate to whisper the answer, I have bad news.",
+"d": 5.16,
+"b": 36357,
+"speed": 0.94
+},
+"389daab09db32c18": {
+"t": "This one is real, or it is not. That is the whole syllabus.",
+"say": "This one is real, or it is not. That is the whole syllabus.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.94
+},
+"d81e95814c2b940f": {
+"t": "Do not look at the person next to you. They are guessing too.",
+"say": "Do not look at the person next to you. They are guessing too.",
+"d": 4.25,
+"b": 29973,
+"speed": 0.94
+},
+"a0515045205f7d1d": {
+"t": "I shall not repeat the question. That is a lie. I will repeat it forever.",
+"say": "I shall not repeat the question. That is a lie. I will repeat it forever.",
+"d": 6.1,
+"b": 42909,
+"speed": 0.94
+},
+"421e0dc5ab494cb5": {
+"t": "Think of this as a very small exam with very large opinions.",
+"say": "Think of this as a very small exam with very large opinions.",
+"d": 4.34,
+"b": 30645,
+"speed": 0.94
+},
+"b02711e3fb43935f": {
+"t": "A true scholar considers the evidence. A student swipes. Do both.",
+"say": "A true scholar considers the evidence. A student swipes. Do both.",
+"d": 5.02,
+"b": 35349,
+"speed": 0.94
+},
+"60c0c0ab5c540f0f": {
+"t": "Premeds, this is not a diagnosis. Real, or not real?",
+"say": "Premeds, this is not a diagnosis. Real, or not real?",
+"d": 4.58,
+"b": 32325,
+"speed": 0.94
+},
+"87b6956f9c384699": {
+"t": "Choose wisely. The professor is taking notes. They are not flattering.",
+"say": "Choose wisely. The professor is taking notes. They are not flattering.",
+"d": 4.87,
+"b": 34341,
+"speed": 0.94
+},
+"3dddaa011372ee81": {
+"t": "No hints. I have a reputation. It is mostly sarcasm, but still.",
+"say": "No hints. I have a reputation. It is mostly sarcasm, but still.",
+"d": 5.23,
+"b": 36861,
+"speed": 0.94
+},
+"b5a99757489290ff": {
+"t": "Is it fact, or is it something your cousin told you?",
+"say": "Is it fact, or is it something your cousin told you?",
+"d": 3.36,
+"b": 23757,
+"speed": 0.94
+},
+"8d234636a7ea1118": {
+"t": "I can hear the cogs turning. They sound rusty.",
+"say": "I can hear the cogs turning. They sound rusty.",
+"d": 4.06,
+"b": 28629,
+"speed": 0.94
+},
+"f3a3719162cd8733": {
+"t": "Anyone can be confident. Be correct instead.",
+"say": "Anyone can be confident. Be correct instead.",
+"d": 3.86,
+"b": 27285,
+"speed": 0.94
+},
+"bf28d354f60be822": {
+"t": "Do not overthink it. Overthinking has ended many promising careers.",
+"say": "Do not overthink it. Overthinking has ended many promising careers.",
+"d": 5.35,
+"b": 37701,
+"speed": 0.94
+},
+"8ba6195c410b3e28": {
+"t": "This is not a trick. Well. It is a small trick.",
+"say": "This is not a trick. Well. It is a small trick.",
+"d": 4.32,
+"b": 30477,
+"speed": 0.94
+},
+"91574928980db2a0": {
+"t": "Remember: wrong answers build character. You will be very well built by the end.",
+"say": "Remember: wrong answers build character. You will be very well built by the end.",
+"d": 5.45,
+"b": 38373,
+"speed": 0.94
+},
+"eb57c2d94673f54d": {
+"t": "Whichever you choose, do so with the dignity of someone who read the notes.",
+"say": "Whichever you choose, do so with the dignity of someone who read the notes.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.94
+},
+"a521411246e5488e": {
+"t": "I have seen that face before. Usually just before a wrong answer.",
+"say": "I have seen that face before. Usually just before a wrong answer.",
+"d": 4.92,
+"b": 34677,
+"speed": 0.94
+},
+"80689ce702c0e225": {
+"t": "Your decision, please. The class is waiting, and so is my tea.",
+"say": "Your decision, please. The class is waiting, and so is my tea.",
+"d": 5.16,
+"b": 36357,
+"speed": 0.94
+},
+"585562c220cd80b4": {
+"t": "Take a moment. Consult your instincts. Then ignore them, if they have failed you before.",
+"say": "Take a moment. Consult your instincts. Then ignore them, if they have failed you before.",
+"d": 5.81,
+"b": 40893,
+"speed": 0.94
+},
+"084427f36e7fe645": {
+"t": "Rumour travels faster than university email. This claim, however, is checked.",
+"say": "Rumour travels faster than university email. This claim, however, is checked.",
+"d": 5.9,
+"b": 41565,
+"speed": 0.94
+},
+"896c9fd555450bbd": {
+"t": "Quickly now. The timetable waits for no one. Except the timetable. It waits for everyone.",
+"say": "Quickly now. The timetable waits for no one. Except the timetable. It waits for everyone.",
+"d": 6.05,
+"b": 42573,
+"speed": 0.94
+},
+"7db9420f7e4e00a3": {
+"t": "Everyone is staring at their phone. Today, that is permitted.",
+"say": "Everyone is staring at their phone. Today, that is permitted.",
+"d": 4.78,
+"b": 33669,
+"speed": 0.94
+},
 "f4d5f77d85b31753": {
 "t": "Halfway. Your attendance record is already better than usual.",
 "say": "Halfway. Your attendance record is already better than usual.",
@@ -192,6 +563,41 @@
 "b": 19389,
 "speed": 0.94
 },
+"13fa2d4ece637a22": {
+"t": "Halfway. This is the point in every lecture where someone checks the time.",
+"say": "Halfway. This is the point in every lecture where someone checks the time.",
+"d": 4.82,
+"b": 34005,
+"speed": 0.94
+},
+"33c5658e618bb9f6": {
+"t": "Five claims down. The group assignment is looking more attractive already.",
+"say": "Five claims down. The group assignment is looking more attractive already.",
+"d": 4.85,
+"b": 34173,
+"speed": 0.94
+},
+"fd8a5bc5d411a039": {
+"t": "Halfway. Some of you have learned something. The others have learned to hide it.",
+"say": "Halfway. Some of you have learned something. The others have learned to hide it.",
+"d": 5.16,
+"b": 36357,
+"speed": 0.94
+},
+"4bf1da55feee8347": {
+"t": "Midpoint. The attendance sheet is stable. The intelligence sheet is pending.",
+"say": "Midpoint. The attendance sheet is stable. The intelligence sheet is pending.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.94
+},
+"3022a510f34cf478": {
+"t": "Half done. This is where the keen students speed up and the rest speed away.",
+"say": "Half done. This is where the keen students speed up and the rest speed away.",
+"d": 4.56,
+"b": 32157,
+"speed": 0.94
+},
 "753e585f3fa2a03f": {
 "t": "Final claim. Make it count.",
 "say": "Final claim. Make it count.",
@@ -211,6 +617,41 @@
 "say": "One more and I can finally go for tea.",
 "d": 3.12,
 "b": 22077,
+"speed": 0.94
+},
+"354debdf0074702d": {
+"t": "Final claim. Think of the examination hall. Then think of something less frightening.",
+"say": "Final claim. Think of the examination hall. Then think of something less frightening.",
+"d": 5.88,
+"b": 41397,
+"speed": 0.94
+},
+"3c4b77af969f09fb": {
+"t": "Last one. Finish like a scholar, or at least like a survivor.",
+"say": "Last one. Finish like a scholar, or at least like a survivor.",
+"d": 4.92,
+"b": 34677,
+"speed": 0.94
+},
+"8fb1ea4f9f43344f": {
+"t": "One more claim. Then you may return to pretending you studied.",
+"say": "One more claim. Then you may return to pretending you studied.",
+"d": 3.91,
+"b": 27621,
+"speed": 0.94
+},
+"5a140c1a129e6180": {
+"t": "The final claim. Do not let the ending ruin an otherwise adequate performance.",
+"say": "The final claim. Do not let the ending ruin an otherwise adequate performance.",
+"d": 5.18,
+"b": 36525,
+"speed": 0.94
+},
+"7e72cb6d7a73a867": {
+"t": "Last question. The dignity you save is your own.",
+"say": "Last question. The dignity you save is your own.",
+"d": 3.46,
+"b": 24429,
 "speed": 0.94
 },
 "8fb2fe626a2f0bb6": {
@@ -283,6 +724,146 @@
 "b": 19053,
 "speed": 1.0
 },
+"ac0fb5eb6bf0d55d": {
+"t": "Correct. I shall inform your family. Gently.",
+"say": "Correct. I shall inform your family. Gently.",
+"d": 3.58,
+"b": 25269,
+"speed": 1.0
+},
+"6627680b98ea0839": {
+"t": "Right. The class representative will be furious.",
+"say": "Right. The class representative will be furious.",
+"d": 3.07,
+"b": 21741,
+"speed": 1.0
+},
+"d6870376415a4adc": {
+"t": "Yes. See me about a scholarship. Actually, do not see me. I have none.",
+"say": "Yes. See me about a scholarship. Actually, do not see me. I have none.",
+"d": 5.47,
+"b": 38541,
+"speed": 1.0
+},
+"69709d1f79de48bd": {
+"t": "Correct. Do not pretend you were not guessing.",
+"say": "Correct. Do not pretend you were not guessing.",
+"d": 2.81,
+"b": 19893,
+"speed": 1.0
+},
+"4d4d7556edb7a422": {
+"t": "Right. I would clap, but my hands are busy holding back tears.",
+"say": "Right. I would clap, but my hands are busy holding back tears.",
+"d": 4.63,
+"b": 32661,
+"speed": 1.0
+},
+"5d2d226c03a640ac": {
+"t": "Correct. At this pace, you may graduate in our lifetime.",
+"say": "Correct. At this pace, you may graduate in our lifetime.",
+"d": 4.01,
+"b": 28293,
+"speed": 1.0
+},
+"963914815a705e81": {
+"t": "Yes. A flicker of intelligence. Please do not startle it.",
+"say": "Yes. A flicker of intelligence. Please do not startle it.",
+"d": 4.1,
+"b": 28965,
+"speed": 1.0
+},
+"cdec7b3c2db6f5e6": {
+"t": "Correct. You have just outperformed an entire group assignment.",
+"say": "Correct. You have just outperformed an entire group assignment.",
+"d": 3.72,
+"b": 26277,
+"speed": 1.0
+},
+"ea4458000faef456": {
+"t": "Right. Your confidence is justified. For now.",
+"say": "Right. Your confidence is justified. For now.",
+"d": 3.7,
+"b": 26109,
+"speed": 1.0
+},
+"fb38f4494052a6dd": {
+"t": "Correct. Somewhere, a lecturer weeps with pride.",
+"say": "Correct. Somewhere, a lecturer weeps with pride.",
+"d": 2.88,
+"b": 20397,
+"speed": 1.0
+},
+"de80623c4d5489e6": {
+"t": "Yes. You are either well read or fortunate. I prefer to assume both.",
+"say": "Yes. You are either well read or fortunate. I prefer to assume both.",
+"d": 5.28,
+"b": 37197,
+"speed": 1.0
+},
+"ad371cff8335bf7b": {
+"t": "Right. Even the back row noticed.",
+"say": "Right. Even the back row noticed.",
+"d": 2.38,
+"b": 16869,
+"speed": 1.0
+},
+"6b288cff73a9d36d": {
+"t": "Correct. I am mildly impressed, and I am very difficult to impress.",
+"say": "Correct. I am mildly impressed, and I am very difficult to impress.",
+"d": 5.18,
+"b": 36525,
+"speed": 1.0
+},
+"cdfe53466af51402": {
+"t": "Right. If this continues, I shall have to learn your name.",
+"say": "Right. If this continues, I shall have to learn your name.",
+"d": 3.96,
+"b": 27957,
+"speed": 1.0
+},
+"e130cbb0d1be9182": {
+"t": "Yes. That was the answer. How very inconvenient for my pessimism.",
+"say": "Yes. That was the answer. How very inconvenient for my pessimism.",
+"d": 4.92,
+"b": 34677,
+"speed": 1.0
+},
+"912258614c38866f": {
+"t": "Correct. Brilliant. Please remain calm.",
+"say": "Correct. Brilliant. Please remain calm.",
+"d": 2.76,
+"b": 19557,
+"speed": 1.0
+},
+"f3fddcb3aaed5133": {
+"t": "Right. The library cat has been informed.",
+"say": "Right. The library cat has been informed.",
+"d": 2.78,
+"b": 19725,
+"speed": 1.0
+},
+"cfb02159001514c9": {
+"t": "Correct. Your notes must be better than mine. They are not, but they are better than average.",
+"say": "Correct. Your notes must be better than mine. They are not, but they are better than average.",
+"d": 5.64,
+"b": 39717,
+"speed": 1.0
+},
+"f52814c96284004d": {
+"t": "Right. I must adjust my expectations. Slightly. Temporarily.",
+"say": "Right. I must adjust my expectations. Slightly. Temporarily.",
+"d": 4.66,
+"b": 32829,
+"speed": 1.0
+},
+"1a0c5dab05c080e5": {
+"t": "Excellent. A passing grade, and a passing moment of glory.",
+"say": "Excellent. A passing grade, and a passing moment of glory.",
+"d": 4.3,
+"b": 30309,
+"speed": 1.0
+},
 "422ddc274773e7f3": {
 "t": "That was quick. Suspiciously quick.",
 "say": "That was quick. Suspiciously quick.",
@@ -302,6 +883,48 @@
 "say": "Fast and right. I am watching you.",
 "d": 2.45,
 "b": 17373,
+"speed": 1.0
+},
+"5461888775180893": {
+"t": "Quick. Either you knew it or you have excellent instincts. Possibly both.",
+"say": "Quick. Either you knew it or you have excellent instincts. Possibly both.",
+"d": 4.58,
+"b": 32325,
+"speed": 1.0
+},
+"710d714761fb9d93": {
+"t": "Immediate and correct. Is there a student hiding in your sleeve?",
+"say": "Immediate and correct. Is there a student hiding in your sleeve?",
+"d": 3.96,
+"b": 27957,
+"speed": 1.0
+},
+"49f537d1310d1819": {
+"t": "Fast and accurate. Please slow down. You are making the rest of us look slow.",
+"say": "Fast and accurate. Please slow down. You are making the rest of us look slow.",
+"d": 5.06,
+"b": 35685,
+"speed": 1.0
+},
+"848f0758d6f947e8": {
+"t": "No hesitation at all. Admirable. Or reckless. It worked, so admirable.",
+"say": "No hesitation at all. Admirable. Or reckless. It worked, so admirable.",
+"d": 6.19,
+"b": 43581,
+"speed": 1.0
+},
+"14c01e831455a505": {
+"t": "That was almost instant. Do you have the answers? Please say no.",
+"say": "That was almost instant. Do you have the answers? Please say no.",
+"d": 4.99,
+"b": 35181,
+"speed": 1.0
+},
+"0168e1492a468e0b": {
+"t": "Bang. Right. I felt a draught.",
+"say": "Bang. Right. I felt a draught.",
+"d": 2.35,
+"b": 16701,
 "speed": 1.0
 },
 "555a58ef4ebc19a3": {
@@ -325,6 +948,48 @@
 "b": 26277,
 "speed": 0.9
 },
+"ef54cd9faddd17fb": {
+"t": "Correct, after what felt like a full semester.",
+"say": "Correct, after what felt like a full semester.",
+"d": 3.34,
+"b": 23589,
+"speed": 0.9
+},
+"14b6f4140572a412": {
+"t": "Right, but the suspense nearly finished me.",
+"say": "Right, but the suspense nearly finished me.",
+"d": 3.0,
+"b": 21237,
+"speed": 0.9
+},
+"b1830cdd98d01703": {
+"t": "You got there. Like a bus in the rainy season. Eventually.",
+"say": "You got there. Like a bus in the rainy season. Eventually.",
+"d": 4.56,
+"b": 32157,
+"speed": 0.9
+},
+"98e88afa56015056": {
+"t": "Slow, thoughtful, correct. The tortoise approves.",
+"say": "Slow, thoughtful, correct. The tortoise approves.",
+"d": 3.26,
+"b": 23085,
+"speed": 0.9
+},
+"2303eb62217fda20": {
+"t": "Yes. We could have taught an entire module in that pause.",
+"say": "Yes. We could have taught an entire module in that pause.",
+"d": 3.79,
+"b": 26781,
+"speed": 0.9
+},
+"1af1ed095694ba8b": {
+"t": "Right. I almost fell asleep, but it was a close call.",
+"say": "Right. I almost fell asleep, but it was a close call.",
+"d": 4.56,
+"b": 32157,
+"speed": 0.9
+},
 "d726af492c739d5d": {
 "t": "A recovery. How noble.",
 "say": "A recovery. How noble.",
@@ -344,6 +1009,41 @@
 "say": "Right. The comeback begins.",
 "d": 1.99,
 "b": 14181,
+"speed": 1.0
+},
+"bc0e2e05cc4e4cc9": {
+"t": "Right. After that last one, I had assumed you were retired.",
+"say": "Right. After that last one, I had assumed you were retired.",
+"d": 4.49,
+"b": 31653,
+"speed": 1.0
+},
+"310e5599d1397bc7": {
+"t": "A recovery. Dignity restored. Slightly dented.",
+"say": "A recovery. Dignity restored. Slightly dented.",
+"d": 3.91,
+"b": 27621,
+"speed": 1.0
+},
+"8d4c359fc4704b07": {
+"t": "Correct. Phoenix, ash, all that dramatic business.",
+"say": "Correct. Phoenix, ash, all that dramatic business.",
+"d": 3.41,
+"b": 24093,
+"speed": 1.0
+},
+"28f7b2fef643ff34": {
+"t": "Right. Redemption arrives in a slightly delayed taxi.",
+"say": "Right. Redemption arrives in a slightly delayed taxi.",
+"d": 3.72,
+"b": 26277,
+"speed": 1.0
+},
+"a79cc11268bc224e": {
+"t": "The comeback is real. I am as surprised as you are.",
+"say": "The comeback is real. I am as surprised as you are.",
+"d": 4.13,
+"b": 29133,
 "speed": 1.0
 },
 "138b6a44df90d288": {
@@ -416,6 +1116,174 @@
 "b": 33165,
 "speed": 0.9
 },
+"3895bfd73671298b": {
+"t": "Wrong. The class representative would be disappointed. Then again, he usually is.",
+"say": "Wrong. The class representative would be disappointed. Then again, he usually is.",
+"d": 6.02,
+"b": 42405,
+"speed": 0.9
+},
+"e3365f8065a76044": {
+"t": "No. This is why we have supplementary exams. For hope.",
+"say": "No. This is why we have supplementary exams. For hope.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.9
+},
+"11773b62e12943bc": {
+"t": "Incorrect. A bold choice, in the way that walking into a lamp post is bold.",
+"say": "Incorrect. A bold choice, in the way that walking into a lamp post is bold.",
+"d": 5.71,
+"b": 40221,
+"speed": 0.9
+},
+"a4f9e5ca3b4a53bc": {
+"t": "Wrong. Your answer has been filed under creative fiction.",
+"say": "Wrong. Your answer has been filed under creative fiction.",
+"d": 4.06,
+"b": 28629,
+"speed": 0.9
+},
+"bb3cb044d2a6b590": {
+"t": "No. That was not even close. It was in a different building.",
+"say": "No. That was not even close. It was in a different building.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.9
+},
+"e36dea8f02291bb7": {
+"t": "Wrong. I admire the confidence. The accuracy, less so.",
+"say": "Wrong. I admire the confidence. The accuracy, less so.",
+"d": 4.99,
+"b": 35181,
+"speed": 0.9
+},
+"e99093a88ed80ca8": {
+"t": "Incorrect. I have seen this mistake before. Usually just before a retake.",
+"say": "Incorrect. I have seen this mistake before. Usually just before a retake.",
+"d": 5.71,
+"b": 40221,
+"speed": 0.9
+},
+"af21255d2c4992f7": {
+"t": "No. Please do not argue. The facts are not open for group discussion.",
+"say": "No. Please do not argue. The facts are not open for group discussion.",
+"d": 5.09,
+"b": 35853,
+"speed": 0.9
+},
+"cc57b0120315ff3e": {
+"t": "Wrong. Do not worry. The wrong answers are the ones you remember.",
+"say": "Wrong. Do not worry. The wrong answers are the ones you remember.",
+"d": 5.18,
+"b": 36525,
+"speed": 0.9
+},
+"d6585f5d163bc689": {
+"t": "Incorrect. May I suggest actually reading the claim? Radical, I know.",
+"say": "Incorrect. May I suggest actually reading the claim? Radical, I know.",
+"d": 5.74,
+"b": 40389,
+"speed": 0.9
+},
+"d67e13c4474a9146": {
+"t": "Wrong. Somewhere a textbook just sighed.",
+"say": "Wrong. Somewhere a textbook just sighed.",
+"d": 2.83,
+"b": 20061,
+"speed": 0.9
+},
+"ec7739d870731e56": {
+"t": "No. Tragic. Though I will say you committed beautifully.",
+"say": "No. Tragic. Though I will say you committed beautifully.",
+"d": 3.6,
+"b": 25437,
+"speed": 0.9
+},
+"3bfc2f5f4b1a6a0b": {
+"t": "Wrong. If this were a group assignment, you would blame the quiet one.",
+"say": "Wrong. If this were a group assignment, you would blame the quiet one.",
+"d": 5.04,
+"b": 35517,
+"speed": 0.9
+},
+"77bc1f5fab13d3bf": {
+"t": "Incorrect. Perhaps next time try thinking before swiping. Experimental, but promising.",
+"say": "Incorrect. Perhaps next time try thinking before swiping. Experimental, but promising.",
+"d": 6.38,
+"b": 44925,
+"speed": 0.9
+},
+"ec56480b79c21b37": {
+"t": "Wrong. It happens. Usually to you.",
+"say": "Wrong. It happens. Usually to you.",
+"d": 3.67,
+"b": 25941,
+"speed": 0.9
+},
+"ff8566a701881a2d": {
+"t": "No. I have written that down. In pen. Permanent.",
+"say": "No. I have written that down. In pen. Permanent.",
+"d": 4.03,
+"b": 28461,
+"speed": 0.9
+},
+"49776f7a1e951104": {
+"t": "Wrong. Your answer was confident, loud and incorrect. A natural lecturer.",
+"say": "Wrong. Your answer was confident, loud and incorrect. A natural lecturer.",
+"d": 5.52,
+"b": 38877,
+"speed": 0.9
+},
+"23586e149e8fc184": {
+"t": "Incorrect. The truth has left the building.",
+"say": "Incorrect. The truth has left the building.",
+"d": 2.98,
+"b": 21069,
+"speed": 0.9
+},
+"55b895fc77b2e872": {
+"t": "Wrong. Do not feel bad. Feel educated.",
+"say": "Wrong. Do not feel bad. Feel educated.",
+"d": 3.91,
+"b": 27621,
+"speed": 0.9
+},
+"75b81f7d902b80bd": {
+"t": "Wrong. I shall pretend to be shocked, for the sake of the others.",
+"say": "Wrong. I shall pretend to be shocked, for the sake of the others.",
+"d": 4.75,
+"b": 33501,
+"speed": 0.9
+},
+"8a737bd61107c70c": {
+"t": "Incorrect. You are in excellent company. Mostly students who retook it.",
+"say": "Incorrect. You are in excellent company. Mostly students who retook it.",
+"d": 5.52,
+"b": 38877,
+"speed": 0.9
+},
+"38df6c2d1dc7d91d": {
+"t": "Wrong. The truth is stubborn. So are you. One of you will win. It is not you.",
+"say": "Wrong. The truth is stubborn. So are you. One of you will win. It is not you.",
+"d": 6.34,
+"b": 44589,
+"speed": 0.9
+},
+"e22e0e10d66dc968": {
+"t": "No. I refuse to let this ruin my morning. Well, a little.",
+"say": "No. I refuse to let this ruin my morning. Well, a little.",
+"d": 4.8,
+"b": 33837,
+"speed": 0.9
+},
+"f36ff52ebfbf339a": {
+"t": "Wrong. Imagine how the examiner will feel. Actually, he will enjoy it.",
+"say": "Wrong. Imagine how the examiner will feel. Actually, he will enjoy it.",
+"d": 5.54,
+"b": 39045,
+"speed": 0.9
+},
 "a91812fa6f0182b4": {
 "t": "You did not even read it, did you?",
 "say": "You did not even read it, did you?",
@@ -435,6 +1303,48 @@
 "say": "That was fast. And wrong. Impressive, in its own way.",
 "d": 4.56,
 "b": 32157,
+"speed": 0.9
+},
+"a8c417cb5bb91ba7": {
+"t": "Wrong, and with great speed. You hurried to your own mistake.",
+"say": "Wrong, and with great speed. You hurried to your own mistake.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.9
+},
+"792e0aeef6fd932c": {
+"t": "That was fast. The wrong answer arrived before the question finished.",
+"say": "That was fast. The wrong answer arrived before the question finished.",
+"d": 4.54,
+"b": 31989,
+"speed": 0.9
+},
+"00aa5a3a88a33e22": {
+"t": "Fast and wrong. A combination that has ended many careers.",
+"say": "Fast and wrong. A combination that has ended many careers.",
+"d": 4.03,
+"b": 28461,
+"speed": 0.9
+},
+"5392d9a19cb073c5": {
+"t": "You answered before reading. This is not a skill. It is a hazard.",
+"say": "You answered before reading. This is not a skill. It is a hazard.",
+"d": 5.93,
+"b": 41733,
+"speed": 0.9
+},
+"e27bbb0dd5e64911": {
+"t": "Too quick. Wisdom, unlike buses, cannot be rushed. Actually, buses cannot be rushed either.",
+"say": "Too quick. Wisdom, unlike buses, cannot be rushed. Actually, buses cannot be rushed either.",
+"d": 7.42,
+"b": 52149,
+"speed": 0.9
+},
+"4a9fe87092110c5c": {
+"t": "No. You swiped like someone late for a lecture. Which you are.",
+"say": "No. You swiped like someone late for a lecture. Which you are.",
+"d": 4.61,
+"b": 32493,
 "speed": 0.9
 },
 "29c3afffd913770f": {
@@ -458,6 +1368,76 @@
 "b": 33165,
 "speed": 0.9
 },
+"dd9963c3df9a7e73": {
+"t": "Wrong again. We are building a pattern. Patterns are the beginning of science.",
+"say": "Wrong again. We are building a pattern. Patterns are the beginning of science.",
+"d": 5.26,
+"b": 37029,
+"speed": 0.9
+},
+"77db1f2c5cf6825c": {
+"t": "A run of mistakes. I believe in you. I just cannot see it right now.",
+"say": "A run of mistakes. I believe in you. I just cannot see it right now.",
+"d": 6.07,
+"b": 42741,
+"speed": 0.9
+},
+"22bfe1177e671971": {
+"t": "Three wrong. Even a coin would be ahead.",
+"say": "Three wrong. Even a coin would be ahead.",
+"d": 2.83,
+"b": 20061,
+"speed": 0.9
+},
+"70633d31836df4bf": {
+"t": "Do take a breath. And then perhaps a nap. Then come back wiser.",
+"say": "Do take a breath. And then perhaps a nap. Then come back wiser.",
+"d": 5.95,
+"b": 41901,
+"speed": 0.9
+},
+"649f394edc424f48": {
+"t": "Wrong again. The trend line is, how shall I say, adventurous.",
+"say": "Wrong again. The trend line is, how shall I say, adventurous.",
+"d": 4.99,
+"b": 35181,
+"speed": 0.9
+},
+"b0a97feea39a89a8": {
+"t": "Another miss. I shall begin to wonder if you are doing this on purpose.",
+"say": "Another miss. I shall begin to wonder if you are doing this on purpose.",
+"d": 5.04,
+"b": 35517,
+"speed": 0.9
+},
+"a3a0d493608345cf": {
+"t": "Careful. Persistent wrongness becomes a personality.",
+"say": "Careful. Persistent wrongness becomes a personality.",
+"d": 3.77,
+"b": 26613,
+"speed": 0.9
+},
+"6d79bc4d0ebe57f7": {
+"t": "I have marked your paper with a single, enormous question mark.",
+"say": "I have marked your paper with a single, enormous question mark.",
+"d": 4.87,
+"b": 34341,
+"speed": 0.9
+},
+"e07be4b2b7fde19c": {
+"t": "The textbook has asked not to be associated with you.",
+"say": "The textbook has asked not to be associated with you.",
+"d": 3.72,
+"b": 26277,
+"speed": 0.9
+},
+"f6111d01bfcc9cbf": {
+"t": "Even the chalk is disappointed.",
+"say": "Even the chalk is disappointed.",
+"d": 2.52,
+"b": 17877,
+"speed": 0.9
+},
 "8e916eed2393ad8b": {
 "t": "And there goes the streak. Sad.",
 "say": "And there goes the streak. Sad.",
@@ -479,11 +1459,74 @@
 "b": 26613,
 "speed": 0.9
 },
+"9e9613decf97faa2": {
+"t": "The streak has ended. We shall observe a minute of silence. Actually ten seconds. I am busy.",
+"say": "The streak has ended. We shall observe a minute of silence. Actually ten seconds. I am busy.",
+"d": 7.56,
+"b": 53157,
+"speed": 0.9
+},
+"d7b423324c1c410c": {
+"t": "Gone. Your winning streak has been retired with honours.",
+"say": "Gone. Your winning streak has been retired with honours.",
+"d": 3.62,
+"b": 25605,
+"speed": 0.9
+},
+"33b4ab38f3690a86": {
+"t": "There it goes. The streak, the pride, the little dance of triumph.",
+"say": "There it goes. The streak, the pride, the little dance of triumph.",
+"d": 4.9,
+"b": 34509,
+"speed": 0.9
+},
+"f1d1f166857ce1a4": {
+"t": "And the dream ends. Please remain seated.",
+"say": "And the dream ends. Please remain seated.",
+"d": 3.77,
+"b": 26613,
+"speed": 0.9
+},
+"4b8ec640ab47d486": {
+"t": "The streak is over. Do not look at me. I merely witnessed it.",
+"say": "The streak is over. Do not look at me. I merely witnessed it.",
+"d": 5.45,
+"b": 38373,
+"speed": 0.9
+},
 "0ad52feb3fbc39ef": {
 "t": "Three in a row? Who taught you?",
 "say": "Three in a row? Who taught you?",
 "d": 2.81,
 "b": 19893,
+"speed": 1.0
+},
+"01d9aa8f3a1b8b91": {
+"t": "Three in a row. Either study or witchcraft.",
+"say": "Three in a row. Either study or witchcraft.",
+"d": 3.84,
+"b": 27117,
+"speed": 1.0
+},
+"2f2229f70ceffccb": {
+"t": "Three straight. I see you have read at least one book.",
+"say": "Three straight. I see you have read at least one book.",
+"d": 3.02,
+"b": 21405,
+"speed": 1.0
+},
+"c02128d76b121acb": {
+"t": "A hat trick. I am obliged to be impressed.",
+"say": "A hat trick. I am obliged to be impressed.",
+"d": 3.0,
+"b": 21237,
+"speed": 1.0
+},
+"714f6f31d408f413": {
+"t": "Three correct. Do not get ideas above your station.",
+"say": "Three correct. Do not get ideas above your station.",
+"d": 3.31,
+"b": 23421,
 "speed": 1.0
 },
 "41e7a240a3d86cf0": {
@@ -493,11 +1536,88 @@
 "b": 19893,
 "speed": 1.0
 },
+"dcb714f4df3902aa": {
+"t": "Five correct. You are becoming a problem for my reputation.",
+"say": "Five correct. You are becoming a problem for my reputation.",
+"d": 3.77,
+"b": 26613,
+"speed": 1.0
+},
+"f03545307bbb8716": {
+"t": "Five in a row. Rumours will begin. Mostly from you.",
+"say": "Five in a row. Rumours will begin. Mostly from you.",
+"d": 4.22,
+"b": 29805,
+"speed": 1.0
+},
+"c4da9a3dd377f495": {
+"t": "Five. I am trying to stay objective. It is not working.",
+"say": "Five. I am trying to stay objective. It is not working.",
+"d": 4.3,
+"b": 30309,
+"speed": 1.0
+},
+"b82fcf5cee9d93de": {
+"t": "Five. My stern face is slipping.",
+"say": "Five. My stern face is slipping.",
+"d": 2.45,
+"b": 17373,
+"speed": 1.0
+},
+"6098d10544325d09": {
+"t": "I shall have to revise my opinion of you.",
+"say": "I shall have to revise my opinion of you.",
+"d": 3.0,
+"b": 21237,
+"speed": 1.0
+},
+"beb16add9bc01cd1": {
+"t": "Do not make a habit of being competent.",
+"say": "Do not make a habit of being competent.",
+"d": 2.59,
+"b": 18381,
+"speed": 1.0
+},
+"677f10a4a210d8cc": {
+"t": "I am considering a standing ovation.",
+"say": "I am considering a standing ovation.",
+"d": 2.86,
+"b": 20229,
+"speed": 1.0
+},
 "5d8bef752cab808d": {
 "t": "Eight. You are either brilliant or cheating.",
 "say": "Eight. You are either brilliant or cheating.",
 "d": 2.59,
 "b": 18381,
+"speed": 1.0
+},
+"42f822dd0a88cc3d": {
+"t": "Eight in a row. The class representative would like a word. Possibly a speech.",
+"say": "Eight in a row. The class representative would like a word. Possibly a speech.",
+"d": 6.07,
+"b": 42741,
+"speed": 1.0
+},
+"bda45e760047a29e": {
+"t": "Eight. I am genuinely concerned for my authority.",
+"say": "Eight. I am genuinely concerned for my authority.",
+"d": 3.43,
+"b": 24261,
+"speed": 1.0
+},
+"f44e38d61c238ad4": {
+"t": "Eight correct. I would like to see the notes. And then burn them.",
+"say": "Eight correct. I would like to see the notes. And then burn them.",
+"d": 4.08,
+"b": 28797,
+"speed": 1.0
+},
+"c9538f1713164605": {
+"t": "Eight. If you continue, I shall be forced to applaud. I dislike applause.",
+"say": "Eight. If you continue, I shall be forced to applaud. I dislike applause.",
+"d": 5.9,
+"b": 41565,
 "speed": 1.0
 },
 "0566674ad2d34dea": {
@@ -514,6 +1634,34 @@
 "b": 26109,
 "speed": 1.0
 },
+"75e16cf074ebe582": {
+"t": "Ten out of ten. I shall be lying down for a few minutes.",
+"say": "Ten out of ten. I shall be lying down for a few minutes.",
+"d": 4.18,
+"b": 29469,
+"speed": 1.0
+},
+"5bac9ebc8a78cdcc": {
+"t": "Perfect. I am required to say well done. I am saying it quietly.",
+"say": "Perfect. I am required to say well done. I am saying it quietly.",
+"d": 4.97,
+"b": 35013,
+"speed": 1.0
+},
+"a73773f8d2656cfa": {
+"t": "Flawless. A scholar. Or a thief. Either way, you may leave.",
+"say": "Flawless. A scholar. Or a thief. Either way, you may leave.",
+"d": 4.75,
+"b": 33501,
+"speed": 1.0
+},
+"3c71c46141b838a3": {
+"t": "Ten. You are either brilliant or you have bribed the bell.",
+"say": "Ten. You are either brilliant or you have bribed the bell.",
+"d": 3.24,
+"b": 22917,
+"speed": 1.0
+},
 "ac64f15f971f7855": {
 "t": "Remarkable. You may sit near the front.",
 "say": "Remarkable. You may sit near the front.",
@@ -526,6 +1674,34 @@
 "say": "Nine. I would say ten but I have my pride.",
 "d": 2.95,
 "b": 20901,
+"speed": 1.0
+},
+"d1887f964b373f82": {
+"t": "Nine. So close. One mistake and you could have joined the immortals.",
+"say": "Nine. So close. One mistake and you could have joined the immortals.",
+"d": 4.58,
+"b": 32325,
+"speed": 1.0
+},
+"cff51ba0a8fa56aa": {
+"t": "Excellent. One wrong is merely an opportunity for humility.",
+"say": "Excellent. One wrong is merely an opportunity for humility.",
+"d": 4.08,
+"b": 28797,
+"speed": 1.0
+},
+"75bbe10f1c2652d9": {
+"t": "Nine out of ten. The remaining point is on the floor, laughing.",
+"say": "Nine out of ten. The remaining point is on the floor, laughing.",
+"d": 5.18,
+"b": 36525,
+"speed": 1.0
+},
+"d8a53891cc90860b": {
+"t": "Almost perfect. That is also what they say about my lectures.",
+"say": "Almost perfect. That is also what they say about my lectures.",
+"d": 3.86,
+"b": 27285,
 "speed": 1.0
 },
 "7ed6ad2824416336": {
@@ -542,6 +1718,41 @@
 "b": 30309,
 "speed": 0.94
 },
+"c7f5515f143f19bd": {
+"t": "Seven or eight. Respectable. The sort of score that earns a polite nod from a distance.",
+"say": "Seven or eight. Respectable. The sort of score that earns a polite nod from a distance.",
+"d": 6.12,
+"b": 43077,
+"speed": 0.94
+},
+"f70bb669d51ca395": {
+"t": "A solid performance. Solid like a wall. Slightly unremarkable, like a wall.",
+"say": "A solid performance. Solid like a wall. Slightly unremarkable, like a wall.",
+"d": 5.74,
+"b": 40389,
+"speed": 0.94
+},
+"47ae8df7214c9b6d": {
+"t": "Well done. You are in the middle, which is the safest place in an examination.",
+"say": "Well done. You are in the middle, which is the safest place in an examination.",
+"d": 5.47,
+"b": 38541,
+"speed": 0.94
+},
+"d5ee1b9337386383": {
+"t": "Good. Not great. But good. Better than the group assignment average.",
+"say": "Good. Not great. But good. Better than the group assignment average.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.94
+},
+"67d539c75de9b0cb": {
+"t": "A pass with dignity. I shall allow you to feel good for ten seconds.",
+"say": "A pass with dignity. I shall allow you to feel good for ten seconds.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.94
+},
 "1c1c25bee9f03c10": {
 "t": "Adequate. The bar was low and you stepped over it.",
 "say": "Adequate. The bar was low and you stepped over it.",
@@ -554,6 +1765,41 @@
 "say": "A pass. Barely. I will allow it.",
 "d": 3.14,
 "b": 22245,
+"speed": 0.94
+},
+"6c32ccd61b63501c": {
+"t": "Half right. Statistically unremarkable. Emotionally acceptable.",
+"say": "Half right. Statistically unremarkable. Emotionally acceptable.",
+"d": 5.09,
+"b": 35853,
+"speed": 0.94
+},
+"95cb68c58c338dd1": {
+"t": "Five. The coin you flip in your head is doing fine work.",
+"say": "Five. The coin you flip in your head is doing fine work.",
+"d": 3.86,
+"b": 27285,
+"speed": 0.94
+},
+"85b14a0e1eaf2120": {
+"t": "A pass. Narrowly. Like squeezing through a closing door.",
+"say": "A pass. Narrowly. Like squeezing through a closing door.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.94
+},
+"b3f41999c5a6b95f": {
+"t": "Neither a triumph nor a disaster. Just the middle of a long semester.",
+"say": "Neither a triumph nor a disaster. Just the middle of a long semester.",
+"d": 5.64,
+"b": 39717,
+"speed": 0.94
+},
+"2ad7ce591f5a7a1d": {
+"t": "Five out of ten. You have achieved mediocrity. That is harder than it sounds.",
+"say": "Five out of ten. You have achieved mediocrity. That is harder than it sounds.",
+"d": 6.24,
+"b": 43917,
 "speed": 0.94
 },
 "749165707027d6b0": {
@@ -570,6 +1816,41 @@
 "b": 31653,
 "speed": 0.9
 },
+"7cc92d0785f7226b": {
+"t": "A fine attempt. By which I mean, an attempt.",
+"say": "A fine attempt. By which I mean, an attempt.",
+"d": 3.79,
+"b": 26781,
+"speed": 0.9
+},
+"a6463500a2093786": {
+"t": "Consider revision. Or consider a career in something less factual.",
+"say": "Consider revision. Or consider a career in something less factual.",
+"d": 4.56,
+"b": 32157,
+"speed": 0.9
+},
+"b49ba8cebf16e7cc": {
+"t": "That was bold. Bold in the way fireworks are bold. Briefly and noisily.",
+"say": "That was bold. Bold in the way fireworks are bold. Briefly and noisily.",
+"d": 5.71,
+"b": 40221,
+"speed": 0.9
+},
+"a852c6ca0313fb58": {
+"t": "Not your finest hour. Possibly not your finest week.",
+"say": "Not your finest hour. Possibly not your finest week.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.9
+},
+"9a504ac98ed8371d": {
+"t": "Low score, high spirit. I will remember the spirit. The score I will have to file.",
+"say": "Low score, high spirit. I will remember the spirit. The score I will have to file.",
+"d": 6.96,
+"b": 48957,
+"speed": 0.9
+},
 "7e2c43a02f93ce5e": {
 "t": "Class dismissed. Possibly permanently.",
 "say": "Class dismissed. Possibly permanently.",
@@ -582,6 +1863,41 @@
 "say": "I have seen better results from guessing. Actually, you were worse than guessing.",
 "d": 5.62,
 "b": 39549,
+"speed": 0.9
+},
+"5fc6ab2a2b133832": {
+"t": "Zero. This is statistically impressive. You managed to avoid being right even once.",
+"say": "Zero. This is statistically impressive. You managed to avoid being right even once.",
+"d": 6.55,
+"b": 46101,
+"speed": 0.9
+},
+"babf9c70561193c4": {
+"t": "Nothing right at all. I admire the commitment to chaos.",
+"say": "Nothing right at all. I admire the commitment to chaos.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.9
+},
+"c87ad8d1f02a97dd": {
+"t": "A perfect zero. We shall frame it.",
+"say": "A perfect zero. We shall frame it.",
+"d": 2.5,
+"b": 17709,
+"speed": 0.9
+},
+"3dd56cb7605fa8d7": {
+"t": "Zero. I should like to see your notes. For research purposes.",
+"say": "Zero. I should like to see your notes. For research purposes.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.9
+},
+"81e500a2ee3106a6": {
+"t": "I have never seen such dedication to being wrong. It is almost an art.",
+"say": "I have never seen such dedication to being wrong. It is almost an art.",
+"d": 5.76,
+"b": 40557,
 "speed": 0.9
 },
 "d2a11410c51ca994": {
@@ -612,6 +1928,41 @@
 "b": 24597,
 "speed": 0.9
 },
+"d1a8a3eed1e46dba": {
+"t": "Time. The clock has spoken, and it was ruthless.",
+"say": "Time. The clock has spoken, and it was ruthless.",
+"d": 3.94,
+"b": 27789,
+"speed": 0.9
+},
+"f4e693547188c566": {
+"t": "Bell. Pens down. Thumbs up. Dignity optional.",
+"say": "Bell. Pens down. Thumbs up. Dignity optional.",
+"d": 4.42,
+"b": 31149,
+"speed": 0.9
+},
+"99dd59142ab280bc": {
+"t": "That is the end. Your unanswered claims will be marked in mysterious ways.",
+"say": "That is the end. Your unanswered claims will be marked in mysterious ways.",
+"d": 5.78,
+"b": 40725,
+"speed": 0.9
+},
+"d1a45a7b59600217": {
+"t": "Out of time. At least you were consistent. Consistently slow.",
+"say": "Out of time. At least you were consistent. Consistently slow.",
+"d": 4.8,
+"b": 33837,
+"speed": 0.9
+},
+"0adceb8346283213": {
+"t": "The clock won. It always does.",
+"say": "The clock won. It always does.",
+"d": 2.47,
+"b": 17541,
+"speed": 0.9
+},
 "7793e102a4927da8": {
 "t": "A perfect score. I shall deny this happened if asked.",
 "say": "A perfect score. I shall deny this happened if asked.",
@@ -633,6 +1984,34 @@
 "b": 23085,
 "speed": 1.0
 },
+"2493454900fa5283": {
+"t": "A perfect score. Please do not tell the others. They will expect it of me.",
+"say": "A perfect score. Please do not tell the others. They will expect it of me.",
+"d": 4.94,
+"b": 34845,
+"speed": 1.0
+},
+"f6887b5b11f55581": {
+"t": "Ten. You have broken the lecture. I shall need a minute.",
+"say": "Ten. You have broken the lecture. I shall need a minute.",
+"d": 4.3,
+"b": 30309,
+"speed": 1.0
+},
+"132993de7645a2ea": {
+"t": "Immaculate. I am speechless, which is rare, and unwelcome.",
+"say": "Immaculate. I am speechless, which is rare, and unwelcome.",
+"d": 4.54,
+"b": 31989,
+"speed": 1.0
+},
+"74e99b9baeb31e83": {
+"t": "Perfect. Someone in this room has actually read something.",
+"say": "Perfect. Someone in this room has actually read something.",
+"d": 3.6,
+"b": 25437,
+"speed": 1.0
+},
 "c53011a375e20da1": {
 "t": "A challenger. Excellent. I do enjoy a public examination.",
 "say": "A challenger. Excellent. I do enjoy a public examination.",
@@ -646,6 +2025,566 @@
 "d": 4.2,
 "b": 29637,
 "speed": 1.0
+},
+"6c604f0aff34da32": {
+"t": "A rival has thrown down a challenge. How wonderfully medieval.",
+"say": "A rival has thrown down a challenge. How wonderfully medieval.",
+"d": 4.94,
+"b": 34845,
+"speed": 1.0
+},
+"bdad432aaf6bf508": {
+"t": "Someone thinks they are cleverer than you. Let us test that.",
+"say": "Someone thinks they are cleverer than you. Let us test that.",
+"d": 4.06,
+"b": 28629,
+"speed": 1.0
+},
+"dfbf4e6e4f1640e0": {
+"t": "A duel. Pistols at dawn. Or claims at noon. Your choice. It is claims.",
+"say": "A duel. Pistols at dawn. Or claims at noon. Your choice. It is claims.",
+"d": 6.29,
+"b": 44253,
+"speed": 1.0
+},
+"425b2a64e85061f6": {
+"t": "A friend has set the standard. Do try to humiliate them gently.",
+"say": "A friend has set the standard. Do try to humiliate them gently.",
+"d": 4.92,
+"b": 34677,
+"speed": 1.0
+},
+"0ac496b563eaf7d9": {
+"t": "Challenge accepted. Do not disappoint the person who challenged you. Or me.",
+"say": "Challenge accepted. Do not disappoint the person who challenged you. Or me.",
+"d": 5.04,
+"b": 35517,
+"speed": 1.0
+},
+"a187bc5efa73ed48": {
+"t": "Mwadzuka bwanji? That is Chichewa for good morning. I have been practising. Please be kind.",
+"say": "Mwadzuka bwanji? That is Chichewa for good morning. I have been practising. Please be kind.",
+"d": 7.01,
+"b": 49293,
+"speed": 0.94
+},
+"3642fd3c2a2f6348": {
+"t": "Muli bwanji? I believe that means how are you. My accent is apparently a crime in two languages.",
+"say": "Muli bwanji? I believe that means how are you. My accent is apparently a crime in two languages.",
+"d": 6.98,
+"b": 49125,
+"speed": 0.94
+},
+"c8fda6ba51d9566e": {
+"t": "I have learned a little Chichewa. Zikomo. Thank you. I will now stop before I embarrass us both.",
+"say": "I have learned a little Chichewa. Zikomo. Thank you. I will now stop before I embarrass us both.",
+"d": 7.56,
+"b": 53157,
+"speed": 0.94
+},
+"ff6ae2377b6cad8f": {
+"t": "Eya, yes, welcome. See? I am practically local.",
+"say": "Eya, yes, welcome. See? I am practically local.",
+"d": 4.34,
+"b": 30645,
+"speed": 0.94
+},
+"174bf0b50cb6dfe5": {
+"t": "Chabwino. Good. I have been practising that word all week, so do enjoy it.",
+"say": "Chabwino. Good. I have been practising that word all week, so do enjoy it.",
+"d": 6.0,
+"b": 42237,
+"speed": 0.94
+},
+"59479333311d01db": {
+"t": "Mwadzuka bwanji. I said that very confidently. Confidence is mostly what I have.",
+"say": "Mwadzuka bwanji. I said that very confidently. Confidence is mostly what I have.",
+"d": 6.53,
+"b": 45933,
+"speed": 0.94
+},
+"65b2eaab85256e79": {
+"t": "Back again? Splendid. Attendance has never been higher, and neither has my suspicion.",
+"say": "Back again? Splendid. Attendance has never been higher, and neither has my suspicion.",
+"d": 6.48,
+"b": 45597,
+"speed": 0.94
+},
+"8e59a9232aeae7b1": {
+"t": "A second lecture. Either you love learning, or you are avoiding something.",
+"say": "A second lecture. Either you love learning, or you are avoiding something.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.94
+},
+"921bf09c367b90fa": {
+"t": "Lecture two. The first one must have gone well. Or terribly. Sit.",
+"say": "Lecture two. The first one must have gone well. Or terribly. Sit.",
+"d": 4.97,
+"b": 35013,
+"speed": 0.94
+},
+"fde84d473186cee9": {
+"t": "More? You are keen. Keenness is only dangerous when it becomes a personality.",
+"say": "More? You are keen. Keenness is only dangerous when it becomes a personality.",
+"d": 5.66,
+"b": 39885,
+"speed": 0.94
+},
+"f13294b07ff69f64": {
+"t": "The second lecture of the day. Your timetable is looking suspiciously healthy.",
+"say": "The second lecture of the day. Your timetable is looking suspiciously healthy.",
+"d": 5.64,
+"b": 39717,
+"speed": 0.94
+},
+"6b69ee4f523a9c57": {
+"t": "Ah, an overachiever. We shall see how long that lasts.",
+"say": "Ah, an overachiever. We shall see how long that lasts.",
+"d": 3.62,
+"b": 25605,
+"speed": 0.94
+},
+"11b50d28ad9330b8": {
+"t": "Round two. I have changed nothing. You may change everything.",
+"say": "Round two. I have changed nothing. You may change everything.",
+"d": 4.46,
+"b": 31485,
+"speed": 0.94
+},
+"d8985ff3598c24e1": {
+"t": "You returned. The professor is flattered and slightly alarmed.",
+"say": "You returned. The professor is flattered and slightly alarmed.",
+"d": 3.84,
+"b": 27117,
+"speed": 0.94
+},
+"cdd9cd2116550295": {
+"t": "A third lecture. At this point you are not a student, you are a fixture.",
+"say": "A third lecture. At this point you are not a student, you are a fixture.",
+"d": 5.04,
+"b": 35517,
+"speed": 0.94
+},
+"a0ff96c007d78c26": {
+"t": "Again? The library staff would be jealous of your commitment.",
+"say": "Again? The library staff would be jealous of your commitment.",
+"d": 3.79,
+"b": 26781,
+"speed": 0.94
+},
+"0e305bc17d2db573": {
+"t": "You are still here. The cleaners will start charging you rent.",
+"say": "You are still here. The cleaners will start charging you rent.",
+"d": 4.2,
+"b": 29637,
+"speed": 0.94
+},
+"6c9b930389034c27": {
+"t": "Lecture after lecture. Have you eaten? Tell me you have eaten.",
+"say": "Lecture after lecture. Have you eaten? Tell me you have eaten.",
+"d": 4.54,
+"b": 31989,
+"speed": 0.94
+},
+"446ee7c8d0f3959e": {
+"t": "At this rate I shall have to give you a degree. Or a chair. Possibly both.",
+"say": "At this rate I shall have to give you a degree. Or a chair. Possibly both.",
+"d": 5.09,
+"b": 35853,
+"speed": 0.94
+},
+"61b03212a35b32e6": {
+"t": "Remarkable stamina. Not accuracy, necessarily. But stamina.",
+"say": "Remarkable stamina. Not accuracy, necessarily. But stamina.",
+"d": 4.85,
+"b": 34173,
+"speed": 0.94
+},
+"a9c2bdc39a3a10a9": {
+"t": "Another one. I shall put the kettle on. For me. Not for you.",
+"say": "Another one. I shall put the kettle on. For me. Not for you.",
+"d": 4.42,
+"b": 31149,
+"speed": 0.94
+},
+"e59a3ba14f283a83": {
+"t": "I admire the determination. I question the timetable.",
+"say": "I admire the determination. I question the timetable.",
+"d": 4.85,
+"b": 34173,
+"speed": 0.94
+},
+"0bd44746fa9ca55c": {
+"t": "Eya. Yes. I have been practising that all week.",
+"say": "Eya. Yes. I have been practising that all week.",
+"d": 3.19,
+"b": 22581,
+"speed": 0.94
+},
+"a793f51c451a9360": {
+"t": "Chabwino. Good. I said it with enormous confidence.",
+"say": "Chabwino. Good. I said it with enormous confidence.",
+"d": 3.84,
+"b": 27117,
+"speed": 0.94
+},
+"3a22ce70e61bd34c": {
+"t": "Zikomo. Thank you for finally getting one right. I mean that in two languages.",
+"say": "Zikomo. Thank you for finally getting one right. I mean that in two languages.",
+"d": 5.57,
+"b": 39213,
+"speed": 0.94
+},
+"cba6b445bbd3f689": {
+"t": "Eya, eya. Correct. My Chichewa and your answer are both improving.",
+"say": "Eya, eya. Correct. My Chichewa and your answer are both improving.",
+"d": 5.3,
+"b": 37365,
+"speed": 0.94
+},
+"4d2043b8201aef54": {
+"t": "Chabwino kwambiri. Very good. I looked it up. Do not ask where.",
+"say": "Chabwino kwambiri. Very good. I looked it up. Do not ask where.",
+"d": 5.5,
+"b": 38709,
+"speed": 0.94
+},
+"639c3dec61029dfc": {
+"t": "Correct. A future consultant. Please wait until you are qualified before introducing yourself as one.",
+"say": "Correct. A future consultant. Please wait until you are qualified before introducing yourself as one.",
+"d": 6.98,
+"b": 49125,
+"speed": 0.94
+},
+"68dd9e633a349609": {
+"t": "Right. Your anatomy knowledge is improving. Your bedside manner, we shall see.",
+"say": "Right. Your anatomy knowledge is improving. Your bedside manner, we shall see.",
+"d": 5.33,
+"b": 37533,
+"speed": 0.94
+},
+"e72794e5553112ff": {
+"t": "Yes. The body has been understood. Briefly.",
+"say": "Yes. The body has been understood. Briefly.",
+"d": 3.67,
+"b": 25941,
+"speed": 0.94
+},
+"4f34c74925a4fda1": {
+"t": "Correct. The textbook is proud. The professor is suspicious.",
+"say": "Correct. The textbook is proud. The professor is suspicious.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.94
+},
+"c7e4a8f15869ba87": {
+"t": "Right. Please do not now diagnose everyone in the room.",
+"say": "Right. Please do not now diagnose everyone in the room.",
+"d": 3.67,
+"b": 25941,
+"speed": 0.94
+},
+"4b58b0c4abc5c4f8": {
+"t": "Correct. You may keep the stethoscope. Do not touch the patients.",
+"say": "Correct. You may keep the stethoscope. Do not touch the patients.",
+"d": 4.46,
+"b": 31485,
+"speed": 0.94
+},
+"390fe279ddf4e677": {
+"t": "Right. I would give you a white coat, but you would wear it to supper.",
+"say": "Right. I would give you a white coat, but you would wear it to supper.",
+"d": 4.34,
+"b": 30645,
+"speed": 0.94
+},
+"ae718000710ff252": {
+"t": "Correct. If this keeps up, I shall allow you to introduce yourself as Doctor. For five minutes.",
+"say": "Correct. If this keeps up, I shall allow you to introduce yourself as Doctor. For five minutes.",
+"d": 7.01,
+"b": 49293,
+"speed": 0.94
+},
+"a56a4b60fa44fafe": {
+"t": "Ayi. No. I am told that is one of the more useful words.",
+"say": "Ayi. No. I am told that is one of the more useful words.",
+"d": 3.94,
+"b": 27789,
+"speed": 0.94
+},
+"ab5d530f81db2d5b": {
+"t": "Ayi, ayi. That was wrong. I have said it twice in case it was missed.",
+"say": "Ayi, ayi. That was wrong. I have said it twice in case it was missed.",
+"d": 5.42,
+"b": 38205,
+"speed": 0.94
+},
+"bdeac3576318e6fb": {
+"t": "Pepani. Sorry. I say it on behalf of the answer.",
+"say": "Pepani. Sorry. I say it on behalf of the answer.",
+"d": 3.43,
+"b": 24261,
+"speed": 0.94
+},
+"77b2ffe16d8b0781": {
+"t": "Ayi. That is Chichewa for no. I expect you will hear it again.",
+"say": "Ayi. That is Chichewa for no. I expect you will hear it again.",
+"d": 4.92,
+"b": 34677,
+"speed": 0.94
+},
+"7a499ba85a114824": {
+"t": "Ayi. Short word. Long lesson.",
+"say": "Ayi. Short word. Long lesson.",
+"d": 3.02,
+"b": 21405,
+"speed": 0.94
+},
+"3d23b364d1e3ea0c": {
+"t": "Pepani. I am sorry. Not for the correction. For the result.",
+"say": "Pepani. I am sorry. Not for the correction. For the result.",
+"d": 5.23,
+"b": 36861,
+"speed": 0.94
+},
+"37f62d13ef646f51": {
+"t": "Wrong. A future doctor, I see. Have you considered diagnosing your own mistake first?",
+"say": "Wrong. A future doctor, I see. Have you considered diagnosing your own mistake first?",
+"d": 6.12,
+"b": 43077,
+"speed": 0.94
+},
+"1c2816621f9a406a": {
+"t": "Incorrect. You will be fascinating in the anatomy lab. For all the wrong reasons.",
+"say": "Incorrect. You will be fascinating in the anatomy lab. For all the wrong reasons.",
+"d": 5.71,
+"b": 40221,
+"speed": 0.94
+},
+"bb3a97601b05bff8": {
+"t": "Wrong. That is not how the body works. Please do not practise on relatives.",
+"say": "Wrong. That is not how the body works. Please do not practise on relatives.",
+"d": 5.4,
+"b": 38037,
+"speed": 0.94
+},
+"992521b4da08bbf6": {
+"t": "No. If this were a clinic, the patient would be seeking a second opinion.",
+"say": "No. If this were a clinic, the patient would be seeking a second opinion.",
+"d": 5.5,
+"b": 38709,
+"speed": 0.94
+},
+"3fa592cf4ec62949": {
+"t": "Wrong. The heart sinks. Yours, mostly.",
+"say": "Wrong. The heart sinks. Yours, mostly.",
+"d": 3.46,
+"b": 24429,
+"speed": 0.94
+},
+"f34b65e24bcee000": {
+"t": "Wrong. The premed confidence is strong. The premed accuracy, delayed.",
+"say": "Wrong. The premed confidence is strong. The premed accuracy, delayed.",
+"d": 5.26,
+"b": 37029,
+"speed": 0.94
+},
+"905fcf6781eceb8b": {
+"t": "No. Put the stethoscope down. Slowly. Step away from the human body.",
+"say": "No. Put the stethoscope down. Slowly. Step away from the human body.",
+"d": 5.06,
+"b": 35685,
+"speed": 0.94
+},
+"c512d06437320f54": {
+"t": "Incorrect. Memorising the textbook is not the same as understanding it.",
+"say": "Incorrect. Memorising the textbook is not the same as understanding it.",
+"d": 4.73,
+"b": 33333,
+"speed": 0.94
+},
+"664c5c5651f97712": {
+"t": "Wrong. I suspect you watched one medical documentary and stopped listening.",
+"say": "Wrong. I suspect you watched one medical documentary and stopped listening.",
+"d": 4.82,
+"b": 34005,
+"speed": 0.94
+},
+"5690dcc8290d81ca": {
+"t": "Incorrect. Your pulse is racing. Possibly from the shame.",
+"say": "Incorrect. Your pulse is racing. Possibly from the shame.",
+"d": 4.8,
+"b": 33837,
+"speed": 0.94
+},
+"9367fa7a2428d106": {
+"t": "No. Even the skeleton in the corner knows better. And he has no brain.",
+"say": "No. Even the skeleton in the corner knows better. And he has no brain.",
+"d": 5.18,
+"b": 36525,
+"speed": 0.94
+},
+"be71f7172f0422e3": {
+"t": "Wrong. Do not worry. Medicine is mostly confidence. Mostly.",
+"say": "Wrong. Do not worry. Medicine is mostly confidence. Mostly.",
+"d": 5.64,
+"b": 39717,
+"speed": 0.94
+},
+"49041ebd7548cded": {
+"t": "Wrong. A good doctor admits mistakes. Please practise that on me, now.",
+"say": "Wrong. A good doctor admits mistakes. Please practise that on me, now.",
+"d": 5.86,
+"b": 41229,
+"speed": 0.94
+},
+"2f4674a67534c192": {
+"t": "Wrong. That claim has just been admitted for observation.",
+"say": "Wrong. That claim has just been admitted for observation.",
+"d": 3.82,
+"b": 26949,
+"speed": 0.94
+},
+"5aa289b9bed480c7": {
+"t": "Zikomo kwambiri. Thank you very much for attending. That was my Chichewa. Please clap.",
+"say": "Zikomo kwambiri. Thank you very much for attending. That was my Chichewa. Please clap.",
+"d": 7.01,
+"b": 49293,
+"speed": 0.94
+},
+"60824fcbe00a61ef": {
+"t": "Mwatopa. You must be tired. I certainly am. Mostly from your answers.",
+"say": "Mwatopa. You must be tired. I certainly am. Mostly from your answers.",
+"d": 5.71,
+"b": 40221,
+"speed": 0.94
+},
+"c41ae20b3ef2a991": {
+"t": "Zikomo. Go well. And revise.",
+"say": "Zikomo. Go well. And revise.",
+"d": 3.24,
+"b": 22917,
+"speed": 0.94
+},
+"0e9ae17d4e6373eb": {
+"t": "Pepani if I was harsh. I was not. But pepani anyway.",
+"say": "Pepani if I was harsh. I was not. But pepani anyway.",
+"d": 4.87,
+"b": 34341,
+"speed": 0.94
+},
+"1c4a9342c893c1ae": {
+"t": "I once taught a pigeon to swipe. It scored higher than the last class.",
+"say": "I once taught a pigeon to swipe. It scored higher than the last class.",
+"d": 5.16,
+"b": 36357,
+"speed": 0.94
+},
+"76714e17e563c455": {
+"t": "Fun fact. I am entirely made up. Please do not tell the examiners.",
+"say": "Fun fact. I am entirely made up. Please do not tell the examiners.",
+"d": 5.3,
+"b": 37365,
+"speed": 0.94
+},
+"2a33ef3a1953eb7a": {
+"t": "There is a rumour that I never sleep. It is true. I mark essays.",
+"say": "There is a rumour that I never sleep. It is true. I mark essays.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.94
+},
+"77b639f38a63cebf": {
+"t": "If anyone asks, I was always on time. The clock disagrees.",
+"say": "If anyone asks, I was always on time. The clock disagrees.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.94
+},
+"61724fbaa3dac6d8": {
+"t": "I would like to thank my mother, my cat, and the person who invented tea.",
+"say": "I would like to thank my mother, my cat, and the person who invented tea.",
+"d": 5.16,
+"b": 36357,
+"speed": 0.94
+},
+"318fde11e854eb8d": {
+"t": "I have a theory about lecture theatres. Every pillar blocks exactly one student.",
+"say": "I have a theory about lecture theatres. Every pillar blocks exactly one student.",
+"d": 5.98,
+"b": 42069,
+"speed": 0.94
+},
+"08d4b58bd5567ae9": {
+"t": "Somewhere, a student is saying they will start revising tomorrow. They have said this for years.",
+"say": "Somewhere, a student is saying they will start revising tomorrow. They have said this for years.",
+"d": 6.17,
+"b": 43413,
+"speed": 0.94
+},
+"5519140285907292": {
+"t": "Note to self: the projector is not broken. I simply never learned how it works.",
+"say": "Note to self: the projector is not broken. I simply never learned how it works.",
+"d": 5.88,
+"b": 41397,
+"speed": 0.94
+},
+"d45e763ac6e6232a": {
+"t": "Please remember that no group assignment has ever been completed fairly in human history.",
+"say": "Please remember that no group assignment has ever been completed fairly in human history.",
+"d": 5.69,
+"b": 40053,
+"speed": 0.94
+},
+"e57af63a370a909e": {
+"t": "My other hobbies include sighing and looking out of windows.",
+"say": "My other hobbies include sighing and looking out of windows.",
+"d": 3.74,
+"b": 26445,
+"speed": 0.94
+},
+"1b04cdbe72cf834c": {
+"t": "The lecturer is always five minutes away. Today I am pleased to be the exception.",
+"say": "The lecturer is always five minutes away. Today I am pleased to be the exception.",
+"d": 6.07,
+"b": 42741,
+"speed": 0.94
+},
+"1688a7a809708370": {
+"t": "The timetable is a work of speculative fiction. I am merely a character.",
+"say": "The timetable is a work of speculative fiction. I am merely a character.",
+"d": 5.62,
+"b": 39549,
+"speed": 0.94
+},
+"0469af00e0638a8e": {
+"t": "Rumour travels faster than university email. I suspect it is also the better writer.",
+"say": "Rumour travels faster than university email. I suspect it is also the better writer.",
+"d": 6.48,
+"b": 45597,
+"speed": 0.94
+},
+"ddbf13e710ac2b23": {
+"t": "An academic walks into a library. And stays there for six hours. That is the joke.",
+"say": "An academic walks into a library. And stays there for six hours. That is the joke.",
+"d": 6.84,
+"b": 48117,
+"speed": 0.94
+},
+"392a95d92feaa017": {
+"t": "I would walk out in protest, but I have nowhere else to be.",
+"say": "I would walk out in protest, but I have nowhere else to be.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.94
+},
+"06fa4496617500e0": {
+"t": "A reminder that the front row is not contagious.",
+"say": "A reminder that the front row is not contagious.",
+"d": 3.36,
+"b": 23757,
+"speed": 0.94
 },
 "dbbac2b8a2cf824e": {
 "t": "Voice restored. Do try to keep up.",

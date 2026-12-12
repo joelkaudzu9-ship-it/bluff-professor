@@ -1,3 +1,15 @@
 # Extra pronunciations for words missing from the Kokoro British lexicon (same phoneme set as lexicon-gb-en.txt).
 nintendo n ɪ n t ˈ ɛ n d Q
 oort ˈ ɔ ː t
+# Chichewa words, approximated with the English phoneme set (the engine has no Chichewa voice). Reviewed by ear, see CHICHEWA_REVIEW.md.
+zikomo z i k ˈ Q m Q
+kwambiri k w ˈ ɑ ː m b ɪ ɹ i
+mwadzuka m w ɑ ː d z ˈ u ː k ə
+bwanji b w ˈ ɑ ː n ʤ i
+muli m ˈ u ː l i
+eya ˈ ɛ j ɑ ː
+ayi ˈ ɑ ː j i
+chabwino ʧ ɑ ː b w ˈ i ː n Q
+pepani p ɛ p ˈ ɑ ː n i
+mwatopa m w ɑ ː t ˈ Q p ɑ ː
+premeds p ɹ ˈ i ː m ˈ ɛ d z

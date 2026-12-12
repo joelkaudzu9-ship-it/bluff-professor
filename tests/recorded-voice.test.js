@@ -30,7 +30,7 @@ test('every line the professor can speak has a recorded clip on disk', () => {
 
 test('clips are small and sane', () => {
   const total = Object.values(manifest.clips).reduce((n, c) => n + c.b, 0);
-  assert.ok(total < 8e6, 'voice folder should stay under 8 MB, got ' + total);
+  assert.ok(total < 16e6, 'voice folder should stay under 16 MB, got ' + total);
   for (const c of Object.values(manifest.clips)) assert.ok(c.d > .5 && c.d < 30, c.t + ' duration ' + c.d);
 });
 
@@ -67,4 +67,17 @@ test('link previews, challenge links and streaks are wired', () => {
   assert.match(html, /function parseRival/);
   assert.match(html, /\^\[01x\]\{10\}\$/, 'rival grid is validated');
   assert.match(html, /const Streak = /);
+});
+
+test('several lectures a day, and a bigger humour library', () => {
+  assert.match(html, /function extraSet\(course\)/);
+  assert.match(html, /const COURSES = /);
+  assert.match(html, /bp_seen_v1/, 'tracks heard claims so extra lectures prefer fresh ones');
+  assert.match(html, /Another lecture/);
+  const { lines } = JSON.parse(execFileSync('node', [path.join(root, 'tools', 'extract_lines.cjs')], { encoding: 'utf8' }));
+  const total = Object.values(lines).flat().length;
+  assert.ok(total >= 350, 'humour library has grown: ' + total);
+  for (const k of ['lecture2', 'lecture3', 'wrongBody', 'rightBody', 'rare', 'helloNy', 'rightNy', 'wrongNy', 'endNy']) assert.ok(lines[k] && lines[k].length >= 4, k);
+  const all = Object.values(lines).flat(); assert.equal(new Set(all).size, all.length, 'no duplicate lines');
+  assert.doesNotMatch(html, /line = line \+ ' ' \+ pick\(/, 'reaction lines are never glued together, so every spoken line has a recording');
 });

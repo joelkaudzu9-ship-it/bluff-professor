@@ -147,6 +147,10 @@ button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
 #enter h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.5rem;color:#f2e2bd;text-shadow:0 2px 10px #000}
 #enter button{font:inherit;font-size:1.1rem;letter-spacing:.05em;padding:14px 30px;border:0;border-radius:999px;color:#251c13;background:linear-gradient(180deg,#f0d9a0,#c69c58);box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer;animation:chipPulse 1.6s ease-in-out infinite}
 #enter small{color:#d9c79e;opacity:.85;font-size:.8rem;min-height:1.1em}
+.courses{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.coursesL{width:100%;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#bba47b}
+.chip{font:inherit;font-size:.82rem;padding:7px 13px;border-radius:999px;border:1px solid rgba(216,179,107,.45);background:rgba(0,0,0,.28);color:#ead8ad;cursor:pointer}
+.chip:active{transform:scale(.95)}
 .tapchip{display:inline-block;margin:8px auto 0;padding:6px 14px;border-radius:999px;font-size:.8rem;letter-spacing:.04em;color:#251c13;background:linear-gradient(180deg,#ead19a,#c69c58);animation:chipPulse 1.6s ease-in-out infinite;cursor:pointer}
 @keyframes chipPulse{50%{transform:scale(1.05);box-shadow:0 0 18px rgba(216,179,107,.5)}}
 @media(max-width:380px){#voice,#cog{width:34px;height:34px}}
@@ -550,7 +554,8 @@ const Clips = (() => {
     if (decoded.size > 40) decoded.delete(decoded.keys().next().value);
     return p;
   }
-  return { load, get, warm, info, get lastError() { return lastErr; }, progress: () => (wanted ? doneCount / wanted : 0), get wanted() { return wanted; }, has: t => !!info(t), url,
+  const isCached = t => raw.has(clipHash(t));
+  return { load, get, warm, isCached, info, get lastError() { return lastErr; }, progress: () => (wanted ? doneCount / wanted : 0), get wanted() { return wanted; }, has: t => !!info(t), url,
     get ready() { return !!manifest; }, get failed() { return failed; }, get count() { return manifest ? Object.keys(manifest.clips).length : 0; }, get voice() { return manifest ? manifest.voice : ''; } };
 })();
 
@@ -605,7 +610,10 @@ const Voice = (() => {
   let warming = false;
   async function warmAll() {
     if (warming || saveData()) return; warming = true; await Clips.load(); if (!Clips.ready) return;
-    [...Lines.all(), ...Object.values(FIXED_LINES)].forEach(t => Clips.warm(t));
+    const c = navigator.connection, cellular = !!(c && (c.type === 'cellular' || /(^|-)3g$/.test(c.effectiveType || '')));
+    const groups = Lines.groups(), order = [];
+    for (let r = 0; r < 40; r++) groups.forEach(g => { if (g[r]) order.push(g[r]); });   // one line from every group first, then a second, and so on
+    [...Object.values(FIXED_LINES), ...order].slice(0, cellular ? 70 : 9999).forEach(t => Clips.warm(t));
   }
   Clips.load().then(m => { if (m) warmAll(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
@@ -648,42 +656,58 @@ if (VoiceProviders.selected !== 'custom') VoiceProviders.select('auto');
    ========================================================= */
 const Lines = (() => {
   const B = {
-    hello: ["Ah. A new student. Do try to keep up.", "Welcome. Please leave your confidence at the door.", "Sit. Listen. Be wrong, quietly.", "Good. You are on time, which already puts you ahead of most of the class.", "Come in, come in. Today's lecture is on everything you think you know."],
-    helloNight: ["It is the middle of the night. Shouldn't you be revising?", "Awake at this hour? Either dedication or deadlines. Possibly both.", "The library is closed, so you came to me. I am flattered."],
-    helloMorning: ["Good morning. I have had no coffee, so be gentle. Or don't.", "An early riser. Rare. Suspicious. Welcome.", "Morning lecture. Everyone is half asleep, including me."],
-    first: ["Class is in session. Try not to embarrass yourself.", "First claim. Warm up that brain.", "Let us begin. Pens ready. Or thumbs, in your case."],
-    ask: ["Well? Legit or nonsense?", "Think carefully. Or don't. Entertainment either way.", "Real, or rubbish?", "Commit to an answer, please.", "Do take your time. I bill by the hour.", "Mark my words, this one will be in the exam.", "Your classmates would probably guess. Be better than them.", "Truth or tall tale?", "Even the library cat knows this one.", "Go on. Swipe. I can smell the doubt."],
-    half: ["Halfway. Your attendance record is already better than usual.", "Five down. Try to stay awake.", "Halfway through. My patience is not."],
-    last: ["Final claim. Make it count.", "Last one. Do not choke now.", "One more and I can finally go for tea."],
-    right: ["Correct. I am as shocked as you are.", "Right. Do not let it go to your head.", "Yes. Even a broken clock, as they say.", "Correct. Suspiciously so.", "Adequate. Barely.", "Right. Someone has been reading.", "Correct. Write that down, it will not happen often.", "Yes. Your mother would be proud. Mildly.", "Right again. Please stop making me look generous.", "Correct. See me after class for a sticker."],
-    rightFast: ["That was quick. Suspiciously quick.", "Instant answer, and correct. Did you peek at my notes?", "Fast and right. I am watching you."],
-    rightSlow: ["You took your time. But yes, correct.", "Correct, eventually. Slow and steady, I suppose.", "The wheels turned. Slowly. But they turned."],
-    rightComeback: ["A recovery. How noble.", "Correct. Redemption looks good on you.", "Right. The comeback begins."],
-    wrong: ["Wrong. Please return your imaginary degree.", "Incorrect. Bold, though.", "No. I will pretend I did not see that.", "Wrong. Confidence is not a credential.", "Tragic. Fascinating, but tragic.", "Wrong. I will note it on your permanent record.", "Doctor, heal thyself. That was wrong.", "No. Even first years know better. Some of them.", "Wrong. This is why we have group assignments.", "Incorrect. Do not worry, nobody is watching. Except me."],
-    wrongFast: ["You did not even read it, did you?", "Wrong. Speed is not a substitute for thinking.", "That was fast. And wrong. Impressive, in its own way."],
-    wrongRun: ["Three wrong in a row. A pattern is emerging.", "Is this a protest? Because it is working.", "Wrong again. Consistency is a virtue, I suppose."],
-    wrongBreak: ["And there goes the streak. Sad.", "Wrong. All that momentum, gone.", "The streak is dead. A moment of silence."],
-    streak3: ["Three in a row? Who taught you?"], streak5: ["Five. I am beginning to feel threatened."], streak8: ["Eight. You are either brilliant or cheating."],
-    end10: ["Perfect score. I demand to see your notes.", "Flawless. I will be filing a complaint against your brain."],
-    end9: ["Remarkable. You may sit near the front.", "Nine. I would say ten but I have my pride."],
-    end7: ["Respectable. Your mother would be mildly proud.", "Seven or eight. Solid. Unremarkable. Solid."],
-    end5: ["Adequate. The bar was low and you stepped over it.", "A pass. Barely. I will allow it."],
-    end3: ["A bold performance. Wrong, but bold.", "You tried. Nobody can take that from you. I will try."],
-    end0: ["Class dismissed. Possibly permanently.", "I have seen better results from guessing. Actually, you were worse than guessing."],
-    timeout: ["Time. I would say you ran out of it, but I suspect you misplaced it.", "The bell has rung. Your answers remain under investigation.", "A minute has passed. Your academic prospects have not.", "Time is up. At least one of us has been productive."],
-    perfect: ["A perfect score. I shall deny this happened if asked.", "Ten out of ten. You may borrow my good pen. Supervised.", "Magnificent. I dislike how much I enjoyed that."],
-    duel: ["A challenger. Excellent. I do enjoy a public examination.", "Bring me your finest rival. I have sharpened my red pen."]
+    hello: ["Ah. A new student. Do try to keep up.", "Welcome. Please leave your confidence at the door.", "Sit. Listen. Be wrong, quietly.", "Good. You are on time, which already puts you ahead of most of the class.", "Come in, come in. Today's lecture is on everything you think you know.", "Welcome back to the only lecture where the professor is also the entertainment.", "Sit anywhere you like. The front row is vacant, as always.", "Good. A student. I was beginning to lecture the furniture.", "Phones away, please. Except to swipe. That is permitted.", "I have prepared extensively. Naturally, this means nothing. Begin.", "Attendance is optional. Embarrassment is compulsory.", "Today I shall be teaching you things. You shall be pretending you knew them.", "Ah, you came. The class representative said nobody would.", "The register is signed. I signed it for you. Do not thank me.", "Please do not take notes. You will only misquote me later.", "Let us begin before the group chat finds out we started.", "The examination is closer than you think. The syllabus is further than you hope.", "Today's topic: things you will confidently get wrong.", "Take a seat. I have been waiting since the timetable was published."],
+    helloNight: ["It is the middle of the night. Shouldn't you be revising?", "Awake at this hour? Either dedication or deadlines. Possibly both.", "The library is closed, so you came to me. I am flattered.", "It is very late. Even the pigeons have submitted their assignments.", "A midnight lecture. Truly the hour of bad decisions and good revision.", "You are studying at this hour. Or avoiding studying. The two feel identical.", "The coffee is cold, the deadline is warm. Sit down.", "Night owl, is it? Then you will understand why I look like this."],
+    helloMorning: ["Good morning. I have had no coffee, so be gentle. Or don't.", "An early riser. Rare. Suspicious. Welcome.", "Morning lecture. Everyone is half asleep, including me.", "Good morning. The early bird gets the worm. The late student gets the supplementary exam.", "An early lecture. Half of you are present. The other half have sent their regards.", "Morning. I do hope you ate something. Your brain cells are clearly rationing.", "Good morning. The register is open. Do not sign for your friends. I will know. Probably.", "Up already? Remarkable. Last term your alarm clock resigned.", "A cheerful good morning. I am told that is what people say when they have slept."],
+    first: ["Class is in session. Try not to embarrass yourself.", "First claim. Warm up that brain.", "Let us begin. Pens ready. Or thumbs, in your case.", "First claim. Do not worry. They get harder. That is the encouragement.", "We begin. Take a breath. Do not think about the examination. Think about me.", "Right. Claim one. Your future begins now. Or at least your next swipe.", "Here we go. Remember: confidence is free, correctness is extra."],
+    ask: ["Well? Legit or nonsense?", "Think carefully. Or don't. Entertainment either way.", "Real, or rubbish?", "Commit to an answer, please.", "Do take your time. I bill by the hour.", "Mark my words, this one will be in the exam.", "Your classmates would probably guess. Be better than them.", "Truth or tall tale?", "Even the library cat knows this one.", "Go on. Swipe. I can smell the doubt.", "Legit, or nonsense? The class representative says nonsense. The class representative is often wrong.", "Decide. The group chat has already formed three conflicting opinions.", "If you are waiting for a classmate to whisper the answer, I have bad news.", "This one is real, or it is not. That is the whole syllabus.", "Do not look at the person next to you. They are guessing too.", "I shall not repeat the question. That is a lie. I will repeat it forever.", "Think of this as a very small exam with very large opinions.", "A true scholar considers the evidence. A student swipes. Do both.", "Premeds, this is not a diagnosis. Real, or not real?", "Choose wisely. The professor is taking notes. They are not flattering.", "No hints. I have a reputation. It is mostly sarcasm, but still.", "Is it fact, or is it something your cousin told you?", "I can hear the cogs turning. They sound rusty.", "Anyone can be confident. Be correct instead.", "Do not overthink it. Overthinking has ended many promising careers.", "This is not a trick. Well. It is a small trick.", "Remember: wrong answers build character. You will be very well built by the end.", "Whichever you choose, do so with the dignity of someone who read the notes.", "I have seen that face before. Usually just before a wrong answer.", "Your decision, please. The class is waiting, and so is my tea.", "Take a moment. Consult your instincts. Then ignore them, if they have failed you before.", "Rumour travels faster than university email. This claim, however, is checked.", "Quickly now. The timetable waits for no one. Except the timetable. It waits for everyone.", "Everyone is staring at their phone. Today, that is permitted."],
+    half: ["Halfway. Your attendance record is already better than usual.", "Five down. Try to stay awake.", "Halfway through. My patience is not.", "Halfway. This is the point in every lecture where someone checks the time.", "Five claims down. The group assignment is looking more attractive already.", "Halfway. Some of you have learned something. The others have learned to hide it.", "Midpoint. The attendance sheet is stable. The intelligence sheet is pending.", "Half done. This is where the keen students speed up and the rest speed away."],
+    last: ["Final claim. Make it count.", "Last one. Do not choke now.", "One more and I can finally go for tea.", "Final claim. Think of the examination hall. Then think of something less frightening.", "Last one. Finish like a scholar, or at least like a survivor.", "One more claim. Then you may return to pretending you studied.", "The final claim. Do not let the ending ruin an otherwise adequate performance.", "Last question. The dignity you save is your own."],
+    right: ["Correct. I am as shocked as you are.", "Right. Do not let it go to your head.", "Yes. Even a broken clock, as they say.", "Correct. Suspiciously so.", "Adequate. Barely.", "Right. Someone has been reading.", "Correct. Write that down, it will not happen often.", "Yes. Your mother would be proud. Mildly.", "Right again. Please stop making me look generous.", "Correct. See me after class for a sticker.", "Correct. I shall inform your family. Gently.", "Right. The class representative will be furious.", "Yes. See me about a scholarship. Actually, do not see me. I have none.", "Correct. Do not pretend you were not guessing.", "Right. I would clap, but my hands are busy holding back tears.", "Correct. At this pace, you may graduate in our lifetime.", "Yes. A flicker of intelligence. Please do not startle it.", "Correct. You have just outperformed an entire group assignment.", "Right. Your confidence is justified. For now.", "Correct. Somewhere, a lecturer weeps with pride.", "Yes. You are either well read or fortunate. I prefer to assume both.", "Right. Even the back row noticed.", "Correct. I am mildly impressed, and I am very difficult to impress.", "Right. If this continues, I shall have to learn your name.", "Yes. That was the answer. How very inconvenient for my pessimism.", "Correct. Brilliant. Please remain calm.", "Right. The library cat has been informed.", "Correct. Your notes must be better than mine. They are not, but they are better than average.", "Right. I must adjust my expectations. Slightly. Temporarily.", "Excellent. A passing grade, and a passing moment of glory."],
+    rightFast: ["That was quick. Suspiciously quick.", "Instant answer, and correct. Did you peek at my notes?", "Fast and right. I am watching you.", "Quick. Either you knew it or you have excellent instincts. Possibly both.", "Immediate and correct. Is there a student hiding in your sleeve?", "Fast and accurate. Please slow down. You are making the rest of us look slow.", "No hesitation at all. Admirable. Or reckless. It worked, so admirable.", "That was almost instant. Do you have the answers? Please say no.", "Bang. Right. I felt a draught."],
+    rightSlow: ["You took your time. But yes, correct.", "Correct, eventually. Slow and steady, I suppose.", "The wheels turned. Slowly. But they turned.", "Correct, after what felt like a full semester.", "Right, but the suspense nearly finished me.", "You got there. Like a bus in the rainy season. Eventually.", "Slow, thoughtful, correct. The tortoise approves.", "Yes. We could have taught an entire module in that pause.", "Right. I almost fell asleep, but it was a close call."],
+    rightComeback: ["A recovery. How noble.", "Correct. Redemption looks good on you.", "Right. The comeback begins.", "Right. After that last one, I had assumed you were retired.", "A recovery. Dignity restored. Slightly dented.", "Correct. Phoenix, ash, all that dramatic business.", "Right. Redemption arrives in a slightly delayed taxi.", "The comeback is real. I am as surprised as you are."],
+    wrong: ["Wrong. Please return your imaginary degree.", "Incorrect. Bold, though.", "No. I will pretend I did not see that.", "Wrong. Confidence is not a credential.", "Tragic. Fascinating, but tragic.", "Wrong. I will note it on your permanent record.", "Doctor, heal thyself. That was wrong.", "No. Even first years know better. Some of them.", "Wrong. This is why we have group assignments.", "Incorrect. Do not worry, nobody is watching. Except me.", "Wrong. The class representative would be disappointed. Then again, he usually is.", "No. This is why we have supplementary exams. For hope.", "Incorrect. A bold choice, in the way that walking into a lamp post is bold.", "Wrong. Your answer has been filed under creative fiction.", "No. That was not even close. It was in a different building.", "Wrong. I admire the confidence. The accuracy, less so.", "Incorrect. I have seen this mistake before. Usually just before a retake.", "No. Please do not argue. The facts are not open for group discussion.", "Wrong. Do not worry. The wrong answers are the ones you remember.", "Incorrect. May I suggest actually reading the claim? Radical, I know.", "Wrong. Somewhere a textbook just sighed.", "No. Tragic. Though I will say you committed beautifully.", "Wrong. If this were a group assignment, you would blame the quiet one.", "Incorrect. Perhaps next time try thinking before swiping. Experimental, but promising.", "Wrong. It happens. Usually to you.", "No. I have written that down. In pen. Permanent.", "Wrong. Your answer was confident, loud and incorrect. A natural lecturer.", "Incorrect. The truth has left the building.", "Wrong. Do not feel bad. Feel educated.", "Wrong. I shall pretend to be shocked, for the sake of the others.", "Incorrect. You are in excellent company. Mostly students who retook it.", "Wrong. The truth is stubborn. So are you. One of you will win. It is not you.", "No. I refuse to let this ruin my morning. Well, a little.", "Wrong. Imagine how the examiner will feel. Actually, he will enjoy it."],
+    wrongFast: ["You did not even read it, did you?", "Wrong. Speed is not a substitute for thinking.", "That was fast. And wrong. Impressive, in its own way.", "Wrong, and with great speed. You hurried to your own mistake.", "That was fast. The wrong answer arrived before the question finished.", "Fast and wrong. A combination that has ended many careers.", "You answered before reading. This is not a skill. It is a hazard.", "Too quick. Wisdom, unlike buses, cannot be rushed. Actually, buses cannot be rushed either.", "No. You swiped like someone late for a lecture. Which you are."],
+    wrongRun: ["Three wrong in a row. A pattern is emerging.", "Is this a protest? Because it is working.", "Wrong again. Consistency is a virtue, I suppose.", "Wrong again. We are building a pattern. Patterns are the beginning of science.", "A run of mistakes. I believe in you. I just cannot see it right now.", "Three wrong. Even a coin would be ahead.", "Do take a breath. And then perhaps a nap. Then come back wiser.", "Wrong again. The trend line is, how shall I say, adventurous.", "Another miss. I shall begin to wonder if you are doing this on purpose.", "Careful. Persistent wrongness becomes a personality.", "I have marked your paper with a single, enormous question mark.", "The textbook has asked not to be associated with you.", "Even the chalk is disappointed."],
+    wrongBreak: ["And there goes the streak. Sad.", "Wrong. All that momentum, gone.", "The streak is dead. A moment of silence.", "The streak has ended. We shall observe a minute of silence. Actually ten seconds. I am busy.", "Gone. Your winning streak has been retired with honours.", "There it goes. The streak, the pride, the little dance of triumph.", "And the dream ends. Please remain seated.", "The streak is over. Do not look at me. I merely witnessed it."],
+    streak3: ["Three in a row? Who taught you?", "Three in a row. Either study or witchcraft.", "Three straight. I see you have read at least one book.", "A hat trick. I am obliged to be impressed.", "Three correct. Do not get ideas above your station."],
+    streak5: ["Five. I am beginning to feel threatened.", "Five correct. You are becoming a problem for my reputation.", "Five in a row. Rumours will begin. Mostly from you.", "Five. I am trying to stay objective. It is not working.", "Five. My stern face is slipping.", "I shall have to revise my opinion of you.", "Do not make a habit of being competent.", "I am considering a standing ovation."],
+    streak8: ["Eight. You are either brilliant or cheating.", "Eight in a row. The class representative would like a word. Possibly a speech.", "Eight. I am genuinely concerned for my authority.", "Eight correct. I would like to see the notes. And then burn them.", "Eight. If you continue, I shall be forced to applaud. I dislike applause."],
+    end10: ["Perfect score. I demand to see your notes.", "Flawless. I will be filing a complaint against your brain.", "Ten out of ten. I shall be lying down for a few minutes.", "Perfect. I am required to say well done. I am saying it quietly.", "Flawless. A scholar. Or a thief. Either way, you may leave.", "Ten. You are either brilliant or you have bribed the bell."],
+    end9: ["Remarkable. You may sit near the front.", "Nine. I would say ten but I have my pride.", "Nine. So close. One mistake and you could have joined the immortals.", "Excellent. One wrong is merely an opportunity for humility.", "Nine out of ten. The remaining point is on the floor, laughing.", "Almost perfect. That is also what they say about my lectures."],
+    end7: ["Respectable. Your mother would be mildly proud.", "Seven or eight. Solid. Unremarkable. Solid.", "Seven or eight. Respectable. The sort of score that earns a polite nod from a distance.", "A solid performance. Solid like a wall. Slightly unremarkable, like a wall.", "Well done. You are in the middle, which is the safest place in an examination.", "Good. Not great. But good. Better than the group assignment average.", "A pass with dignity. I shall allow you to feel good for ten seconds."],
+    end5: ["Adequate. The bar was low and you stepped over it.", "A pass. Barely. I will allow it.", "Half right. Statistically unremarkable. Emotionally acceptable.", "Five. The coin you flip in your head is doing fine work.", "A pass. Narrowly. Like squeezing through a closing door.", "Neither a triumph nor a disaster. Just the middle of a long semester.", "Five out of ten. You have achieved mediocrity. That is harder than it sounds."],
+    end3: ["A bold performance. Wrong, but bold.", "You tried. Nobody can take that from you. I will try.", "A fine attempt. By which I mean, an attempt.", "Consider revision. Or consider a career in something less factual.", "That was bold. Bold in the way fireworks are bold. Briefly and noisily.", "Not your finest hour. Possibly not your finest week.", "Low score, high spirit. I will remember the spirit. The score I will have to file."],
+    end0: ["Class dismissed. Possibly permanently.", "I have seen better results from guessing. Actually, you were worse than guessing.", "Zero. This is statistically impressive. You managed to avoid being right even once.", "Nothing right at all. I admire the commitment to chaos.", "A perfect zero. We shall frame it.", "Zero. I should like to see your notes. For research purposes.", "I have never seen such dedication to being wrong. It is almost an art."],
+    timeout: ["Time. I would say you ran out of it, but I suspect you misplaced it.", "The bell has rung. Your answers remain under investigation.", "A minute has passed. Your academic prospects have not.", "Time is up. At least one of us has been productive.", "Time. The clock has spoken, and it was ruthless.", "Bell. Pens down. Thumbs up. Dignity optional.", "That is the end. Your unanswered claims will be marked in mysterious ways.", "Out of time. At least you were consistent. Consistently slow.", "The clock won. It always does."],
+    perfect: ["A perfect score. I shall deny this happened if asked.", "Ten out of ten. You may borrow my good pen. Supervised.", "Magnificent. I dislike how much I enjoyed that.", "A perfect score. Please do not tell the others. They will expect it of me.", "Ten. You have broken the lecture. I shall need a minute.", "Immaculate. I am speechless, which is rare, and unwelcome.", "Perfect. Someone in this room has actually read something."],
+    duel: ["A challenger. Excellent. I do enjoy a public examination.", "Bring me your finest rival. I have sharpened my red pen.", "A rival has thrown down a challenge. How wonderfully medieval.", "Someone thinks they are cleverer than you. Let us test that.", "A duel. Pistols at dawn. Or claims at noon. Your choice. It is claims.", "A friend has set the standard. Do try to humiliate them gently.", "Challenge accepted. Do not disappoint the person who challenged you. Or me."],
+    helloNy: ["Mwadzuka bwanji? That is Chichewa for good morning. I have been practising. Please be kind.", "Muli bwanji? I believe that means how are you. My accent is apparently a crime in two languages.", "I have learned a little Chichewa. Zikomo. Thank you. I will now stop before I embarrass us both.", "Eya, yes, welcome. See? I am practically local.", "Chabwino. Good. I have been practising that word all week, so do enjoy it.", "Mwadzuka bwanji. I said that very confidently. Confidence is mostly what I have."],
+    lecture2: ["Back again? Splendid. Attendance has never been higher, and neither has my suspicion.", "A second lecture. Either you love learning, or you are avoiding something.", "Lecture two. The first one must have gone well. Or terribly. Sit.", "More? You are keen. Keenness is only dangerous when it becomes a personality.", "The second lecture of the day. Your timetable is looking suspiciously healthy.", "Ah, an overachiever. We shall see how long that lasts.", "Round two. I have changed nothing. You may change everything.", "You returned. The professor is flattered and slightly alarmed."],
+    lecture3: ["A third lecture. At this point you are not a student, you are a fixture.", "Again? The library staff would be jealous of your commitment.", "You are still here. The cleaners will start charging you rent.", "Lecture after lecture. Have you eaten? Tell me you have eaten.", "At this rate I shall have to give you a degree. Or a chair. Possibly both.", "Remarkable stamina. Not accuracy, necessarily. But stamina.", "Another one. I shall put the kettle on. For me. Not for you.", "I admire the determination. I question the timetable."],
+    rightNy: ["Eya. Yes. I have been practising that all week.", "Chabwino. Good. I said it with enormous confidence.", "Zikomo. Thank you for finally getting one right. I mean that in two languages.", "Eya, eya. Correct. My Chichewa and your answer are both improving.", "Chabwino kwambiri. Very good. I looked it up. Do not ask where."],
+    rightBody: ["Correct. A future consultant. Please wait until you are qualified before introducing yourself as one.", "Right. Your anatomy knowledge is improving. Your bedside manner, we shall see.", "Yes. The body has been understood. Briefly.", "Correct. The textbook is proud. The professor is suspicious.", "Right. Please do not now diagnose everyone in the room.", "Correct. You may keep the stethoscope. Do not touch the patients.", "Right. I would give you a white coat, but you would wear it to supper.", "Correct. If this keeps up, I shall allow you to introduce yourself as Doctor. For five minutes."],
+    wrongNy: ["Ayi. No. I am told that is one of the more useful words.", "Ayi, ayi. That was wrong. I have said it twice in case it was missed.", "Pepani. Sorry. I say it on behalf of the answer.", "Ayi. That is Chichewa for no. I expect you will hear it again.", "Ayi. Short word. Long lesson.", "Pepani. I am sorry. Not for the correction. For the result."],
+    wrongBody: ["Wrong. A future doctor, I see. Have you considered diagnosing your own mistake first?", "Incorrect. You will be fascinating in the anatomy lab. For all the wrong reasons.", "Wrong. That is not how the body works. Please do not practise on relatives.", "No. If this were a clinic, the patient would be seeking a second opinion.", "Wrong. The heart sinks. Yours, mostly.", "Wrong. The premed confidence is strong. The premed accuracy, delayed.", "No. Put the stethoscope down. Slowly. Step away from the human body.", "Incorrect. Memorising the textbook is not the same as understanding it.", "Wrong. I suspect you watched one medical documentary and stopped listening.", "Incorrect. Your pulse is racing. Possibly from the shame.", "No. Even the skeleton in the corner knows better. And he has no brain.", "Wrong. Do not worry. Medicine is mostly confidence. Mostly.", "Wrong. A good doctor admits mistakes. Please practise that on me, now.", "Wrong. That claim has just been admitted for observation."],
+    endNy: ["Zikomo kwambiri. Thank you very much for attending. That was my Chichewa. Please clap.", "Mwatopa. You must be tired. I certainly am. Mostly from your answers.", "Zikomo. Go well. And revise.", "Pepani if I was harsh. I was not. But pepani anyway."],
+    rare: ["I once taught a pigeon to swipe. It scored higher than the last class.", "Fun fact. I am entirely made up. Please do not tell the examiners.", "There is a rumour that I never sleep. It is true. I mark essays.", "If anyone asks, I was always on time. The clock disagrees.", "I would like to thank my mother, my cat, and the person who invented tea.", "I have a theory about lecture theatres. Every pillar blocks exactly one student.", "Somewhere, a student is saying they will start revising tomorrow. They have said this for years.", "Note to self: the projector is not broken. I simply never learned how it works.", "Please remember that no group assignment has ever been completed fairly in human history.", "My other hobbies include sighing and looking out of windows.", "The lecturer is always five minutes away. Today I am pleased to be the exception.", "The timetable is a work of speculative fiction. I am merely a character.", "Rumour travels faster than university email. I suspect it is also the better writer.", "An academic walks into a library. And stays there for six hours. That is the joke.", "I would walk out in protest, but I have nowhere else to be.", "A reminder that the front row is not contagious."]
   };
   const used = {};
+  // A little Chichewa now and then (about one line in eight). Delete the *Ny keys to remove it entirely.
+  const NY = { hello: 'helloNy', helloMorning: 'helloNy', helloNight: 'helloNy', right: 'rightNy', rightFast: 'rightNy', rightSlow: 'rightNy', wrong: 'wrongNy', wrongFast: 'wrongNy', end9: 'endNy', end7: 'endNy', end5: 'endNy', end3: 'endNy' };
   function pickLine(k) {
+    if (NY[k] && B[NY[k]] && Math.random() < .12) k = NY[k];
     const a = B[k]; if (!a) return '';
     const u = used[k] || (used[k] = []);
     let c = a.map((_, i) => i).filter(i => !u.includes(i));
     if (!c.length) { u.length = 0; c = a.map((_, i) => i); }
-    const i = c[Math.floor(Math.random() * c.length)]; u.push(i); if (u.length > Math.min(6, a.length - 1)) u.shift();
+    const ready = c.filter(i => Clips.isCached(a[i]));   // on a slow connection, favour lines that are already downloaded
+    if (ready.length >= 2 && ready.length < c.length) c = ready;
+    const i = c[Math.floor(Math.random() * c.length)]; u.push(i); if (u.length > Math.min(Math.floor(a.length * .7), a.length - 1)) u.shift();
     return a[i];
   }
-  return { pick: pickLine, all: () => [].concat(...Object.values(B)), count: () => Object.values(B).reduce((n, a) => n + a.length, 0) };
+  return { pick: pickLine, groups: () => Object.values(B), all: () => [].concat(...Object.values(B)), count: () => Object.values(B).reduce((n, a) => n + a.length, 0) };
 })();
 
 // Fixed lines spoken outside the shuffled library. tools/render_voice.py records these too.
@@ -1121,7 +1145,7 @@ const GAME_SECONDS = 60;
 const TITLES = [[0, 'Confused Undergraduate'], [3, 'Library Loiterer'], [5, 'Adequate Adjunct'], [7, 'Suspiciously Confident Lecturer'], [9, 'Distinguished Professor'], [10, 'Tenured Menace']];
 
 const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#sheetSfx'), musicBtn = $('#sheetMusic'), timerEl = $('#timer');
-let shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0;
+let shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0, lectureBefore = 0;
 let timerDeadline = 0, timerLoop = null, remaining = GAME_SECONDS, finished = false, activeDay = 0, challengeMode = false;
 const dayNum = () => Math.floor((Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) - LAUNCH.getTime()) / 864e5);
 function seededShuffle(items, seed) {
@@ -1220,6 +1244,38 @@ function say(text, o = {}) {
   else typeIn(dur);
 }
 
+/* ---------- lectures: one shared daily lecture, then as many extra ones as you like ---------- */
+const COURSES = {
+  'Zoology': ['BIRDS', 'MAMMALS', 'REPTILES', 'FISH', 'INVERTEBRATES', 'MARINE LIFE'],
+  'Space and Science': ['SPACE', 'SCIENCE'],
+  'Anatomy': ['HUMAN BODY'],
+  'Technology': ['TECHNOLOGY'],
+  'History and Culture': ['HISTORY', 'GEOGRAPHY', 'CULTURE', 'LANGUAGE', 'FOOD']
+};
+const Lectures = (() => {
+  const SEEN = 'bp_seen_v1', DAY = 'bp_lect_v1';
+  const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN) || '[]'); } catch { return []; } };
+  const markSeen = id => { try { const a = seen(); if (!a.includes(id)) { a.push(id); localStorage.setItem(SEEN, JSON.stringify(a.slice(-400))); } } catch {} };
+  const read = () => { try { const d = JSON.parse(localStorage.getItem(DAY) || 'null'); return d && d.day === dayNum() ? d : { day: dayNum(), n: 0 }; } catch { return { day: dayNum(), n: 0 }; } };
+  const count = () => read().n;
+  const begin = () => { const d = read(), before = d.n; d.n++; try { localStorage.setItem(DAY, JSON.stringify(d)); } catch {} return before; };
+  return { seen, markSeen, count, begin };
+})();
+// Unseen claims first, preferring the chosen course; once everything has been heard, claims repeat.
+function extraSet(course) {
+  const todayIds = new Set(dailySet(Math.max(0, dayNum())).map(c => c.id)), seen = new Set(Lectures.seen()), cats = COURSES[course] || null;
+  const rank = c => (seen.has(c.id) ? 2 : 0) + (cats && !cats.includes(c.category) ? 1 : 0);
+  const pool = seededShuffle(bank.filter(c => !todayIds.has(c.id)), (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
+  return pool.map((c, k) => [rank(c), k, c]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).slice(0, 10).map(x => x[2]);
+}
+const courseChips = () => `<div class="courses" aria-label="Choose a course"><span class="coursesL">Or pick a course</span>${Object.keys(COURSES).map(n => `<button type="button" class="chip" data-course="${n}">${n}</button>`).join('')}</div>`;
+function wireLectureButtons() {
+  const go = course => { Snd.init(); Snd.tap(); start('extra', { course }); };
+  const pr = $('#pr'); if (pr) pr.onclick = () => go();
+  document.querySelectorAll('.chip[data-course]').forEach(b => { b.onclick = () => go(b.dataset.course); });
+  const n = Lectures.count(), note = $('.note'); if (n > 0 && note) note.insertAdjacentHTML('beforeend', `<br>Lectures attended today: ${n}`);
+}
+
 /* ---------- streak and challenge links ---------- */
 const Streak = (() => {
   const KEY = 'bp_streak_v1', blank = () => ({ last: -9, count: 0, best: 0 });
@@ -1257,20 +1313,21 @@ function home() {
     <h1>Bluff Professor</h1>
     <p class="sub" id="homeSub">He states a fact. You decide if it is real or nonsense. He will have opinions about your answer.</p>
     <button class="main" id="go">${challengeMode ? `Accept lecture challenge #${activeDay + 1}` : prelaunch ? 'Preview the lecture (practice)' : `Attend today's lecture #${dayNum() + 1}`}</button>
-    <button class="ghost" id="pr">Practice round</button>
+    <button class="ghost" id="pr">Another lecture</button>${courseChips()}
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
-    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'One lecture a day.'}</p></div>`);
+    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'One shared daily lecture, then as many extra ones as you like.'}</p></div>`);
   if (challengeMode && rival.s !== null) $('#homeSub').textContent = `${rival.n || 'A friend'} scored ${rival.s}/10 on this lecture. Can you beat it?`;
   const keep = !challengeMode && !prelaunch ? Streak.alive(dayNum()) : 0;
   if (keep) $('.note').insertAdjacentHTML('beforeend', `<br>🔥 ${keep}-day streak. Do not let him break it.`);
   const hr = new Date().getHours(); say(challengeMode ? Lines.pick('duel') : Lines.pick(hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello'), { pitch: 112 });
   $('#go').onclick = () => { Snd.init(); Snd.tap(); start(challengeMode ? 'duel' : prelaunch ? 'practice' : 'daily'); };
-  $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
+  wireLectureButtons();
 }
 
 /* ---------- play ---------- */
-function start(m) {
-  mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : practiceSet(); i = 0; score = 0; streak = 0; res = []; wrongRun = 0; finished = false;
+function start(m, opt = {}) {
+  mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : m === 'extra' ? extraSet(opt.course) : practiceSet();
+  lectureBefore = Lectures.begin(); set.slice(0, 3).forEach(c => VoiceProviders.prefetch(c.t.replace(/[.!?]+$/, '') + '.')); i = 0; score = 0; streak = 0; res = []; wrongRun = 0; finished = false;
   goto('play'); Prof.setBase('present'); Scene3D.zoomTo(.25);
   hudL.style.visibility = 'visible'; streakEl.style.visibility = 'visible'; timerEl.style.visibility = 'visible'; updateHud();
   swap(`<div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
@@ -1294,7 +1351,8 @@ function updateHud() {
 let card = null, claimMoodTimer = null;
 function showClaim() {
   clearTimeout(claimMoodTimer); locked = false; const c = set[i]; updateHud(); shownAt = performance.now();
-  const intro = Lines.pick(i === 0 ? 'first' : i === set.length - 1 ? 'last' : i === 5 ? 'half' : 'ask');
+  Lectures.markSeen(c.id);
+  const intro = Lines.pick(i === 0 && mode === 'extra' && lectureBefore >= 1 ? (lectureBefore === 1 ? 'lecture2' : 'lecture3') : i === 0 ? 'first' : i === set.length - 1 ? 'last' : i === 5 ? 'half' : 'ask');
   $('#barfill').style.width = (i / set.length * 100) + '%';
   $('#fb').classList.add('hidden'); $('#btns').style.display = 'flex'; $('#hint').style.display = 'flex';
   const zone = $('#zone'); zone.innerHTML = '';
@@ -1342,15 +1400,13 @@ function answer(guess, swiped) {
   setTimeout(() => right ? Snd.correct() : Snd.wrong(), 90);
   buzz(right ? [12, 40, 12] : 90);
   // professor reacts
-  let line;
-  if (right) line = (streak === 3 || streak === 5 || streak === 8) ? Lines.pick('streak' + streak) : prev === false ? Lines.pick('rightComeback') : rt < 2.5 ? Lines.pick('rightFast') : rt > 14 ? Lines.pick('rightSlow') : Lines.pick('right');
-  else line = prevStreak >= 3 ? Lines.pick('wrongBreak') : wrongRun >= 3 ? Lines.pick('wrongRun') : rt < 2 ? Lines.pick('wrongFast') : Lines.pick('wrong');
+  let line; const body = c.category === 'HUMAN BODY' && Math.random() < .7, quip = Math.random() < .06;
+  if (right) line = (streak === 3 || streak === 5 || streak === 8) ? Lines.pick('streak' + streak) : prev === false ? Lines.pick('rightComeback') : quip ? Lines.pick('rare') : body ? Lines.pick('rightBody') : rt < 2.5 ? Lines.pick('rightFast') : rt > 14 ? Lines.pick('rightSlow') : Lines.pick('right');
+  else line = prevStreak >= 3 ? Lines.pick('wrongBreak') : wrongRun >= 3 ? Lines.pick('wrongRun') : quip ? Lines.pick('rare') : body ? Lines.pick('wrongBody') : rt < 2 ? Lines.pick('wrongFast') : Lines.pick('wrong');
   if (right) {
     if (streak >= 5) { Prof.setMood('shock', 1.6); Snd.streak(streak); Scene3D.burst(70); } else { Prof.setMood('impressed', 2.2); if (streak >= 3) Snd.streak(streak); }
     setTimeout(() => Snd.clap(3 + Math.min(streak, 4)), 350); Scene3D.punch(3);
   } else { const r = Math.random(); Prof.setMood(wrongRun >= 3 ? 'sarcastic' : r < .24 ? 'facepalm' : r < .48 ? 'disappointed' : r < .68 ? 'shrug' : r < .85 ? 'sarcastic' : 'laugh', 2.8); Scene3D.shake(.07); Scene3D.punch(-2); }
-  if (right && streak >= 5) line = line + ' ' + pick(['I shall have to revise my opinion of you.','Do not make a habit of being competent.','I am considering a standing ovation.']);
-  else if (!right && wrongRun >= 3) line = line + ' ' + pick(['I have marked your paper with a single, enormous question mark.','The textbook has asked not to be associated with you.','Even the chalk is disappointed.']);
   say(line, { pitch: right ? 128 : 100, rate: right ? 1.05 : .92 });
   const fb = $('#fb'); fb.classList.remove('hidden'); fb.classList.add('fade');
   const last = i + 1 >= set.length;
@@ -1397,7 +1453,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
   stopTimer(); goto('end'); Prof.setBase('idle'); Scene3D.zoomTo(.1);
   hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
   const total = 10; const grid = Array.from({ length: total }, (_, k) => k < r.length ? (r[k] ? '🟩' : '🟥') : '⬜').join(''); const t = titleFor(s);
-  const label = daily ? `Bluff Professor #${resultDay + 1}` : 'Bluff Professor (practice)';
+  const label = daily ? `Bluff Professor #${resultDay + 1}` : mode === 'extra' ? `Lecture ${Math.max(1, Lectures.count())} today` : 'Bluff Professor (practice)';
   const own = daily && !challengeMode && mode !== 'duel' && dayNum() >= 0 && resultDay === dayNum();
   const stk = own ? Streak.record(resultDay) : null;
   const mkUrl = () => {
@@ -1407,17 +1463,17 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
   };
   const mkText = () => `${label} 🎓\n${s}/${total} — ${t}${timedOut ? ' (time)' : ''}${stk && stk.count > 1 ? ` · 🔥${stk.count}` : ''}\n${grid}\nBeat my result: ${mkUrl()}`;
   swap(`<div class="home result-home" style="text-align:center"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
-    <div class="edition-label">${daily ? `DAILY EDITION ${resultDay + 1}` : 'PRACTICE SESSION'}</div>
+    <div class="edition-label">${daily ? `DAILY EDITION ${resultDay + 1}` : mode === 'extra' ? 'EXTRA LECTURE' : 'PRACTICE SESSION'}</div>
     <div class="title"></div><div class="result-score">${s} <span>/ ${total}</span></div><div class="grid">${grid}</div>
     <div class="versus" id="versus" style="display:none;margin:-.3em 0 1em;color:#e6c987"></div>
     ${stk ? `<div class="streakline" style="margin:-.4em 0 1em;color:#e6c987">🔥 ${stk.count}-day streak · best ${stk.best}</div>` : ''}
     ${timedOut ? '<p class="timeout-note">The lecture clock ran out. The professor is pretending not to be disappointed.</p>' : ''}
     <button class="main" id="sh">Share my result</button>
     ${daily ? '<input id="myname" maxlength="16" placeholder="Your name for challenge links (optional)" autocomplete="nickname" style="width:100%;max-width:340px;margin:0 auto 10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e7d0;font:inherit;font-size:.9rem;text-align:center">' : ''}
-    <button class="ghost" id="duel">Challenge a friend ↗</button>
-    <button class="ghost" id="pr">Practice round</button>
+    ${daily ? '<button class="ghost" id="duel">Challenge a friend ↗</button>' : ''}
+    <button class="ghost" id="pr">Another lecture</button>${courseChips()}
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
-    <p class="note">${daily ? 'A new lecture opens at midnight UTC.' : 'Practice does not count toward your daily result.'}</p></div>`);
+    <p class="note">${daily ? 'The next daily lecture opens at midnight UTC. Extra lectures are always open.' : 'Extra lectures do not affect your daily result or streak.'}</p></div>`);
   $('.title').textContent = t;
   if (mode === 'duel' && rival && rival.s !== null && daily) {
     const v = $('#versus'), who = rival.n || 'Your friend', res2 = s > rival.s ? 'You win.' : s < rival.s ? `${who} wins.` : 'A draw. Awkward.';
@@ -1445,8 +1501,8 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
       }
     } catch (e) { try { await navigator.clipboard.writeText(mkText()); $('#sh').textContent = 'Result copied ✓'; } catch {} }
   };
-  $('#duel').onclick = async () => { Snd.tap(); try { await navigator.clipboard.writeText(mkUrl()); $('#duel').textContent = 'Challenge link copied ✓'; } catch { location.hash = mkUrl().split('#')[1]; $('#duel').textContent = 'Challenge link ready in address bar'; } };
-  $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
+  if ($('#duel')) $('#duel').onclick = async () => { Snd.tap(); try { await navigator.clipboard.writeText(mkUrl()); $('#duel').textContent = 'Challenge link copied ✓'; } catch { location.hash = mkUrl().split('#')[1]; $('#duel').textContent = 'Challenge link ready in address bar'; } };
+  wireLectureButtons();
 }
 
 /* ---------- boot ---------- */

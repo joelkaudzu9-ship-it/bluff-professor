@@ -1,5 +1,14 @@
 # Change log
 
+## More lectures, far more humour
+
+- **Several lectures a day.** The shared daily lecture stays (it carries the streak and the challenge links). After it, "Another lecture" starts an unlimited extra lecture, or pick a course (Zoology, Space and Science, Anatomy, Technology, History and Culture). Extra lectures prefer claims you have not seen yet (tracked on your device), and the professor comments on how many you have attended ("A third lecture. At this point you are not a student, you are a fixture."). Lectures attended today is shown on home and result screens. Extra lectures never change the daily result or streak.
+- **Humour library: 92 -> 369 lines** (451 clips with the claims). New material covers campus life (class representatives, group assignments, supplementary exams, timetables, rumours faster than email, the group chat), premed and medical-student confidence, sharper wrong/right reactions, streak and end-of-lecture lines, and rare surprise asides (about 1 reaction in 16).
+- **Category quips:** wrong and right answers on human-body claims trigger premed jokes.
+- **Chichewa seasoning:** about 1 line in 8 in greetings, right/wrong and end lines, with the professor as a slightly clumsy British learner (the joke is on him). Only a handful of words I am confident of; see `CHICHEWA_REVIEW.md`. Delete the `*Ny` keys to remove it.
+- **Bug fixed:** streak and wrong-run reactions glued extra sentences onto recorded lines, so those combined sentences had no recording and fell back to the browser voice. They are now ordinary recorded lines.
+- **Lighter on mobile data:** the voice folder grew to 14.2 MB, so background loading now fetches one line from every group first (variety early), caps at 70 clips on cellular/3G, skips entirely on Data Saver, and picks already-downloaded lines first on slow connections.
+
 ## Sharing, challenges, streaks
 
 - **Link previews:** added Open Graph and Twitter card tags plus a 1200x630 `og.png` (the real 3D professor), so pasted links show a picture and title in WhatsApp, Messenger, X and similar. Also added a PNG `apple-touch-icon.png` (iOS ignores SVG icons). The og tags use the GitHub Pages URL; change them if you move to a custom domain.
